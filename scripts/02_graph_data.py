@@ -57,49 +57,16 @@ def _vp(abspath):
 GRAPH_HTML   = os.environ.get("GRAPH_OUT",
                "/Users/hyunjimoon/golden-cage-book/interactive/reference_graph.html")
 
-# ── 최소복잡도 문지기 (2026-09-05) ────────────────────────────────────────────
-# 「사용확률」 = 두 증거의 합.  본문에 나오나(chapter) × 일화가 무나(다이나모선).
-#   둘 다 100 · 하나 50 · 없음 0.   MIN_USAGE 이상만 그래프에 올린다.
-#   기본 0 = 전부(기존 동작 유지).  MIN_USAGE=100 이면 창업문학 최소 골격만.
-# ⚠️ chapter의 「전」은 *전 장에 걸침*이다 — 숫자 없다고 미등장으로 세면 안 된다.
-# 기본 100 = 창업문학 최소 골격 (2026-09-05 자장 룰링).  전부 보려면 MIN_USAGE=0.
-# 2026-09-18 기본 100→50: 점선(주장) 층이 생겼으므로 「한 발만 걸친 것」도 그린다.
-#   100 = 실선만(원고가 물고 배선도 있는 것) · 50 = 실선+점선 · 0 = 전부.
-MIN_USAGE = int(os.environ.get("MIN_USAGE", "50"))
-
-# MIN_WIRE — 생각원소가 *몇 편의 일화*에 물려야 남는가. 1=한 편이라도, 2=둘 이상.
-MIN_WIRE  = int(os.environ.get("MIN_WIRE", "2"))  # 2 = 자장 룰링(2026-09-05)
-# DROP_LEAVES — 뿌리에만 매달린 잎을 걷는다. **기본 0 (2026-09-06)**.
-#   구 판정 "god 46·symbol 18이 전원 차수 1 = 구조에 기여 없음"은 원인을 잘못 짚었다.
-#   기여가 없던 게 아니라 **이을 자리가 없었다** — 그래프에 장(章) 노드가 아예 없어서
-#   상징도 신의전언도 뿌리 말고는 붙을 데가 없었다. 실물은 둘 다 장으로 연결된다:
-#     상징     `- **장**: [[4⏱️_시계새장]]`
-#     신의전언  frontmatter `chapter: 9` · `chapter_label: "7·9장"`
-#   장 스파인을 넣었으므로 잎이 아니다. Marr L1(상징)이 통째로 빠진 그래프는
-#   3층 그래프가 아니다.
-DROP_LEAVES = os.environ.get("DROP_LEAVES", "0") == "1"
-# PRUNE — ⛺️덮개 + 💣배선으로 **가차없이 깎는다**. 기본 **켜짐**.
-#   자를 여기서 새로 만들지 않는다 — .claude/baesun_mcmf.py 의 survivors() 를 불러 쓴다.
-#   남기는 것: 뿌리 · 장 스파인 열 · 자리 받은 일화 · 그 일화를 덮는 생각원소
-#              · 📜신의전언과 🪞상징은 **장을 덮는** 최소 집합
-#   📜🪞 가 다른 불을 쓰는 까닭 — 그 둘은 일화가 부르지 않고 frontmatter 로 장에 붙는다.
-#   「살아남은 노드가 부르는 것만」으로 재면 0 이 되는데, 0 은 발견이 아니라 자가 틀린 신호다(#117).
-#   ⚠️ vault 루트에서 돌려야 한다 (baesun_mcmf 가 상대경로를 쓴다).
-# 🚨 2026-10-31 기본값을 뒤집었다. 전에는 기본 0 이었는데, tolzul→gcb **동기화가**
-#   PRUNE 없이 이 생성기를 돌려 깎은 판(53/111)을 205/702 로 되돌렸다(gcb db55f0a).
-#   룰링이 「가차없이 깎는다」이면 그게 기본이어야 한다 — 기본이 아니면 아무도 안 켠다.
-#   전부 그리려면 `PRUNE=0 python3 .claude/gen_graph_data.py`.
-PRUNE = os.environ.get("PRUNE", "1") != "0"
-if PRUNE:
-    # 손잡이를 하나로 줄인다 — 문턱 셋(MIN_USAGE·MIN_WIRE·RESCUE_WIRE)과 덮개를 겹쳐 쓰면
-    # 무엇이 깎았는지 못 가린다. 덮개가 깎을 때는 문턱을 전부 열어 **덮개 하나만** 자가 된다.
-    # 그래서 `python3 .claude/gen_graph_data.py` 한 줄로 이 화면이 재현된다.
-    MIN_USAGE = MIN_WIRE = RESCUE_WIRE = 0
-# RESCUE_WIRE — 본문 미등장이어도 *이만큼* 물리면 남긴다.
-#   「본문 등장 AND 배선」의 AND가 Lexicon 개념을 벌한다.
-#   실측 2026-09-05: 전체 2·3위 배선인 소통밀도(9)·op_st_ambiguity(9)가 ch=Lex라 잘렸다.
-#   일화 다섯 편이 무는 개념은 본문에 없어도 골격이다 — 없는 게 오히려 캘 자리다.
-RESCUE_WIRE = int(os.environ.get("RESCUE_WIRE", "5"))
+# ── 자는 하나다 (2026-11-29) ───────────────────────────────────────────────
+# 전에는 자가 아홉이었다 — 문턱 셋(MIN_USAGE·MIN_WIRE·RESCUE_WIRE) · DROP_LEAVES ·
+#   PRUNE 손잡이 · 최소비용최대흐름(baesun_mcmf) · 탐욕 최소덮개(jisik_cover) ·
+#   자리 출처 네 값 · 글자째 인용.
+# 그런데 눈 셋이 서로 다른 방법으로 원고를 읽었고, 판을 가른 것은 전부 **하나**였다:
+#   *원고를 펴서 그 장에 그게 적혀 있나 본다.* 나머지 여덟은 답을 못 바꿨다
+#   (실측 — 문턱을 전부 0으로 열고 돌려도 산출 md5 가 같았다).
+# 그래서 하나만 남겼다. 종이 한 장에 10줄 × 3칸을 긋고 장을 펴면 사람도 재현한다.
+#   경험 = §1 이 쥔 일화 · 지식 = §2 가 세운 이름 · 사례 = §3 이 든 회사 이름.
+# 명부(🧱 주춧돌 표)가 없으면 **멈춘다** — 조용히 옛 기계로 돌아가지 않는다.
 
 # ── 2026-09-18 자(尺) 교체 ────────────────────────────────────────────────────
 #  구 `_in_body(ch)` 는 원소 **frontmatter 의 자기 신고**만 봤다 — 원고를 안 읽었다.
@@ -333,23 +300,10 @@ for gf in god_files:
 elem_files = [f for f in os.listdir(ELEMENTS_DIR) if f.endswith(".md") and not _private(f)] if os.path.exists(ELEMENTS_DIR) else []
 _WIRE_N = _episode_wired()
 _WIRED = set(_WIRE_N)
-_cut = []
 for ef in elem_files:
     eid = ef.replace(".md", "")
     if eid in node_ids: continue
-    # ⚠️ 2026-09-20 — _obs 는 아래 엣지 두 줄이 **문턱과 무관하게** 쓴다.
-    #   MIN_USAGE>0 블록 안에 두었더니 「전부 보기」(MIN_USAGE=0)가 NameError 로 터졌다.
-    #   감사하려고 문을 여는 순간 자가 부러지는 꼴이라 블록 밖으로 올린다.
     _obs = _cited(eid)                          # 원고가 실제로 무는 장 (관측)
-    if MIN_USAGE > 0:
-        _ch = parse_fm(os.path.join(ELEMENTS_DIR, ef)).get("chapter", "")
-        _usage = 100 if (_obs and eid in _WIRED) else (50 if (_obs or eid in _WIRED) else 0)
-        _w = _WIRE_N.get(eid, 0)
-        if _w >= RESCUE_WIRE:
-            _usage = 100  # 구제: 강한 배선이 본문 부재를 상쇄
-        # 원고가 물면 배선 문턱은 면제한다 — 책 안에 있는 것을 배선 없다고 지우지 않는다
-        if _usage < MIN_USAGE or (not _obs and _w < MIN_WIRE):
-            _cut.append((eid, _usage)); continue
     _cs = _chaps(parse_fm(os.path.join(ELEMENTS_DIR, ef)).get("chapter",""))
     # ⚠️ 2026-10-29 — 신고가 없으면 **관측된 장**에 세운다.
     #   구 코드는 _cs 가 비면 무조건 chap 0(전반) 이었다. 원고가 7장에서 무는 원소가
@@ -623,73 +577,42 @@ _before = len(edges)
 edges = _fold(edges)
 print(f"   🔗 겹선 접기: {_before} → {len(edges)} (겹 {_before - len(edges)})")
 
-if PRUNE:
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    if CORNER:
-        # 표가 명부다. 흐름도도 덮개도 안 돌린다 — 깎을 것이 애초에 없다.
-        _keep_ep = {n["id"] for n in nodes if n["layer"] == "episode"}
-        _keep_el = {n["id"] for n in nodes if n["layer"] == "element"}
-    else:
-        import baesun_mcmf as _b
-        _S = _b.survivors()
-        _keep_ep, _keep_el = set(_S["seated"]), set(_S["chosen"])
-    # ⚠️ 2026-11-26 — baesun 은 **배선으로 앉힌 것**만 안다. 오늘 생긴 일화는 배선이
-    #   아직 없어 자리를 못 받고, 그래서 `투향장:` 을 제 입으로 적어 두어도 깎인다
-    #   (ep68 — 8장을 제 입으로 신고했는데 그래프엔 0건이었다. 제목은 여기 안 적는다:
-    #   이 주석은 publish_scripts.py 가 공개면 scripts/ 로 찍어 내가고, ep68 은 공개 판정 전이다).
-    #   자리 출처 서열이 self > obs > vote 이므로, **신고한 자리는 투표가 못 깎는다.**
+if not CORNER:
+    sys.exit("🚨 명부(주춧돌_셋_장마다.md)를 못 읽었다 — 자가 없으면 그리지 않는다.")
 
-    # 📜🪞 의 불 = 장 열. 같은 탐욕 덮개를 장 위에서 돌린다.
-    _claim = {n["id"]: ({n["chap"]} if n.get("chap") else set())
-              for n in nodes if n["layer"] in ("god", "symbol")}
-    for e in edges:
-        for a, t in ((e["s"], e["t"]), (e["t"], e["s"])):
-            if a in _claim and isinstance(t, str) and t.startswith("ch") and t[2:].isdigit():
-                if int(t[2:]):
-                    _claim[a].add(int(t[2:]))
-    _lay = {n["id"]: n["layer"] for n in nodes}
-    _fires = set(range(1, 11))
-    # 📜 도 **같은 자 하나**로 고른다 (2026-11-27) — 덮개를 돌리지 않고 「원고가 그 책
-    #   이름을 부르나」만 본다. 종이로도 된다: 책 이름을 원고에서 찾아보면 끝이다.
-    _named = {n["id"] for n in nodes if n["layer"] == "god" and n.get("named")}
-    _keep_god = sorted(_named)
-    _god_rem = []
-    # ⚠️ 2026-11-25 — **명부에는 덮개를 안 돌린다.** 돌렸더니 🪞가 1·5·9 를 덮어
-    #   🐦‍⬛까마귀가 「이미 덮였다」로 떨어졌고, 📕(열 장)을 넣자 나머지 여덟이 통째로
-    #   잉여가 됐다. 덮개는 **많은 것 중 고르는 자**고 열넷은 **고를 것이 아니라 명부**다.
-    #   자가 틀린 게 아니라 댄 자리가 틀렸다.
-    _keep_sym = [i for i, l in _lay.items() if l == "symbol"]
-    _sym_rem = []
+# 표가 명부다. 흐름도도 덮개도 안 돌린다 — 깎을 것이 애초에 없다.
+_keep_ep = {n["id"] for n in nodes if n["layer"] == "episode"}
+_keep_el = {n["id"] for n in nodes if n["layer"] == "element"}
+# 📜🪞 의 불 = 장 열. 같은 탐욕 덮개를 장 위에서 돌린다.
+_claim = {n["id"]: ({n["chap"]} if n.get("chap") else set())
+          for n in nodes if n["layer"] in ("god", "symbol")}
+for e in edges:
+    for a, t in ((e["s"], e["t"]), (e["t"], e["s"])):
+        if a in _claim and isinstance(t, str) and t.startswith("ch") and t[2:].isdigit():
+            if int(t[2:]):
+                _claim[a].add(int(t[2:]))
+_lay = {n["id"]: n["layer"] for n in nodes}
+_fires = set(range(1, 11))
+# 📜 도 **같은 자 하나**로 고른다 (2026-11-27) — 덮개를 돌리지 않고 「원고가 그 책
+#   이름을 부르나」만 본다. 종이로도 된다: 책 이름을 원고에서 찾아보면 끝이다.
+_named = {n["id"] for n in nodes if n["layer"] == "god" and n.get("named")}
+_keep_god = sorted(_named)
+# ⚠️ 2026-11-25 — **명부에는 덮개를 안 돌린다.** 돌렸더니 🪞가 1·5·9 를 덮어
+#   🐦‍⬛까마귀가 「이미 덮였다」로 떨어졌고, 📕(열 장)을 넣자 나머지 여덟이 통째로
+#   잉여가 됐다. 덮개는 **많은 것 중 고르는 자**고 열넷은 **고를 것이 아니라 명부**다.
+#   자가 틀린 게 아니라 댄 자리가 틀렸다.
+_keep_sym = [i for i, l in _lay.items() if l == "symbol"]
 
-    _keep = ({"황금새장을열다"} | {n["id"] for n in nodes if n["layer"] == "chapter"}
-             | _keep_ep | _keep_el | set(_keep_god) | set(_keep_sym)
-             | {n["id"] for n in nodes if n["layer"] == "case"})
-    _n0, _e0 = len(nodes), len(edges)
-    nodes = [n for n in nodes if n["id"] in _keep]
-    edges = [e for e in edges if e["s"] in _keep and e["t"] in _keep]
-    print("   ⛺️ 가차없이 깎았다 — 노드 %d → %d · 선 %d → %d"
-          % (_n0, len(nodes), _e0, len(edges)))
-    print("      🎞️ 일화 %d(자리) · 🍇 생각원소 %d(덮개) · 📜 신의전언 %d(장 덮개) · 🪞 상징 %d(장 덮개)"
-          % (len(_keep_ep), len(_keep_el), len(_keep_god), len(_keep_sym)))
-    if not CORNER and _S.get("uncovered"):
-        print("      🚨 안 덮인 불 %d — 지우지 않는다: %s"
-              % (len(_S["uncovered"]), " ".join(sorted(_S["uncovered"]))))
-    for _nm, _rem in (("📜 신의전언", _god_rem), ("🪞 상징", _sym_rem)):
-        if _rem:
-            print("      🚨 %s 가 못 덮은 장 %s — 그 장엔 그 층의 재료가 없다"
-                  % (_nm, sorted(_rem)))
-
-if DROP_LEAVES:
-    from collections import Counter as _C
-    _deg = _C()
-    for e in edges: _deg[e["s"]] += 1; _deg[e["t"]] += 1
-    _leaf = {n["id"] for n in nodes
-             if n["layer"] in ("god", "symbol") and _deg[n["id"]] <= 1}
-    if _leaf:
-        nodes = [n for n in nodes if n["id"] not in _leaf]
-        edges = [e for e in edges if e["s"] not in _leaf and e["t"] not in _leaf]
-        print(f"   🍂 잎 제거 — 신의전언·상징 {len(_leaf)}개 (뿌리에만 매달림)")
-
+_keep = ({"황금새장을열다"} | {n["id"] for n in nodes if n["layer"] == "chapter"}
+         | _keep_ep | _keep_el | set(_keep_god) | set(_keep_sym)
+         | {n["id"] for n in nodes if n["layer"] == "case"})
+_n0, _e0 = len(nodes), len(edges)
+nodes = [n for n in nodes if n["id"] in _keep]
+edges = [e for e in edges if e["s"] in _keep and e["t"] in _keep]
+print("   ⛺️ 가차없이 깎았다 — 노드 %d → %d · 선 %d → %d"
+      % (_n0, len(nodes), _e0, len(edges)))
+print("      🎞️ 일화 %d(자리) · 🍇 생각원소 %d(덮개) · 📜 신의전언 %d(장 덮개) · 🪞 상징 %d(장 덮개)"
+      % (len(_keep_ep), len(_keep_el), len(_keep_god), len(_keep_sym)))
 for n in nodes:
     n.setdefault("pole", "")
     n.setdefault("pos", "")
@@ -917,6 +840,3 @@ if os.path.exists(GRAPH_HTML):
     with open(GRAPH_HTML, "w", encoding="utf-8") as f:
         f.write(new_html)
     print(f"✅ Successfully updated {GRAPH_HTML} with {len(nodes)} nodes and {len(edges)} edges!")
-    if MIN_USAGE > 0:
-        print(f"   ✂️ 최소복잡도 MIN_USAGE={MIN_USAGE} — 생각원소 {len(_cut)}개 잘림 "
-              f"(100%={sum(1 for _,u in _cut if u==100)} · 50%={sum(1 for _,u in _cut if u==50)} · 0%={sum(1 for _,u in _cut if u==0)})")

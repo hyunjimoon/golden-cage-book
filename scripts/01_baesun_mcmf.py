@@ -27,10 +27,10 @@ EP_DIR = "시공간멜로디/On/me_문현지/생산자/기억"
 # 세 층 배선을 세려면 이웃 두 층의 이름표가 있어야 한다 (gen_graph_data.py 와 같은 주소).
 _NOVEL  = "시공간멜로디/On/me_문현지/제품/소설"
 ELEM_DIR = f"{_NOVEL}/_채석장/2차소통/원고/diagrams/생각원소"   # L2 🍇생각원소
-GOD_DIR  = f"{_NOVEL}/3차소통/_연료/🗣️현재_신의전언"            # L3 📜신의전언 (읽은 것)
+GOD_DIR  = f"{_NOVEL}/3차소통/_연료/🗣️현재_신의전언"            # L3 📜신의전언 (간접경험)
 # 공표값 — 이슈 #117 이 든 숫자. 지금 값과 어긋나면 이슈가 낡은 것이다.
 # 2026-11-11 다시 못 박음. 옛 값 dict(god=0, 거울=115, 다이나모=167) 은 2026-09-21 실측이고,
-# 두 달 사이에 god 이 0→10 으로 섰다 — 「읽은 것은 서로 안 엮인다」를 0 으로 단정할 수 없다.
+# 두 달 사이에 god 이 0→10 으로 섰다 — 「간접경험은 서로 안 엮인다」를 0 으로 단정할 수 없다.
 공표 = dict(god=10, 거울=184, 다이나모=294)
 공표_2026_09_21 = 공표          # 옛 이름 — 부르는 자리가 남아 있어 당분간 함께 둔다
 
@@ -547,7 +547,7 @@ def layers():
     물린_g = {t for _, t in 다이나모}
     print("\n── 세 층 배선 (이슈 #117 코멘트의 숫자) ───────────────────────")
     # 📜 끼리의 선은 「같은 저자 안」과 「저자를 넘어」를 갈라야 뜻이 있다.
-    # 2026-09-21 의 「읽은 것은 나란히 놓인다」는 **저자를 넘는 선이 드물다**는 말이지
+    # 2026-09-21 의 「간접경험은 나란히 놓인다」는 **저자를 넘는 선이 드물다**는 말이지
     # 선이 하나도 없다는 말이 아니다 (당시 0선이었을 뿐).
     _author = lambda n: n.lstrip("📜").split("_")[0]
     안 = sum(1 for pr in 신 if len({_author(x) for x in pr}) == 1)
@@ -557,7 +557,7 @@ def layers():
     print(f"  🎞️→🍇 다이나모 {len(다이나모):>4}선   (언급 {다이나모_언급} → (ep,g)로 접음"
           + (f" · 생각원소 밖 가리킴 {밖}" if 밖 else "") + ")")
     print(f"     물린 생각원소 {len(물린_g)}/{len(gs)}"
-          f" — 안 물린 {len(gs) - len(물린_g)}편은 아직 겪은 것이 안 받친다")
+          f" — 안 물린 {len(gs) - len(물린_g)}편은 아직 직접경험이 안 받친다")
     공 = 공표_2026_09_21
     now = dict(god=len(신), 거울=len(거울), 다이나모=len(다이나모))
     차 = {k: now[k] - 공[k] for k in 공}
@@ -901,7 +901,7 @@ code {{ background:var(--soft); padding:1px 5px; border-radius:3px; font-size:12
 
 <h2>① 어디서 줄었나</h2>
 <div class="bars">
-  <div class="bar"><span class="lab">겪은 것</span>
+  <div class="bar"><span class="lab">직접경험</span>
     <span class="tr"><span class="fill" style="width:100%"></span></span><span class="num">{총}</span></div>
   <div class="bar"><span class="lab">심사 받을 자격</span>
     <span class="tr"><span class="fill mid" style="width:{바(통과)}"></span></span><span class="num">{통과}</span></div>
