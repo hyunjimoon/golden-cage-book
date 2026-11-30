@@ -14,8 +14,10 @@ on:
       - "scripts/12_bincan.py"
       - ".github/workflows/coverage-matrix.yml"
   workflow_dispatch:
-  schedule:
-    - cron: "17 6 * * *"
+# 2026-12-01 룰링 — 매일 cron을 뗐다. 날짜 도장이 자기 자신을 바꿔
+# 「변경 없음」이 영영 안 걸리고, 값이 그대로인데도 매일 한 커밋이 났다
+# (ec25268: 빈칸 6/40 · 어긋남 0 그대로, 실측 날짜만 11-29→11-30).
+# 이제 원고(chapters/**)가 갱신될 때만 돌고, 그때도 값이 같으면 안 적는다.
 
 permissions:
   contents: write
@@ -54,8 +56,13 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -z "$(git status --porcelain docs/coverage.md)" ]; then
-            echo "변경 없음 — 커밋 생략"; exit 0
+          # 날짜 도장은 매번 바뀐다 — 그 한 조각을 가리고 값만 견준다.
+          git show HEAD:docs/coverage.md \
+            | sed -E 's/실측 [0-9]{4}-[0-9]{2}-[0-9]{2}/실측 DATE/' > /tmp/cov_old.md
+          sed -E 's/실측 [0-9]{4}-[0-9]{2}-[0-9]{2}/실측 DATE/' docs/coverage.md > /tmp/cov_new.md
+          if cmp -s /tmp/cov_old.md /tmp/cov_new.md; then
+            git checkout -- docs/coverage.md
+            echo "값이 그대로다 — 날짜만 바뀌었으므로 커밋 생략"; exit 0
           fi
           git add docs/coverage.md
           git commit -m "chore: 빈칸 표 자동 갱신 [skip ci]"
