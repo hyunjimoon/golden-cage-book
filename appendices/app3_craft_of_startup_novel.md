@@ -8,6 +8,46 @@ purpose: 창업가가 자기 삶을 소설로 짓는 법 — 한글의 세 자�
 
 # 부록 3 — 한글같은 삶소설: 내 삶을 소설로 짓는 법
 
+## 조각천 모음
+
+아래 세 절은 **어떻게 조각내나**를 적는다. 그 법으로 실제로 잘라 둔 조각이 아래 표에 있다— 한 조각이 한 글이고, 「깔린 자리」가 그 조각이 본문에 닿은 모서리다.
+
+<!-- 조각천:시작 -->
+
+**조각 23 · 깔린 것 10 · 빈 것 13.** 조각은 혼자 서지 않는다— 깔린 자리가 그 조각의 모서리다. 빈 칸은 결함이 아니라 아직 안 꿰맨 자리다.
+
+| 조각 | 글 | 깔린 자리 |
+|:--:|:--|:--|
+| **31** | [옆 물고기가 물을 비춘다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/31_side_fish) | — 아직 안 깔림 |
+| **32** | [기억나는 변화는 실패한 변화였다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/32_remembered_change) | 4 시계 · 9 까마귀 |
+| **33** | [편향 0은 위선이다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/33_zero_bias) | 3 스테인굴레스 · 8 안개 |
+| **34** | [내 힘이 커지면 약속도 갱신한다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/34_renew_promise) | — 아직 안 깔림 |
+| **35** | [감동은 옮겨심는 것이다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/35_transplant) | — 아직 안 깔림 |
+| **36** | [여덟 번 움직여 확률을 1로](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/36_eight_moves) | — 아직 안 깔림 |
+| **37** | [환상 속에서 만든 것이 살아난다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/37_inside_fantasy) | — 아직 안 깔림 |
+| **38** | [착각이라 판정하는 자는 누구인가](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/38_who_judges) | — 아직 안 깔림 |
+| **39** | [왜 세 명이어야 하나](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/39_why_three) | 5 101₂호 |
+| **40** | [슬픔은 문학의 본질인가](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/40_sorrow_essence) | — 아직 안 깔림 |
+| **43** | [직렬이냐 병렬이냐](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/43_series_parallel) | — 아직 안 깔림 |
+| **44** | [끈끈이 트랩](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/44_sticky_trap) | — 아직 안 깔림 |
+| **45** | [안 하는 것도 하는 것](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/45_inaction_is_action) | 2 망원경 · 7 튤립구근 |
+| **48** | [양식은 그림자다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/48_form_is_shadow) | — 아직 안 깔림 |
+| **49** | [꿈꾸는 자만이 믿게 된다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/49_dreamer_believes) | 1 거울 · 6 나비 |
+| **50** | [리어왕은 별을 모른다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/50_lear_knows_no_star) | — 아직 안 깔림 |
+| **51** | [우연히 되는 일은 없다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/51_no_coincidence) | — 아직 안 깔림 |
+| **52** | [코비치는 스타인벡에게 일곱이었다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/52_covici_was_seven) | 9 까마귀 |
+| **53** | [아니오를 받아 적으면 조건이 된다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/53_no_becomes_condition) | — 아직 안 깔림 |
+| **54** | [약속의 크기는 부품 수가 정한다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/54_promise_size) | 2 망원경 · 7 튤립구근 |
+| **55** | [외치는 혁신 — 과거 고통을 미래 연료로](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/55_pain_as_fuel) | 10 101₃호 |
+| **56** | [사랑해야 유연해진다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/56_loving_makes_flexible) | 10 101₃호 |
+| **63** | [돌아오는 손](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/63_returning_hand) | 6 나비 |
+
+<!-- 조각천:끝 -->
+
+> 표는 `scripts/gen_patchwork.py` 가 편다. 손으로 고치면 다음에 덮인다— 조각이 늘거나 깔린 자리가 바뀌면 다시 돌린다.
+
+---
+
 삶을 소설로 쓰라는 말은 보통 「없던 일을 보태라」로 들린다. 거꾸로다.
 
 이번 달에만 이야기의 무대를 세 번 다시 꾸몄다. 세 번 다 혼자 했고, 세 번 다 안 끝났다. 7월에는 원고를 통째로 다시 짧게 썼다 — 2,353문장에서 1,390문장으로, 41%를 버렸다. 가장 많이 깎인 세 장이 전부 **남을 다루는 장**이었다.

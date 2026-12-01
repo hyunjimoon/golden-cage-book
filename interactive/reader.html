@@ -320,6 +320,52 @@
       font-size: 0.98em;
     }
 
+    /* 조각천 모음 (2026-12-02) — 부록3의 첫 표만 조각보로 편다.
+       원본은 그냥 markdown 표다: GitHub·docx·다른 글에서는 표로 읽히고 여기서만 조각이 된다.
+       🚫 생 HTML 을 원고에 넣지 않는다 — 원고에 새 꼴을 요구하면 SSOT 가 둘이 된다. */
+    body[data-file="app3_craft_of_startup_novel"] .content table {
+      display: block;
+      border: 0;
+      margin: 18px 0 26px;
+    }
+    body[data-file="app3_craft_of_startup_novel"] .content thead { display: none; }
+    body[data-file="app3_craft_of_startup_novel"] .content tbody {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+      gap: 10px;
+    }
+    body[data-file="app3_craft_of_startup_novel"] .content tbody tr {
+      display: block;
+      padding: 11px 13px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.022);
+    }
+    body[data-file="app3_craft_of_startup_novel"] .content tbody td {
+      display: block;
+      border: 0;
+      padding: 0;
+    }
+    /* 첫 칸 = 조각 번호 (작게, 모서리에) */
+    body[data-file="app3_craft_of_startup_novel"] .content tbody td:first-child {
+      font-size: 0.72em;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      text-align: left;
+      margin-bottom: 4px;
+    }
+    /* 가운데 칸 = 글 제목 */
+    body[data-file="app3_craft_of_startup_novel"] .content tbody td:nth-child(2) {
+      font-size: 0.97em;
+      line-height: 1.42;
+    }
+    /* 끝 칸 = 깔린 자리. 안 깔린 조각은 흐리게 둔다 — 빈 칸도 읽혀야 한다 */
+    body[data-file="app3_craft_of_startup_novel"] .content tbody td:last-child {
+      margin-top: 7px;
+      font-size: 0.76em;
+      color: var(--dim);
+    }
+
     .content blockquote.bq-grid {
       border-left: 2px solid rgba(255, 255, 255, 0.12);
       background: transparent;
@@ -750,6 +796,7 @@
     const params = new URLSearchParams(window.location.search);
     const requestedFile = params.get('file') || 'ch0_prologue';
     const file = ALIASES[requestedFile] || requestedFile;
+    document.body.dataset.file = file;   // 조각천 꼴이 이 한 글에만 걸리게 한다
     const qTerm = (params.get('q') || '').trim();   // element_map 점프: 이 구절을 찾아 하이라이트
     const curIdx = CHAPTERS.findIndex(c => c.id === file);
 
@@ -849,9 +896,9 @@
     //   생각 빚 장부는 references.html(자동생성 SSOT)이 정본 — app4_references.md는 stale 사본이라 2026-07-27 삭제
     const APPENDICES = [
       { group: '부록', items: [
-        { id: 'app1_romantic_trilogy',     label: '낭만의심 3부작' },
+        { href: 'glossary.html',           label: '이 책의 말 (용어)' },
         { id: 'app3_craft_of_startup_novel', label: '한글같은 삶소설' },
-        { href: 'glossary.html',           label: '이 책의 말 (용어)' }
+        { id: 'app1_romantic_trilogy',     label: '낭만의심장' }
       ] }
     ];
     APPENDICES.forEach(g => {
