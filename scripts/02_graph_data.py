@@ -552,8 +552,10 @@ if CORNER:
         out = {}
         fr = fm.get("마찰", "")
         if fr:
+            fr = fr.strip()
             out["conf"] = re.split(r"\s*\(2\d{3}-", fr)[0].strip()   # 얹힘 앞 토막
-            if out["conf"] != fr.strip(): out["confall"] = fr.strip()
+            tail = fr[len(out["conf"]):].strip().strip("()").strip()
+            if tail: out["more"] = tail                              # 날짜 붙은 얹힘 — 안 깎는다
         amb = fm.get("양가감정", "")
         if amb:
             pair = []
