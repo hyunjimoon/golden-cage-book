@@ -532,16 +532,43 @@ if CORNER:
     edges = [e for e in edges if e["s"] not in _drop and e["t"] not in _drop]
     node_ids -= _drop
 
-    _EPT = {}
+    _EPT, _EPF = {}, {}
     for _f in os.listdir(EPISODES_DIR):
-        _m = re.match(r"^(ep\d+)_(.+)\.md$", _f)
-        if _m: _EPT[_m.group(1)] = _m.group(2).replace("_", " ")
+        _m = re.match(r"^(ep\d+)_(.+)\.md$", unicodedata.normalize("NFC", _f))
+        if _m:
+            _EPT[_m.group(1)] = _m.group(2).replace("_", " ")
+            _EPF[_m.group(1)] = os.path.join(EPISODES_DIR, _f)
+
+    # ── 🫀 갈등 하나 · 양가감정 둘 (2026-12-02 신설) ────────────────────────────
+    #  왜 — 직접경험 점이 지도에서 **제목만** 들고 있었다. 「그 장 세 원소를 꿰는 실은
+    #  감정」이 규약인데(gcb #186), 꿰는 쪽인 감정이 지도에 한 글자도 없었다.
+    #  ⚠️ 자를 새로 만들지 않는다 — 갈등은 일화 frontmatter `마찰:` 이 이미 쥐고 있고,
+    #     그 옆칸 `양가감정:` 하나만 더 선다. 낱말은 09_rotor_stator 의 묶음 열넷에서만 쓴다.
+    #  갈등은 한 줄로 보이고(얹힘 앞 토막), 카드가 얹힘까지 펼친다 — 날짜가 붙은 기록이라 안 깎는다.
+    def _ep_heart(eid):
+        p = _EPF.get(eid)
+        if not p: return {}
+        fm = parse_fm(p)
+        out = {}
+        fr = fm.get("마찰", "")
+        if fr:
+            out["conf"] = re.split(r"\s*\(2\d{3}-", fr)[0].strip()   # 얹힘 앞 토막
+            if out["conf"] != fr.strip(): out["confall"] = fr.strip()
+        amb = fm.get("양가감정", "")
+        if amb:
+            pair = []
+            for part in amb.split(" · "):
+                bits = re.split(r"\s+—\s+", part.strip(), maxsplit=1)
+                if len(bits) == 2: pair.append([bits[0].strip(), bits[1].strip()])
+            if pair: out["amb"] = pair
+        return out
+
     for _ch, _v in sorted(CORNER.items()):
         for _e in _v["ep"]:                       # 경험 — §1 이 쥔 일화
             _id = "ex_%d_%s" % (_ch, _e)
             nodes.append({"id": _id, "label": "🎞️ " + _EPT.get(_e, _e), "depth": 3,
                           "marr_layer": 3, "layer": "episode", "r": 11, "chap": _ch,
-                          "pos": POS_SELF, "pole": "", "ep": _e})
+                          "pos": POS_SELF, "pole": "", "ep": _e, **_ep_heart(_e)})
             node_ids.add(_id); edges.append({"s": _id, "t": "ch%d" % _ch, "w": 1})
         for _g in _v["g"]:                        # 지식 — §2 가 세운 것 (이름 그대로)
             _id = "kn_%d_%s" % (_ch, re.sub(r"\s+", "_", _g))
@@ -799,12 +826,51 @@ if os.path.exists(_ledger):
             _lead[int(_p[1])] = _p[2]
 
 _PCOL = {"다":"#F08A3C", "세":"#C9B99A", "세다":"#E07AC8"}   # 09_rotor_stator 와 같은 색
+
+# ── 👥 인물 셋이 제 소개를 들고 선다 (2026-12-02 신설) ────────────────────────
+#  왜 — 띠 셋이 색과 장 범위만 들고 있어 **누구인지는 지도 밖에 있었다.** 다·세·세다는
+#  장이 아니라 책 전체를 가로지르는 상징인데, 집으면 아무 말도 안 했다.
+#  ⚠️ 글자를 여기 베끼지 않는다 — 원고 `0_인물소개.md` 를 읽는다. SSOT 는 원고다.
+_CAST_PAGE = "0_인물소개"
+_CAST_RD = "ch0_characters"        # reader.html 의 같은 면 (interactive/reader.html:742)
+def _cast():
+    pg = _pages.get(_CAST_PAGE, "")
+    if not pg:
+        print("   🚨 0_인물소개 를 못 읽었다 — 인물 띠가 소개 없이 선다")
+        return {}
+    out = {}
+    # 질문지 둘 — 「다:」·「세:」 로 받아 적힌 자리. 세다는 질문지에 없다(5장에서 태어나므로).
+    def _qa(head):
+        m = re.search(r"\*\*Q\.\s*" + head + r".*?\*\*\n(.*?)\n\s*\n", pg, re.S)
+        if not m: return {}
+        d = {}
+        for ln in m.group(1).split("\n"):
+            k = re.match(r"^(세다|다|세):\s*(.+)$", ln.strip())
+            if k: d[k.group(1)] = k.group(2).strip()
+        return d
+    want, fear = _qa("What do you desire\\?"), _qa("What do you fear\\?")
+    for who in ("다", "세", "세다"):
+        m = re.search(r"^##\s*" + who + r"\s*$\n(.*?)(?=^##\s|\n---)", pg, re.S | re.M)
+        if not m: continue
+        body = m.group(1)
+        first = next((l.strip() for l in body.split("\n") if l.strip()), "")
+        g = lambda k: (re.search(r"\*\*" + k + r"\*\*\s*:\s*(.+)$", body, re.M) or [None, ""])[1].strip()
+        d = {"one": first, "strong": g("강점"), "debt": g("빚")}
+        if want.get(who): d["want"] = want[who]
+        if fear.get(who): d["fear"] = fear[who]
+        # 닻은 **재서** 단다 — 못 재면 면 머리로 보낸다(생성기 전체와 같은 규약)
+        d["rd"] = _CAST_RD + ("|" + first.rstrip(".") if first.rstrip(".") in pg else "")
+        out[who] = d
+    return out
+_CAST = _cast()
+
 bands = []
 for _who in ("세", "다", "세다"):
     _ch = sorted(c for c in _CHF if _say[c][_who] > 0)
     bands.append({"id": _who, "label": _who, "color": _PCOL[_who], "chaps": _ch,
                   "say": {str(c): _say[c][_who] for c in _ch},
-                  "lead": sorted(c for c, w in _lead.items() if w == _who)})
+                  "lead": sorted(c for c, w in _lead.items() if w == _who),
+                  **_CAST.get(_who, {})})
 bands.append({"id": "📕", "label": "붉은 일기장", "color": "#B4443A",
               "chaps": sorted(c for c in _CHF if _book.get(c)),
               "say": {}, "lead": [],
