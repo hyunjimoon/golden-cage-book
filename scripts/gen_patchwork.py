@@ -25,6 +25,13 @@ CH = {"ch1_mirror_cage": "1 거울", "ch2_telescope_cage": "2 망원경",
       "ch7_tulip_nest": "7 튤립구근", "ch8_mist_nest": "8 안개",
       "ch9_raven_nest": "9 까마귀", "ch10_mirror_close": "10 101₃호"}
 ORDER = list(CH)
+# 사이드바 점과 **같은 색**이어야 한 색이 한 장을 가리킨다. reader.html 의 CH_COLORS 를 베낀다.
+#   ⚠️ 베낀 값이라 저쪽이 바뀌면 여기가 갈린다 — 색을 고칠 일이 생기면 두 곳을 같이 본다.
+DOT = {"ch1_mirror_cage": "#6A86FF", "ch6_butterfly_nest": "#6A86FF",
+       "ch2_telescope_cage": "#A882E8", "ch7_tulip_nest": "#A882E8",
+       "ch3_glass_cage": "#FF6F63", "ch8_mist_nest": "#FF6F63",
+       "ch4_clock_cage": "#3FB45C", "ch9_raven_nest": "#3FB45C",
+       "ch5_mirror_nest": "#B9C2CE", "ch10_mirror_close": "#B9C2CE"}
 
 
 def laid():
@@ -89,23 +96,52 @@ def _band(full, total):
 
 
 def build():
+    """🗳️ /reader 8:0 (2026-12-04) — 받친 것과 못 받친 것을 **두 무리로 가른다.**
+
+    까닭: 스물셋을 똑같이 그려 놓고 머리글만 10 이라 적으니 눈이 그 수를 못 믿었다.
+    두 무리로 갈리면 ⑴ 10/23 이 보이고 ⑵ 켜가 저절로 서고 ⑶ 막대가 머리에 선다.
+    🌗 값진 반대(황미선) — **못 받친 열셋을 위로 올리자**, 현장은 안 된 것부터 본다.
+       안 뒤집었다. 뒤집으면 「열셋 실패」로 읽히고, 그건 docs/README 가 버린 읽기다.
+       순서는 한 줄이면 바뀐다 — `for seg in (DONE, TODO)` 를 뒤집으면 된다.
+    """
     L, rows = laid(), patches()
-    lines = ["| 조각 | 글 | 깔린 자리 |", "|:--:|:--|:--|"]
-    for n, slug, title in rows:
-        where = sorted(L.get(n, ()), key=ORDER.index)
-        seat = " · ".join(CH[c] for c in where) if where else "— 아직 안 깔림"
-        lines.append(f"| **{n}** | [{title}]({BASE}docs/essays/{slug}) | {seat} |")
     full = sum(1 for n, _, _ in rows if n in L)
-    band = _band(full, len(rows))
     seats = sum(len(v) for v in L.values())
     thin = sum(1 for c in ORDER if sum(1 for v in L.values() if c in v) <= 1)
-    # 🌗 변명이 아니라 자리를 적는다 — 「결함이 아니다」는 주장이 아니었다(2026-12-03).
+    pct = round(full / max(len(rows), 1) * 100)
+    bar = ('<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;'
+           'margin:.5rem 0 1rem;border:1px solid currentColor">'
+           f'<div style="width:{pct}%;background:currentColor;opacity:.75"></div>'
+           f'<div style="width:{100-pct}%;background:transparent"></div></div>')
     head = (f"**받친 것 {full} / {len(rows)} · 닿은 자리 {seats}.** "
             "이 표는 「좋은 글인가」를 안 묻는다 — **「이 책을 받치는가」만 묻는다.** "
-            # ⚠️ 「5장」은 이 책에서 장 번호다. 세는 수는 **{thin}/10** 꼴로 적어 두 뜻을 막는다.
-            f"열 장 전부에 하나씩은 닿았으나 **{thin}/10 장이 아직 한 조각뿐이다.** "
-            f"남은 {len(rows) - full}편은 품질이 낮아서가 아니라 **받칠 대사를 아직 못 찾은 것**이다.\n")
-    return OPEN + "\n\n" + band + "\n" + head + "\n" + "\n".join(lines) + "\n\n" + CLOSE
+            f"열 장 전부에 하나씩은 닿았으나 **{thin}/10 장이 아직 한 조각뿐이다.**\n"
+            + bar)
+
+    def seat_html(n):
+        where = sorted(L.get(n, ()), key=ORDER.index)
+        return " ".join(
+            f'<span style="white-space:nowrap"><i style="display:inline-block;width:7px;'
+            f'height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;'
+            f'background:{DOT[c]}"></i>{CH[c]}</span>' for c in where)
+
+    def table(items, cols, empty):
+        if not items:
+            return f"_{empty}_\n"
+        out = [f"| 조각 | 글 | {cols} |", "|:--:|:--|:--|"]
+        for n, slug, title in items:
+            out.append(f"| **{n}** | [{title}]({BASE}docs/essays/{slug}) "
+                       f"| {seat_html(n) if n in L else '—'} |")
+        return "\n".join(out) + "\n"
+
+    DONE = [r for r in rows if r[0] in L]
+    TODO = [r for r in rows if r[0] not in L]
+    # ⚠️ 수를 한글로 박지 마라 — 조각이 늘면 「열셋」이 거짓이 된다(2026-12-04 고침).
+    body = (f"#### 받쳤다 — {len(DONE)}편\n\n{table(DONE, '깔린 자리', '아직 없다')}\n"
+            f"#### 아직 못 받쳤다 — {len(TODO)}편\n\n"
+            "받칠 대사를 아직 못 찾은 것이다. 품질로 떨어진 글이 하나도 없다.\n\n"
+            f"{table(TODO, '찾는 중', '전부 받쳤다')}")
+    return OPEN + "\n\n" + _band(full, len(rows)) + "\n" + head + "\n" + body + "\n" + CLOSE
 
 
 def main():
