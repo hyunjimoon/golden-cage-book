@@ -51,6 +51,41 @@ def patches():
     return rows
 
 
+def _band(full, total):
+    """가로 띠 셋 — 누르면 그 걸음의 글이 열린다.
+
+    ⚠️ `<style>` 블록도 `<script>` 도 쓰지 않는다. reader.html 은 innerHTML 로 넣으므로
+       script 는 안 돌고, style 은 마크다운 줄처리에 먹힐 수 있다. **인라인 style 만** 쓴다 —
+       GitHub 은 그걸 떼지만 그때는 글자만 남아 그대로 읽힌다. 접기는 <details> 로 — JS 가 필요 없다.
+    ⚠️ 블록 안에 **빈 줄을 두지 않는다.** 빈 줄이 들어가면 마크다운이 끊고 <p> 를 끼운다.
+    """
+    CARD = ("flex:1 1 180px;min-width:0;border:1px solid currentColor;border-radius:9px;"
+            "padding:12px 14px;opacity:.95")
+    SUM = "cursor:pointer;list-style:none;font-weight:600;font-size:1.05rem"
+    NUM = "font-family:ui-monospace,Menlo,monospace;font-size:1.5rem;display:block;margin:.2rem 0"
+    SUB = "font-size:.85rem;opacity:.7;margin:0"
+    BODY = "font-size:.88rem;margin:.6rem 0 0;line-height:1.6"
+    def card(nm, does, num, unit, inner):
+        return (f'<details style="{CARD}"><summary style="{SUM}">{nm} ▸</summary>'
+                f'<span style="{NUM}">{num}<small style="font-size:.6em;opacity:.7"> {unit}</small></span>'
+                f'<p style="{SUB}">{does}</p><p style="{BODY}">{inner}</p></details>')
+    return (
+        '<p style="margin:.2rem 0 .6rem"><b>고치 → 실 → 천.</b> 걸음마다 단위가 하나다. '
+        '누르면 그 걸음의 글이 열린다. <b>이 부록은 셋째 걸음(천)의 장부다.</b></p>'
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 1.2rem">'
+        + card("고치", "쓴 글이 쌓인다", COCOON, "편",
+               f'이 저장소의 공개 이슈에 쓴 글 전부다. 아직 아무 자도 안 걸렸다 — '
+               f'세기만 한다. <a href="{C155}">{ASOF} 실측 →</a>')
+        + card("실", "글을 올로 가른다", YARN, "올",
+               f'조각글을 이어 붙인 글 68편에서 올 {YARN}개를 갈랐다. '
+               f'둥지가 많은 곳은 #78 노래 · #166 현황판 · #177 이미지화 언어다. '
+               f'<a href="{C155}">목록 전수 →</a>')
+        + card("천", "올이 본문을 받친다", f"{full} / {total}", "조각",
+               '아래 표가 그 장부다. 한 조각이 한 글이고, 「깔린 자리」가 그 조각이 '
+               '본문에 닿은 모서리다. 빈 칸은 결함이 아니라 아직 안 꿰맨 자리다.')
+        + '</div>')
+
+
 def build():
     L, rows = laid(), patches()
     lines = ["| 조각 | 글 | 깔린 자리 |", "|:--:|:--|:--|"]
@@ -59,12 +94,7 @@ def build():
         seat = " · ".join(CH[c] for c in where) if where else "— 아직 안 깔림"
         lines.append(f"| **{n}** | [{title}]({BASE}docs/essays/{slug}) | {seat} |")
     full = sum(1 for n, _, _ in rows if n in L)
-    band = ("**고치 → 실 → 천.** 걸음마다 단위가 하나다. "
-            f"**이 부록은 셋째 걸음(천)의 장부다.**\n\n"
-            "| 걸음 | 하는 일 | 단위 | 지금 |\n|:--|:--|:--|:--|\n"
-            f"| **고치** | 쓴 글이 쌓인다 | 편 | {COCOON} ([{ASOF}]({C155})) |\n"
-            f"| **실** | 글을 올로 가른다 | 올 | {YARN} ([{ASOF}]({C155})) |\n"
-            f"| **천** | 올이 본문을 받친다 | 조각 | **{full}** / {len(rows)} |\n")
+    band = _band(full, len(rows))
     head = (f"**조각 {len(rows)} · 깔린 것 {full} · 빈 것 {len(rows) - full}.** "
             "조각은 혼자 서지 않는다— 깔린 자리가 그 조각의 모서리다. "
             "빈 칸은 결함이 아니라 아직 안 꿰맨 자리다.\n")
