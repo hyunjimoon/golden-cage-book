@@ -65,6 +65,8 @@ def _band(full, total):
     NUM = "font-family:ui-monospace,Menlo,monospace;font-size:1.5rem;display:block;margin:.2rem 0"
     SUB = "font-size:.85rem;opacity:.7;margin:0"
     BODY = "font-size:.88rem;margin:.6rem 0 0;line-height:1.6"
+    # 날 <a> 는 reader.html 의 링크 색을 못 받아 기본 파랑으로 뜬다(실측). 글자색을 물려받게 한다.
+    LNK = "color:inherit;text-decoration:underline;text-underline-offset:3px"
     def card(nm, does, num, unit, inner):
         return (f'<details style="{CARD}"><summary style="{SUM}">{nm} ▸</summary>'
                 f'<span style="{NUM}">{num}<small style="font-size:.6em;opacity:.7"> {unit}</small></span>'
@@ -75,11 +77,11 @@ def _band(full, total):
         '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 1.2rem">'
         + card("고치", "쓴 글이 쌓인다", COCOON, "편",
                f'이 저장소의 공개 이슈에 쓴 글 전부다. 아직 아무 자도 안 걸렸다 — '
-               f'세기만 한다. <a href="{C155}">{ASOF} 실측 →</a>')
+               f'세기만 한다. <a href="{C155}" style="{LNK}">{ASOF} 실측 →</a>')
         + card("실", "글을 올로 가른다", YARN, "올",
                f'조각글을 이어 붙인 글 68편에서 올 {YARN}개를 갈랐다. '
                f'둥지가 많은 곳은 #78 노래 · #166 현황판 · #177 이미지화 언어다. '
-               f'<a href="{C155}">목록 전수 →</a>')
+               f'<a href="{C155}" style="{LNK}">목록 전수 →</a>')
         + card("천", "올이 본문을 받친다", f"{full} / {total}", "조각",
                '아래 표가 그 장부다. 한 조각이 한 글이고, 「깔린 자리」가 그 조각이 '
                '본문에 닿은 모서리다. 빈 칸은 결함이 아니라 아직 안 꿰맨 자리다.')
