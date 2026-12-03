@@ -14,6 +14,11 @@ TARGET = os.path.join(ROOT, "appendices", "app3_craft_of_startup_novel.md")
 BASE = "https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file="
 OPEN, CLOSE = "<!-- 조각천:시작 -->", "<!-- 조각천:끝 -->"
 
+# 고치·실 두 수는 **이 저장소 밖**(이슈)에서 센 것이라 여기서 못 센다. 그래서 잰 날을 같이 박는다.
+#   늙으면 #155 에서 다시 세어 이 두 줄만 고친다. 천 한 줄은 아래 build() 가 매번 직접 센다.
+COCOON, YARN, ASOF = 935, 462, "2026-12-03"
+C155 = "https://github.com/hyunjimoon/golden-cage-book/issues/155#issuecomment-7371803432"
+
 CH = {"ch1_mirror_cage": "1 거울", "ch2_telescope_cage": "2 망원경",
       "ch3_glass_cage": "3 스테인굴레스", "ch4_clock_cage": "4 시계",
       "ch5_mirror_nest": "5 101₂호", "ch6_butterfly_nest": "6 나비",
@@ -54,10 +59,16 @@ def build():
         seat = " · ".join(CH[c] for c in where) if where else "— 아직 안 깔림"
         lines.append(f"| **{n}** | [{title}]({BASE}docs/essays/{slug}) | {seat} |")
     full = sum(1 for n, _, _ in rows if n in L)
+    band = ("**고치 → 실 → 천.** 걸음마다 단위가 하나다. "
+            f"**이 부록은 셋째 걸음(천)의 장부다.**\n\n"
+            "| 걸음 | 하는 일 | 단위 | 지금 |\n|:--|:--|:--|:--|\n"
+            f"| **고치** | 쓴 글이 쌓인다 | 편 | {COCOON} ([{ASOF}]({C155})) |\n"
+            f"| **실** | 글을 올로 가른다 | 올 | {YARN} ([{ASOF}]({C155})) |\n"
+            f"| **천** | 올이 본문을 받친다 | 조각 | **{full}** / {len(rows)} |\n")
     head = (f"**조각 {len(rows)} · 깔린 것 {full} · 빈 것 {len(rows) - full}.** "
             "조각은 혼자 서지 않는다— 깔린 자리가 그 조각의 모서리다. "
             "빈 칸은 결함이 아니라 아직 안 꿰맨 자리다.\n")
-    return OPEN + "\n\n" + head + "\n" + "\n".join(lines) + "\n\n" + CLOSE
+    return OPEN + "\n\n" + band + "\n" + head + "\n" + "\n".join(lines) + "\n\n" + CLOSE
 
 
 def main():
