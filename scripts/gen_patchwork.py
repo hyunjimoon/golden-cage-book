@@ -83,8 +83,8 @@ def _band(full, total):
                f'둥지가 많은 곳은 #78 노래 · #166 현황판 · #177 이미지화 언어다. '
                f'<a href="{C155}" style="{LNK}">목록 전수 →</a>')
         + card("천", "올이 본문을 받친다", f"{full} / {total}", "조각",
-               '아래 표가 그 장부다. 한 조각이 한 글이고, 「깔린 자리」가 그 조각이 '
-               '본문에 닿은 모서리다. 빈 칸은 결함이 아니라 아직 안 꿰맨 자리다.')
+               '아래 표가 그 장부다. 한 조각이 한 글이고, 「깔린 자리」는 '
+               '그 글이 본문에 닿은 곳이다.')
         + '</div>')
 
 
@@ -97,9 +97,14 @@ def build():
         lines.append(f"| **{n}** | [{title}]({BASE}docs/essays/{slug}) | {seat} |")
     full = sum(1 for n, _, _ in rows if n in L)
     band = _band(full, len(rows))
-    head = (f"**조각 {len(rows)} · 깔린 것 {full} · 빈 것 {len(rows) - full}.** "
-            "조각은 혼자 서지 않는다— 깔린 자리가 그 조각의 모서리다. "
-            "빈 칸은 결함이 아니라 아직 안 꿰맨 자리다.\n")
+    seats = sum(len(v) for v in L.values())
+    thin = sum(1 for c in ORDER if sum(1 for v in L.values() if c in v) <= 1)
+    # 🌗 변명이 아니라 자리를 적는다 — 「결함이 아니다」는 주장이 아니었다(2026-12-03).
+    head = (f"**받친 것 {full} / {len(rows)} · 닿은 자리 {seats}.** "
+            "이 표는 「좋은 글인가」를 안 묻는다 — **「이 책을 받치는가」만 묻는다.** "
+            # ⚠️ 「5장」은 이 책에서 장 번호다. 세는 수는 **{thin}/10** 꼴로 적어 두 뜻을 막는다.
+            f"열 장 전부에 하나씩은 닿았으나 **{thin}/10 장이 아직 한 조각뿐이다.** "
+            f"남은 {len(rows) - full}편은 품질이 낮아서가 아니라 **받칠 대사를 아직 못 찾은 것**이다.\n")
     return OPEN + "\n\n" + band + "\n" + head + "\n" + "\n".join(lines) + "\n\n" + CLOSE
 
 
