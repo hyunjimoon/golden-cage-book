@@ -165,7 +165,7 @@ BAND_SYMS = {"📕", "🔫", "🧫"}
 # 장 이름도 글자로 쓴다 (룰링 2026-11-25 — 상징과 같은 까닭). 이모지가 제 색을 들고 와
 #   짝색 다섯과 부딪혔고, 🧫이 10장과 세를 겹쳐 가리켰다. 주소는 안 바꾼다 — 라벨만 간다.
 CHAP = {1:"1 거울",2:"2 망원경",3:"3 스테인굴레스",4:"4 시계",5:"5 101₂호",
-        6:"6 나비",7:"7 튤립",8:"8 안개",9:"9 까마귀",10:"10 투향"}
+        6:"6 나비",7:"7 튤립구근",8:"8 안개",9:"9 까마귀",10:"10 101₃호"}
 def _chaps(*fields):
     """'5·7·부2' · '7·9장' · '1-4' · '전' · 9 → {장번호}. 부록·전반은 0(전반) 으로."""
     out=set()
@@ -278,18 +278,37 @@ for gf in god_files:
     gid = gf.replace(".md", "")
     if gid in node_ids: continue
     fm = parse_fm(os.path.join(GODS_DIR, gf))
+    # 📏 읽는 이가 못 읽는 이름을 지도에 걸지 않는다 — 「La Peste」가 아니라 「페스트」.
+    #   한국어를 **지어내지 않는다**. 이미 적혀 있는 자리 둘만 쓴다:
+    #   ⑴ frontmatter `work_ko:` ⑵ 파일 이름의 한글 토막(= 자장이 주소로 쓴 그 이름).
+    #   둘 다 없으면 원어를 그대로 둔다 — 적힌 적 없는 이름은 빈칸으로 남긴다.
     label = fm.get("work", gid)
+    _ko = (fm.get("work_ko") or "").strip()
+    if not _ko:
+        _stem = gid.replace("📜", "").split("_")[-1].strip()
+        if _stem and (any("\uac00" <= c <= "\ud7a3" for c in _stem) or _stem.isdigit()):
+            _ko = _stem
+    if _ko: label = _ko
     if not label or label == gid:
         label = gid.replace("📜", "")
+    # 📜 파일이 둘을 따로 적어 둔다 — `chapter:` 는 **제 장 하나**,
+    #   `chapter_label:` 은 **걸리는 장 전부**. 전에는 둘을 한 자루에 부어 min 을 집었고,
+    #   그래서 정전 다섯이 제 장이 아니라 **가장 이른 장**에 섰다
+    #   (검은튤립 7→5 · 안개 8→2 · M. Butterfly 6→5 · 삼국유사 9→4 · 1984 5→1).
+    #   자를 새로 세우지 않는다 — 원고가 이미 적어 둔 칸을 안 버리면 된다.
+    _own = _chaps(fm.get("chapter",""))
     _cs = _chaps(fm.get("chapter_label",""), fm.get("chapter",""))
     # 📜 가 「왜 그 장인가」를 적어 둔 유일한 자리 = 본문 첫 줄.
     #   까닭 칸을 새로 만들지 않는다 — 35편 × 평균 두 장을 손으로 채우게 되고, 자가 하나 는다.
     #   원고가 이름을 안 부르는 선(신고 선)에서 독자가 읽을 것은 이 한 줄뿐이다.
     _body = open(os.path.join(GODS_DIR, gf), encoding='utf-8').read().split("---", 2)[-1]
+    # 인용 토막으로 시작하는 파일이 있어 카드에 「> **인공심장.**」처럼 꼴글자가 샜다.
+    #   꼴만 벗긴다 — 글자는 안 고친다(저자 문장이다).
     _why = next((l.strip() for l in _body.split("\n")
                  if l.strip() and not l.startswith("#")), "")
+    _why = re.sub(r"^[>\s]+", "", _why).replace("**", "")
     nodes.append({"id": gid, "label": "📜 " + label, "layer": "god",
-                  "chap": (min(_cs) if _cs else 0),
+                  "chap": (min(_own) if _own else (min(_cs) if _cs else 0)),
                   "pos": (POS_SELF if _cs else POS_NONE),
                   "why": _why[:90],
                   "vpath": _vp(os.path.join(GODS_DIR, gf))})
@@ -545,6 +564,14 @@ if CORNER:
     #  ⚠️ 자를 새로 만들지 않는다 — 갈등은 일화 frontmatter `마찰:` 이 이미 쥐고 있고,
     #     그 옆칸 `양가감정:` 하나만 더 선다. 낱말은 09_rotor_stator 의 묶음 열넷에서만 쓴다.
     #  갈등은 한 줄로 보이고(얹힘 앞 토막), 카드가 얹힘까지 펼친다 — 날짜가 붙은 기록이라 안 깎는다.
+    def _ep_fm_chap(eid):
+        """일화 파일이 `투향장:` 에 적은 장. 안 적혔으면 0 — 「쓰려고 정한 것」이라 비어도 정상이다."""
+        p = _EPF.get(eid)
+        if not p: return 0
+        fm = parse_fm(p)
+        m = re.match(r"\s*(\d+)", str(fm.get("투향장", "")))
+        return int(m.group(1)) if m else 0
+
     def _ep_heart(eid):
         p = _EPF.get(eid)
         if not p: return {}
@@ -565,13 +592,23 @@ if CORNER:
             if pair: out["amb"] = pair
         return out
 
+    # 🎞️ 경험 — §1 이 쥔 일화. **점 하나, 선 여럿**이다(정전과 같은 꼴).
+    #   전에는 장마다 점을 새로 지어, 두 장에 선 일화 하나(ep02)가 똑같은 점 둘로 보였다.
+    #   「점이 아니라 선이다」는 이 지도의 규칙이고, 일화만 예외일 까닭이 없다.
+    #   앉는 장 = 일화 파일이 `투향장:` 에 적은 장(원고에 든 장 안에 있을 때만), 없으면 가장 이른 장.
+    _ep_chs = {}
     for _ch, _v in sorted(CORNER.items()):
-        for _e in _v["ep"]:                       # 경험 — §1 이 쥔 일화
-            _id = "ex_%d_%s" % (_ch, _e)
-            nodes.append({"id": _id, "label": "🎞️ " + _EPT.get(_e, _e), "depth": 3,
-                          "marr_layer": 3, "layer": "episode", "r": 11, "chap": _ch,
-                          "pos": POS_SELF, "pole": "", "ep": _e, **_ep_heart(_e)})
-            node_ids.add(_id); edges.append({"s": _id, "t": "ch%d" % _ch, "w": 1})
+        for _e in _v["ep"]: _ep_chs.setdefault(_e, []).append(_ch)
+    for _e, _chs in _ep_chs.items():
+        _want = _ep_fm_chap(_e)
+        _seat = _want if _want in _chs else min(_chs)
+        _id = "ex_" + _e
+        nodes.append({"id": _id, "label": "🎞️ " + _EPT.get(_e, _e), "depth": 3,
+                      "marr_layer": 3, "layer": "episode", "r": 11, "chap": _seat,
+                      "pos": POS_SELF, "pole": "", "ep": _e, **_ep_heart(_e)})
+        node_ids.add(_id)
+        for _c in _chs: edges.append({"s": _id, "t": "ch%d" % _c, "w": 1})
+    for _ch, _v in sorted(CORNER.items()):
         for _g in _v["g"]:                        # 지식 — §2 가 세운 것 (이름 그대로)
             _id = "kn_%d_%s" % (_ch, re.sub(r"\s+", "_", _g))
             nodes.append({"id": _id, "label": _g, "depth": 2, "marr_layer": 2,
