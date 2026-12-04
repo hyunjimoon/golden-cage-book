@@ -46,10 +46,18 @@ CLUSTERS = [
  # 🚨 2026-12-01 — 씨앗 「고요」가 **말버릇 「~고요」**를 집고 있었다(「알았고요」·「보이려고요」).
  #    실측: 열 장 대사에서 걸린 103 건 중 정적을 뜻한 것 **0**. 평온이 여덟 칸 1위였던 까닭이 전부 이것이다.
  #    「들리는」을 「흔들리는」 때문에 뺀 것과 같은 꼴이라, 뒤에 조사·어미가 붙은 꼴만 받는다.
- ("평온",       ["평온","고요한","고요하","고요히","고요가","고요를","안도","숨이 트","편안","잔잔","후련"], ""),
- ("연민·고마움", ["고마","감사","미안","안타까","연민","뭉클","애틋","짠했"], "05-02 둘 다 가졌다"),
- ("경계·의심",   ["의심","경계","포획","수상","미심","떠보","간 보"], "05-02 세 전유"),
- ("절망·수치",   ["참담","부끄","수치","절망","한심","창피","민망","비참","낯 뜨","울었","눈물","울음"], ""),
+ ("평온",       ["평온","고요한","고요하","고요히","고요가","고요를","(?<!위)안도","숨이 트","편안","잔잔","후련"], ""),
+ # 🚨 2026-12-03 — 씨앗 「감사」가 **監査**를 집고 있었다(「자(尺) 자체를 감사하는 것」·「자를 감사하는 일」).
+ #    이 책에서 감사는 監査가 본업이라(9장 까마귀), 안 좁히면 그 장이 통째로 고마움으로 물든다.
+ #    고마움은 뒤에 합/해/드가 붙은 말투로만 선다. 「고마」가 나머지를 받는다.
+ ("연민·고마움", ["고마","감사[합해드]","미안","안타까","연민","뭉클","애틋","짠했"], "05-02 둘 다 가졌다"),
+ # 🚨 2026-12-03 — 씨앗 「경계」가 **境界**를 집고 있었다(「안개는 경계를 지웁니다」·「그 경계를 잃고」).
+ #    실측 4건 중 3건이 境界. 警戒는 뒤에 하/한/했/합/심이 붙은 꼴뿐이라 그 꼴만 받는다.
+ ("경계·의심",   ["의심","경계[하한했합심]","포획","수상","미심","떠보","간 보"], "05-02 세 전유"),
+ # 🚨 2026-12-03 — 씨앗 「수치」가 **數値**를 집고 있었다(「데 비트의 수치」·「수치 문턱」).
+ #    실측: chapters/ 전수 6건이 **전부 數値**, 羞恥 0건. 그 자리는 부끄·창피·민망이 이미 덮는다.
+ #    「수치심」은 지금 0건이다 — 구멍이 아니라 경계다.
+ ("절망·수치",   ["참담","부끄","수치심","절망","한심","창피","민망","비참","낯 뜨","울었","눈물","울음"], ""),
  # 🚨 2026-12-01 — 칸 넷을 세운다. #135 표결(2026-09-15)이 6~9장에 배정한 여덟 감정 중
  #    놀람·사랑·슬픔은 **셀 칸이 아예 없었고**, 절망과 죄책은 「절망·수치」 한 칸을 같이 썼다.
  #    다섯 칸으로 여덟을 재고 있었으니 배정이 내려왔는지 확인이 안 됐다.
@@ -59,7 +67,9 @@ CLUSTERS = [
  ("슬픔",       ["슬펐","슬픔","슬퍼","서러","쓸쓸","허전","먹먹","서글"], "09-15 표결 8장 세다"),
  ("죄책",       ["자책","죄책","죄스","내 탓","후회","양심"], "09-15 표결 9장 다"),
  ("분노",       ["분노","화가 나","화가 치","화를 냈","화를 내","짜증","분했","억울","역겨","혐오","미워","원망"], ""),
- ("장난",       ["웃었","웃음","장난","농담","유쾌","재밌","익살","깔깔"], ""),
+ # 🚨 2026-12-03 — 씨앗 「장난」이 **고장난·말장난**을 집고 있었다. 적중 둘이 전부 그것이었다.
+ #    05-02 에도 둘 다 0 이라 이 묶음이 내려가는 것은 구멍이 아니라 경계다.
+ ("장난",       ["웃었","웃음","(?<![고말])장난","농담","유쾌","재밌","익살","깔깔"], ""),
  ("해방",       ["해방","숨통"], ""),
  ("소진·물러남", ["지쳤","지친","무기력","허탈","체념","시들","식었","식은","텅 비","소진","넋"], "05-02 세의 가장 센 칸"),
  ("환희",       ["기뻤","기쁨","환희","벅찼","벅찬","신났","설렜","들떴","짜릿"], ""),
@@ -69,6 +79,17 @@ CHS = [("1","1 거울"),("2","2 망원경"),("3","3 스테인굴레스"),("4","4
        ("6","6 나비"),("7","7 튤립"),("8","8 안개"),("9","9 까마귀"),("10","10 투향")]
 CAST = [("다", DA), ("세", SE), ("세다", SEDA)]
 TAG = re.compile(r"^\*\*([^*:]{1,14}):\*\*")
+QUOTE = re.compile(r"^\s*>")
+# 🚨 2026-12-03 — 자가 `txt.count(씨앗)` 으로 셌다. **경계가 없는 부분문자열 세기**다.
+#    12-01 의 「고요」도, 오늘 걷어낸 數値·境界·監査·고장난·위안도도 전부 이 한 뿌리에서 나왔다.
+#    이제 씨앗은 **꼴**이다 — 글자 그대로 찾되, 경계가 필요한 씨앗만 제 자리에 괄호로 적는다.
+#    (「수치」처럼 참이 0 건인 씨앗은 꼴을 좁히는 대신 목록에서 뺐다.)
+SEED = {}
+def seed(sd):
+    """씨앗 하나를 찾는 꼴. 괄호가 없으면 글자 그대로다."""
+    if sd not in SEED:
+        SEED[sd] = re.compile(sd if any(c in sd for c in "[](?<!") else re.escape(sd))
+    return SEED[sd]
 TAIL = re.compile(r"[가-힣]{0,4}")
 FIRST = ("나는", "내가", "나를", "나도", "나에게", "나한테", "내 ", "우리는")
 W, LX = 1480, 64
@@ -89,12 +110,19 @@ def measure():
         if ch == "10": c = [p for p in c if "epilogue" not in p]
         assert len(c) == 1, f"ch{ch} 가 하나로 안 잡힌다: {c}"
         return c[0]
-    per, prof, ev, vec = {}, {}, {}, {}
+    # 🚨 2026-12-04 — 적중 수만 돌려주면 **분모가 없다.** 「다 26 대 세 11」은 대사량을
+    #    모르면 뜻이 없다(11-22→12-03 에 대사가 두 배로 늘었다). body = 그 입이 말한 글자 수.
+    per, prof, ev, vec, body = {}, {}, {}, {}, {}
     for ch, _ in CHS:
         cur, buf = None, {}
         for ln in N(open(pick(ch), encoding="utf-8").read()).splitlines():
             if ln.startswith("#"):
                 cur = None
+            # 🚨 2026-12-03 — `>` 로 시작하는 제사·인용 줄이 **직전 화자의 입**으로 세어졌다.
+            #    6장 다의 사랑 4 건 중 2 건이 남의 문장이었다. 화자도 안 바꾸고 셈에도 안 넣는다.
+            if QUOTE.match(ln):
+                buf.setdefault("인용", []).append(ln)
+                continue
             m = TAG.match(ln)
             if m: cur = m.group(1)
             if cur in ("다", "세", "세다"):
@@ -108,19 +136,20 @@ def measure():
             txt = "\n".join(buf.get(who, []))
             tot, words = 0, {}
             for name, seeds, _n in CLUSTERS:
-                n = sum(txt.count(s) for s in seeds)
+                n = sum(len(seed(s).findall(txt)) for s in seeds)
                 tot += n
                 if n: prof[(who, name)] = prof.get((who, name), 0) + n
                 for sd in seeds:
-                    for m in re.finditer(re.escape(sd), txt):
-                        w = (sd + TAIL.match(txt[m.end():]).group(0)).strip()
+                    for m in seed(sd).finditer(txt):
+                        w = (m.group(0) + TAIL.match(txt[m.end():]).group(0)).strip()
                         words[w] = words.get(w, 0) + 1
             per[(ch, who)] = tot
-            vec[(ch, who)] = [sum(txt.count(s) for s in seeds)
+            body[(ch, who)] = len(re.sub(r"\*\*[^*]{1,14}:\*\*|\s", "", txt))
+            vec[(ch, who)] = [sum(len(seed(s).findall(txt)) for s in seeds)
                               for _n, seeds, _x in CLUSTERS]
             if words:
                 ev[(ch, who)] = sorted(words.items(), key=lambda kv: (-kv[1], kv[0]))
-    return per, prof, ev, vec
+    return per, prof, ev, vec, body
 
 
 def signature(per, prof):
@@ -145,6 +174,14 @@ def signature(per, prof):
     return L
 
 
+def ro(w):
+    """받침에 맞는 「로/으로」 — 판 머리에 「사랑로」가 서던 자리다 (2026-12-03)."""
+    c = w[-1]
+    if not ("가" <= c <= "힣"):
+        return w + "로"
+    return w + ("로" if (ord(c) - 0xAC00) % 28 in (0, 8) else "으로")
+
+
 def story(old, new):
     """장부 두 벌을 견주어 「유의미한 감정변화」 한 줄을 짓는다."""
     if old is None:
@@ -162,9 +199,9 @@ def story(old, new):
                     said.append("%s장 %s의 감정이 %s" % (pb[1], w,
                                 "선다" if y == "O" else "사라진다"))
         elif pb[0] == "1위":
-            said.append("%s장 1위가 %s에서 %s로" % (pb[1], pa[2], pb[2]))
+            said.append("%s장 1위가 %s에서 %s" % (pb[1], pa[2], ro(pb[2])))
         elif pb[0] == "꼭대기":
-            said.append("%s의 꼭대기가 %s에서 %s로" % (pb[1], pa[2], pb[2]))
+            said.append("%s의 꼭대기가 %s에서 %s" % (pb[1], pa[2], ro(pb[2])))
         else:
             o, n = set(pa[1].split(" · ")), set(pb[1].split(" · "))
             for x in sorted(n - o): said.append("묶음 「%s」가 판에 올라온다" % x)
@@ -225,12 +262,15 @@ def build(per, prof, ev, vec, why=""):
                13.5, INK, op=.5))
 
     d14 = sum(per[(c, "다")] for c in "1234")
+    s14 = sum(per[(c, "세")] for c in "1234")
     d69 = sum(per[(c, "다")] for c in "6789")
     s69 = sum(per[(c, "세다")] for c in "6789")
     o.append(f'<rect x="{LX}" y="130" width="{W-2*LX}" height="58" rx="5" '
              f'fill="{NO}" fill-opacity=".10" stroke="{NO}" stroke-opacity=".40"/>')
-    o.append(t(LX + 16, 152, f"로터가 식었다 — 둥지 넷에서 다 {d69} 대 세다 {s69}. "
-                             f"1~4장의 다는 {d14} 이었다.", 16, NO, bold=True))
+    # ⚠️ 2026-12-03 — 다의 높이만 두 번 찍으면 둥지 쪽이 더 높아 「식었다」의 반대로 읽힌다.
+    #    식은 것은 높이가 아니라 **상대와 벌어진 거리**다. 그래서 네 수를 다 찍는다.
+    o.append(t(LX + 16, 152, f"로터가 식었다 — 1~4장은 다 {d14} 대 세 {s14}, "
+                             f"둥지 넷은 다 {d69} 대 세다 {s69}. 앞선 거리가 줄었다.", 16, NO, bold=True))
     o.append(t(LX + 16, 176, "그 1~4장도 깎여 있었고 오늘 되돌렸다 — 05-02 가 적어 둔 다의 몸 어휘 중 여섯이 0 이었다"
                              "(한심·서늘·뜨끔·숨이 막·참담·울었다). 넷을 1~3장에 다시 넣었다. 4장은 안 깎여 안 건드렸다.",
                13, NO, op=.85))
@@ -316,12 +356,21 @@ def build(per, prof, ev, vec, why=""):
             v = per[(c, who)]
             if v:
                 o.append(f'<circle cx="{xs[c]:.1f}" cy="{yo(v):.1f}" r="4.6" fill="{col}"/>')
-        # 선 끝에 직접 이름을 붙인다 (범례를 없앤다)
-        last = [c for c, _ in CHS if per[(c, who)]][-1]
-        tot = sum(per[(c, who)] for c, _ in CHS)
-        nudge = {"다": 16, "세": 5, "세다": -10}[who]
-        o.append(t(xs[last] + 15, yo(per[(last, who)]) + nudge,
-                   f"{who}  {tot}", 15, col, bold=True))
+    # 선 끝에 직접 이름을 붙인다 (범례를 없앤다)
+    # ⚠️ 2026-12-03 — 손으로 박아 둔 밀기 값 셋이 수가 움직이자 겹쳤다(9장 다 6 · 세다 5).
+    #    끝점을 모아 최소 간격만큼 벌린다 — 다음에 수가 또 움직여도 안 겹친다.
+    ends = []
+    for who, col in CAST:
+        pts = [c for c, _ in CHS if per[(c, who)]]
+        if not pts:
+            continue
+        ends.append([yo(per[(pts[-1], who)]), xs[pts[-1]], who, col,
+                     sum(per[(c, who)] for c, _ in CHS)])
+    ends.sort()
+    for i in range(1, len(ends)):
+        ends[i][0] = max(ends[i][0], ends[i - 1][0] + 21)
+    for ey, ex, who, col, tot in ends:
+        o.append(t(ex + 15, ey + 5, f"{who}  {tot}", 15, col, bold=True))
     o.append(t(px0 - 24, TOP - 30, "감정", 12, INK, anc="end", op=.5))
     o.append(t(px0 - 24, TOP - 16, "낱말 수", 12, INK, anc="end", op=.5))
 
@@ -336,7 +385,7 @@ def build(per, prof, ev, vec, why=""):
     if v8:
         o.append(f'<circle cx="{xs["8"]:.1f}" cy="{yo(v8):.1f}" r="10" fill="none" '
                  f'stroke="{DA}" stroke-width="1.6" stroke-opacity=".85"/>')
-        o.append(t(xs["8"], yo(v8) + 30, "오늘 몸을 돌려준 자리", 11, DA, anc="middle", op=.9))
+        o.append(t(xs["8"], yo(v8) - 24, "오늘 몸을 돌려준 자리", 11, DA, anc="middle", op=.9))
     # 감정.html(12축)은 열 장 전부에 Prior·Posterior·Gap 이 있다. 갈리는 것은
     # 있다/없다가 아니라 Prior 를 언제 걸었나다 — 5~9장은 원고를 읽은 뒤에 걸었다.
     x5, x9 = xs["5"], xs["9"]
@@ -385,12 +434,20 @@ def build(per, prof, ev, vec, why=""):
     o.append(f'<line x1="{LX}" y1="{base}" x2="{LX+cw*len(live):.1f}" y2="{base}" '
              f'stroke="{GRID}" stroke-width="1.5"/>')
     rx2 = LX + cw * len(live) + 36
-    for k, (txt, col) in enumerate([
-        ("소진·물러남 — 05-02 에 세의 가장 센 칸. 지금 0.", NO),
-        ("경계·의심 · 연민·고마움 — 세의 것이 세다로 갔다.", NO),
-        ("장난 — 05-02 에 둘 다 0 이었는데 세에게 생겼다.", DA),
-        ("0 인 칸 " + str(len(dead)) + " — " + " · ".join(dead), INK),
-        ("05-02 도 0 이라 구멍이 아니라 경계다.", INK)]):
+    # 🚨 2026-12-03 — 이 자리에 손으로 적은 문장 셋이 있었고, 수가 움직이자 둘이 거짓이 됐다
+    #    (「장난이 세에게 생겼다」 — 적중은 고장난·말장난뿐 · 「연민·고마움이 세다로 갔다」 — 그 둘은 監査).
+    #    판이 제 수와 따로 늙지 않게, 이제 문장을 prof 에서 짓는다.
+    old0502 = [n for n, _s2, note in CLUSTERS if note.startswith("05-02")]
+    gone  = [n for n in old0502 if not any(prof.get((w, n), 0) for w, _c in CAST)]
+    moved = [n for n in old0502 if prof.get(("세다", n), 0) > prof.get(("세", n), 0)]
+    says = []
+    if gone:
+        says.append(("05-02 에 세가 가졌던 칸인데 지금 셋 다 0 — " + " · ".join(gone), NO))
+    if moved:
+        says.append(("세의 것이 세다로 갔다 — " + " · ".join(moved), NO))
+    says.append(("0 인 칸 " + str(len(dead)) + " — " + " · ".join(dead), INK))
+    says.append(("05-02 도 0 이라 구멍이 아니라 경계다.", INK))
+    for k, (txt, col) in enumerate(says):
         o.append(t(rx2, CY + 46 + k * 30, txt, 12.5, col, op=.9 if col != INK else .5))
 
     # ══ 판 셋 — 낱말
@@ -421,7 +478,9 @@ def build(per, prof, ev, vec, why=""):
     H = EY + 58 + colrows * 22 + 86
     seeds = " · ".join(n for n, _s, _x in CLUSTERS)
     o.append(t(LX, H - 52, "씨앗은 손으로 지었다 — " + seeds +
-               "   |   오탐 교정: 「화가 」 「화를 」 적중 14건이 전부 대화·최적화·실화·변화였다. 씨앗을 좁혔다.",
+               "   |   오탐 교정: 「화가 」 「화를 」 14건이 전부 대화·최적화·실화·변화였다. "
+               "12-01 「고요」가 어미 「~고요」를 집어 103건 중 참이 0이었다. "
+               "12-03 「수치」=數値 4 · 「경계」=境界 3 · 「감사」=監査 2 · 고장난·말장난 2 · 위안도 1 · 인용 줄 2 를 걷었다.",
                11, INK, op=.42))
     o.append(t(LX, H - 26, "로터와 스테이터는 한 손잡이의 두 눈금이 아니다. 둘 다 있어야 돈다.",
                15, HI, op=.9))
@@ -437,7 +496,7 @@ def build(per, prof, ev, vec, why=""):
 
 
 if __name__ == "__main__":
-    per, prof, ev, vec = measure()
+    per, prof, ev, vec, _body = measure()
     new = signature(per, prof)
     old = None
     if os.path.exists(LEDGER):
