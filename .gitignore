@@ -1,2 +1,6 @@
 .DS_Store
 __pycache__/
+
+# 13_tag_delta 의 산출물 — 릴리스 자산이 지고 있다(releases/download/<태그>/).
+# 저장소에 또 두면 같은 그림이 두 자리에 산다. 남기는 것은 만든 방법뿐.
+scripts/13_tag_delta_*

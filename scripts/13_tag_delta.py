@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""두 판을 한 자 위에 놓는다 — 태그 둘의 거울짝(야성)과 감정을 한 장에 그린다.
+
+쓰는 법:  python3 13_tag_delta.py [옛태그] [새태그]
+          python3 13_tag_delta.py 원고-2026-11-22 원고-2026-12-03
+
+재는 자 둘 — 둘 다 이 저장소 안에 있다(SSOT, 여기선 부를 뿐 다시 안 짓는다):
+  ① 거울짝 = yaseong_core.py        장 하나가 미는 힘(길이·어휘 희귀도·표기 전환·화행)
+  ② 감정   = 09_rotor_stator.py     대사에서 감정 낱말 열다섯 칸
+
+── 왜 「한 자 위에」인가 (2026-12-04 실측) ───────────────────────────
+  yaseong_core 의 자(GM·GS·음절 bigram 말뭉치)는 **넘긴 열 장으로 매번 다시 맞춰진다.**
+  그래서 옛 판을 따로 돌리고 새 판을 따로 돌려 빼면, 원고가 민 몫과 자가 민 몫이 한 수에
+  섞인다 — 같은 글을 자만 바꿔 재 보니 장 하나가 최대 **0.045** 움직였다.
+  그래서 한 장마다 **옛 본문과 새 본문을 한 run 에 같이 넣는다.** 한 줄 안의 두 점은
+  같은 자 위에 선다.
+  감정 자는 씨앗이 고정이라 이 함정이 없다. 대신 **분모**가 필요하다 — 열하루 사이에
+  대사가 두 배로 늘었으므로, 적중 수가 아니라 「대사 1,000자에 몇 개」로 본다.
+
+⚠️ 입체 금지 — 값은 공통 눈금 위 위치로만 (CLAUDE.md).
+⚠️ 장 이름은 글자상징으로 — 이모지는 파일명·moc 에만 (2026-12-04 룰링).
+"""
+import os, re, sys, glob, shutil, subprocess, importlib, datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from yaseong_core import load, stats, GLOBAL
+
+OLD_TAG = sys.argv[1] if len(sys.argv) > 1 else "원고-2026-11-22"
+NEW_TAG = sys.argv[2] if len(sys.argv) > 2 else "원고-2026-12-03"
+WORK    = os.environ.get("WORK") or os.path.join("/tmp", "13_tag_delta")
+# 파일 이름이 「어느 두 판인가」를 지고 다닌다 — 릴리스 자산으로 올라가면 이름이 곧 주소다.
+SPAN    = "_".join(re.findall(r"\d{4}-\d{2}-\d{2}", OLD_TAG + " " + NEW_TAG)) or "두판"
+STEM    = f"13_tag_delta_{SPAN}"
+OUT_SVG = os.path.join(HERE, STEM + ".svg")
+OUT_PNG = os.path.join(HERE, STEM + ".png")
+OUT_MD  = os.path.join(HERE, STEM + "_릴리스.md")
+# 릴리스에 자산으로 올리면 이 주소에서 바로 걸린다(커밋 안 해도 산다).
+IMG_URL = (f"https://github.com/hyunjimoon/golden-cage-book/releases/download/"
+           f"{__import__('urllib.parse', fromlist=['quote']).quote(NEW_TAG)}/{STEM}.png")
+DREW    = os.environ.get("DREW") or datetime.date.today().isoformat()
+
+# 짝색 — 정전은 CLAUDE.md §짝색(1↔6 파랑 · 2↔7 보라 · 3↔8 빨강 · 4↔9 초록 · 5↔10 노랑).
+# 어두운 바닥에서 읽히도록 밝기만 올린 값이다. 색의 뜻(어느 짝인가)은 그대로다.
+PAIR = {1: "#4D7BFF", 2: "#9A6BD8", 3: "#F0605A", 4: "#53B86A", 5: "#E8BC5C"}
+BG, INK, GRID, HI, DIM = "#0B0B0C", "#EDE7DC", "#242422", "#E8BC5C", "#6E6A62"
+NAME = {1: "1 거울", 2: "2 망원경", 3: "3 스테인굴레스", 4: "4 시계", 5: "5 101₂호",
+        6: "6 나비", 7: "7 튤립구근", 8: "8 안개", 9: "9 까마귀", 10: "10 101₃호"}
+CH = [str(i) for i in range(1, 11)]
+
+# ── 판 둘을 푼다 ─────────────────────────────────────────────────────
+def unpack(tag):
+    d = os.path.join(WORK, tag)
+    if not os.path.isdir(os.path.join(d, "chapters")):
+        os.makedirs(d, exist_ok=True)
+        tar = subprocess.run(["git", "-C", ROOT, "archive", tag, "chapters/"],
+                             stdout=subprocess.PIPE, check=True).stdout
+        subprocess.run(["tar", "-x", "-C", d], input=tar, check=True)
+    return os.path.join(d, "chapters")
+
+A_DIR, B_DIR = unpack(OLD_TAG), unpack(NEW_TAG)
+
+def pick(d, ch):
+    c = sorted(glob.glob(os.path.join(d, f"ch{ch}_*.md")))
+    if ch == "10": c = [p for p in c if "epilogue" not in p]
+    assert len(c) == 1, f"{d} ch{ch} 가 하나로 안 잡힌다: {c}"
+    return c[0]
+
+# ── ① 거울짝 — 한 장마다 옛·새를 한 run 에 같이 넣는다 ────────────────
+#   거울짝 하나를 보려면 **네 수**가 한 자 위에 있어야 한다 — 옛 a · 옛 b · 새 a · 새 b.
+#   그래서 장마다 따로 돌리지 않고 **스무 장을 한 run 에 통째로** 넣는다.
+WD = os.path.join(WORK, "_한자위에")
+shutil.rmtree(WD, ignore_errors=True); os.makedirs(WD)
+for ch in CH:
+    shutil.copy(pick(B_DIR, ch), os.path.join(WD, f"NEW_{ch}.md"))
+    shutil.copy(pick(A_DIR, ch), os.path.join(WD, f"OLD_{ch}.md"))
+files = [(f"{t_}_{c}.md", "", "") for t_ in ("OLD", "NEW") for c in CH]
+_docs, measure = load(WD + "/", files)
+YA = {c: {"o": stats(measure(f"OLD_{c}.md"), GLOBAL)["density"],
+          "n": stats(measure(f"NEW_{c}.md"), GLOBAL)["density"]} for c in CH}
+shutil.rmtree(WD, ignore_errors=True)
+
+# ── ② 감정 — 씨앗이 고정이라 두 판을 그냥 재도 같은 자다. 분모를 같이 받는다 ──
+R = importlib.import_module("09_rotor_stator")
+def emo(d):
+    R.SRC = d
+    per, _prof, _ev, _vec, body = R.measure()
+    out = {}
+    for ch in CH:
+        h = sum(per[(ch, w)] for w, _c in R.CAST)
+        b = sum(body[(ch, w)] for w, _c in R.CAST)
+        out[ch] = {"hit": h, "body": b, "dens": (1000.0 * h / b) if b else None}
+    return out
+EA, EB = emo(A_DIR), emo(B_DIR)
+
+# ── 그리기 ───────────────────────────────────────────────────────────
+# 해상도 규칙 — 자릿수는 **그 자리를 벌 때만** 쓴다.
+#   야성 거리는 0.05 단위로 움직이므로 소수 둘, 감정 밀도는 0~3.5 범위라 소수 하나,
+#   대사량은 「몇 자」가 아니라 **몇 배 늘었나**가 읽을 값이라 ×N.N 로 적는다.
+W, LX = 1480, 46
+def esc(s): return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+def t(x, y, s, sz, col, bold=False, anc="start", op=1.0):
+    return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{sz}" fill="{col}" '
+            f'text-anchor="{anc}" opacity="{op}"'
+            f'{" font-weight=\"700\"" if bold else ""}>{esc(str(s))}</text>')
+def dot(x, y, r, fill, col, wd=2.0):
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" stroke="{col}" stroke-width="{wd}"/>'
+
+o = []
+PAIRS = [(1, 6), (2, 7), (3, 8), (4, 9), (5, 10)]
+X0, X1 = 330, 1090
+OD, ND = "전", "후"
+
+tb = sum(e["body"] for e in EB.values()); ta = sum(e["body"] for e in EA.values())
+th = sum(e["hit"] for e in EB.values()); ha = sum(e["hit"] for e in EA.values())
+da, db_ = 1000.0 * ha / ta, 1000.0 * th / tb
+def half(E, chs):
+    h = sum(E[c]["hit"] for c in chs); b = sum(E[c]["body"] for c in chs)
+    return 1000.0 * h / b
+CAGE, NEST = ["1", "2", "3", "4"], ["6", "7", "8", "9"]
+ca, cb, na, nb = half(EA, CAGE), half(EB, CAGE), half(EA, NEST), half(EB, NEST)
+
+# ══ 머리
+o.append(t(LX, 52, "두 판을 한 자 위에 놓았다", 34, INK, bold=True))
+o.append(t(LX, 82, f"{OLD_TAG[-5:]}  →  {NEW_TAG[-5:]}   ·   열하루 사이", 17, HI))
+o.append(t(LX, 116, f"대사가 {ta/1e4:.0f}만 자에서 {tb/1e4:.0f}만 자로 두 배 늘었는데, "
+                    f"감정 밀도는 {da:.1f} → {db_:.1f}, 조금 내려갔을 뿐이다.", 17, INK, op=.8))
+o.append(t(LX, 142, f"그 사이 앞 넷(1–4장)과 뒤 넷(6–9장)이 자리를 바꿨다 — "
+                    f"앞 {ca:.1f}→{cb:.1f} 묽어지고, 뒤 {na:.1f}→{nb:.1f} 진해졌다.", 17, HI, op=.95))
+o.append(dot(W - 196, 110, 7, BG, INK, 2));  o.append(t(W - 182, 115, OD, 15, INK, op=.6))
+o.append(dot(W - 142, 110, 7.5, INK, INK));  o.append(t(W - 128, 115, ND, 15, INK, op=.6))
+
+# ══ 판 ① 거울짝 — 두 장의 실제 자리와, 그 사이 거리
+#    처음 보는 사람에게 「+0.017」은 뜻이 없다. 자리를 찍고 거리만 수로 적는다.
+ylo = min(min(v["o"], v["n"]) for v in YA.values())
+yhi = max(max(v["o"], v["n"]) for v in YA.values())
+yp = (yhi - ylo) * .08
+ax = lambda v: X0 + (v - ylo + yp) / (yhi - ylo + 2 * yp) * (X1 - X0)
+gaps = [(abs(YA[str(b)]["n"] - YA[str(a)]["n"]), abs(YA[str(b)]["o"] - YA[str(a)]["o"]))
+        for a, b in PAIRS]
+
+AY = 214
+o.append(t(LX, AY, "① 거울짝 다섯 — 짝지은 두 장이 서로 얼마나 먼가", 21, INK, bold=True))
+o.append(t(LX, AY + 26, "가로 눈금 = 야성. 그 장의 문장이 평균 몇 σ 튀는가 "
+                        "(길이 · 낯선 말 · 표기 바뀜 · 묻고 외침).", 13.5, INK, op=.55))
+o.append(t(LX, AY + 45, "선 하나가 짝 하나다. 선이 짧을수록 두 장이 닮았다.", 13.5, INK, op=.55))
+TY = AY + 76
+o.append(f'<line x1="{X0-20}" y1="{TY}" x2="{X1+20}" y2="{TY}" stroke="{GRID}" stroke-width="1.5"/>')
+k = round(ylo, 1)
+while k <= yhi + .1:
+    if ylo - yp <= k <= yhi + yp:
+        gx = ax(k)
+        o.append(f'<line x1="{gx:.1f}" y1="{TY}" x2="{gx:.1f}" y2="{TY+5}" stroke="{GRID}" stroke-width="1.5"/>')
+        o.append(t(gx, TY - 8, f"{k:.1f}σ", 12.5, INK, anc="middle", op=.5))
+    k = round(k + .1, 2)
+o.append(t(X1 + 56, TY - 8, "두 장 사이 거리", 12.5, INK, op=.45))
+narrowed = 0
+for i, (a, b) in enumerate(PAIRS):
+    y, col = TY + 58 + i * 74, PAIR[a]
+    gn, go = gaps[i]
+    if gn < go: narrowed += 1
+    o.append(t(LX, y + 4, f"{NAME[a]}  ↔  {NAME[b]}", 17, col, bold=True))
+    for va, vb, yy, fill, wd, opq, lab in ((YA[str(a)]["o"], YA[str(b)]["o"], y - 13, BG, 2.0, .28, 0),
+                                           (YA[str(a)]["n"], YA[str(b)]["n"], y + 15, col, 3.6, 1.0, 1)):
+        o.append(f'<line x1="{ax(va):.1f}" y1="{yy}" x2="{ax(vb):.1f}" y2="{yy}" '
+                 f'stroke="{col}" stroke-width="{wd}" opacity="{opq}"/>')
+        # 두 점이 겹칠 만큼 가까우면 한 점으로 찍고 이름도 하나로 — 「거리 0」이 그렇게 보여야 한다.
+        if abs(ax(va) - ax(vb)) < 11:
+            o.append(dot((ax(va) + ax(vb)) / 2, yy, 7.5, fill, col, 2.0))
+            if lab: o.append(t((ax(va) + ax(vb)) / 2, yy + 26, f"{a}·{b}", 12.5, col, anc="middle", op=.85))
+        else:
+            for v, ch in ((va, a), (vb, b)):
+                o.append(dot(ax(v), yy, 7.5, fill, col, 2.0))
+                if lab: o.append(t(ax(v), yy + 26, ch, 12.5, col, anc="middle", op=.85))
+    o.append(t(X1 + 56, y + 8, f"{go:.2f}  →  {gn:.2f}", 17, INK, op=.85))
+    o.append(t(X1 + 196, y + 8, "좁아졌다" if gn < go else "벌어졌다", 16,
+               col if gn < go else HI, bold=True))
+SET = {1: "하나가", 2: "둘이", 3: "셋이", 4: "넷이", 5: "다섯 다"}
+o.append(t(LX, TY + 58 + 5 * 74 + 12,
+           f"다섯 중 {SET[narrowed]} 좁아졌다 — 거울짝이 서로 닮아 가는 중이다.", 16, INK, op=.72))
+
+# ══ 판 ② 감정
+dens = [e["dens"] for e in list(EA.values()) + list(EB.values()) if e["dens"] is not None]
+bx = lambda v: X0 + v / (max(dens) * 1.06) * (X1 - X0)
+BY = TY + 58 + 5 * 74 + 74
+o.append(t(LX, BY, "② 감정 — 대사가 얼마나 감정을 머금었나", 21, INK, bold=True))
+o.append(t(LX, BY + 26, "가로 눈금 = 그 장의 대사 1,000자마다 감정 낱말 몇 개. "
+                        "다·세·세다 세 입의 대사만 셌다.", 13.5, INK, op=.55))
+for k in range(0, int(max(dens)) + 1):
+    gx = bx(k)
+    o.append(f'<line x1="{gx:.1f}" y1="{BY+54}" x2="{gx:.1f}" y2="{BY+54+10*42}" stroke="{GRID}" stroke-width="1"/>')
+    o.append(t(gx, BY + 48, f"{k}개", 12.5, INK, anc="middle", op=.45))
+for i, ch in enumerate(CH):
+    y = BY + 84 + i * 42
+    n = int(ch); col = PAIR[n if n <= 5 else n - 5]
+    o.append(t(LX, y + 6, NAME[n], 17, col, bold=True))
+    ea, eb = EA[ch], EB[ch]
+    if eb["dens"] is None:
+        o.append(t(X0 + 10, y + 6, "임자가 적힌 대사가 없는 장 — 빈칸이지 0이 아니다", 14.5, DIM))
+        continue
+    o.append(f'<line x1="{bx(ea["dens"]):.1f}" y1="{y}" x2="{bx(eb["dens"]):.1f}" y2="{y}" '
+             f'stroke="{col}" stroke-width="3.6" opacity=".45"/>')
+    o.append(dot(bx(ea["dens"]), y, 7.5, BG, col, 2.0))
+    o.append(dot(bx(eb["dens"]), y, 7.5, col, col))
+    o.append(t(X1 + 56, y + 6, f'{ea["dens"]:.1f}  →  {eb["dens"]:.1f}', 17, INK, op=.85))
+    o.append(t(X1 + 196, y + 6, f'대사 ×{eb["body"]/ea["body"]:.1f}', 15, INK, op=.5))
+
+FY = BY + 84 + 10 * 42 + 30
+o.append(f'<line x1="{LX}" y1="{FY-20}" x2="{W-LX}" y2="{FY-20}" stroke="{GRID}" stroke-width="1.5"/>')
+o.append(t(LX, FY, f"{DREW} 잰 것 · 두 태그의 공개 chapters/ · scripts/13_tag_delta.py", 13.5, INK, op=.45))
+
+H = FY + 30
+svg = ([f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+        f'font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Noto Sans KR, sans-serif">',
+        f'<rect width="{W}" height="{H}" fill="{BG}"/>'] + o + ["</svg>"])
+open(OUT_SVG, "w", encoding="utf-8").write("\n".join(svg))
+subprocess.run(["rsvg-convert", "-w", str(W), OUT_SVG, "-o", OUT_PNG], check=True)
+
+# ── 릴리스 본문에 붙일 토막 ──────────────────────────────────────────
+rows = "\n".join(
+    f"| {NAME[a]} ↔ {NAME[b]} | {gaps[i][1]:.2f} | {gaps[i][0]:.2f} | "
+    f"{'좁아졌다' if gaps[i][0] < gaps[i][1] else '벌어졌다'} |" for i, (a, b) in enumerate(PAIRS))
+erows = "\n".join(
+    (f"| {NAME[int(c)]} | {EA[c]['dens']:.1f} | {EB[c]['dens']:.1f} | ×{EB[c]['body']/EA[c]['body']:.1f} |"
+     if EB[c]["dens"] is not None else
+     f"| {NAME[int(c)]} | — | — | 임자 적힌 대사 없음 |") for c in CH)
+open(OUT_MD, "w", encoding="utf-8").write(f"""## 두 판을 한 자 위에 놓았다
+
+![{OLD_TAG} ↔ {NEW_TAG}]({IMG_URL})
+
+**대사가 두 배로 늘었는데 감정 밀도는 {da:.1f} → {db_:.1f}, 조금 내려갔을 뿐입니다.** \
+그 사이 앞 넷과 뒤 넷이 자리를 바꿨습니다 — 앞(1\\~4장) {ca:.1f} → {cb:.1f}로 묽어지고, \
+뒤(6\\~9장) {na:.1f} → {nb:.1f}로 진해졌습니다.
+그리고 **거울짝 다섯 중 {SET[narrowed]} 좁아졌습니다** — 짝지은 두 장이 서로 닮아 가는 중입니다.
+
+### 거울짝 — 짝지은 두 장이 서로 얼마나 먼가
+
+야성(문장이 평균 몇 σ 튀는가)으로 잰 **두 장 사이 거리**입니다. 작을수록 닮았습니다.
+
+| 짝 | 전 | 후 | |
+|:--|--:|--:|:--|
+{rows}
+
+### 감정 — 대사 1,000자마다 감정 낱말 몇 개
+
+| 장 | 전 | 후 | 대사가 는 배수 |
+|:--|--:|--:|--:|
+{erows}
+
+<details><summary>두 자를 어떻게 맞췄나</summary>
+
+**야성 자는 넘긴 장들로 매번 다시 맞춰집니다.** 옛 판을 따로 돌리고 새 판을 따로 돌려 빼면
+원고가 민 몫과 자가 민 몫이 한 수에 섞입니다 — 같은 글을 자만 바꿔 재 보니 장 하나가 최대
+0.05 움직였습니다. 거울짝 하나를 보려면 네 수(전 앞장·전 뒷장·후 앞장·후 뒷장)가 모두 같은
+자 위에 있어야 하므로, **스무 장을 한 번에 통째로** 넣어 쟀습니다.
+
+**감정 자는 씨앗이 고정이라 그 함정이 없습니다.** 대신 분모가 필요합니다. 적중 수만 보면
+{ha}건에서 {th}건으로 늘었지만 대사도 두 배로 늘었으므로, 1,000자당으로 봐야 뜻이 섭니다.
+
+{DREW} 잰 것 · 두 태그의 공개 `chapters/` · 자 = `scripts/yaseong_core.py` ·
+`scripts/09_rotor_stator.py` · 그린 것 = `scripts/13_tag_delta.py`
+</details>
+""")
+
+print(f"PNG {OUT_PNG} ({os.path.getsize(OUT_PNG)/1024:.0f} kB)")
+print(f"MD  {OUT_MD}")
+print(f"\n거울짝 — 두 장 사이 거리 (전 → 후)   좁아진 짝 {narrowed}/5")
+for i, (a, b) in enumerate(PAIRS):
+    print(f"  {NAME[a]:>12s} ↔ {NAME[b]:<10s} {gaps[i][1]:.2f} → {gaps[i][0]:.2f}")
+print(f"\n감정 — 대사 1,000자마다 몇 개   전체 {da:.1f} → {db_:.1f}")
+for c in CH:
+    d = EB[c]["dens"]
+    print(f"  {NAME[int(c)]:>12s}  " + ("대사 없음" if d is None
+          else f'{EA[c]["dens"]:.1f} → {d:.1f}   (대사 ×{EB[c]["body"]/EA[c]["body"]:.1f})'))
