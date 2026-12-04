@@ -58,41 +58,93 @@ def patches():
     return rows
 
 
-def _band(full, total):
-    """가로 띠 셋 — 누르면 그 걸음의 글이 열린다.
+def figure(L, rows):
+    """고치→실→천 네 걸음과, 그 끝이 척추 열 장에 닿은 자리를 한 장에 그린다.
 
-    ⚠️ `<style>` 블록도 `<script>` 도 쓰지 않는다. reader.html 은 innerHTML 로 넣으므로
-       script 는 안 돌고, style 은 마크다운 줄처리에 먹힐 수 있다. **인라인 style 만** 쓴다 —
-       GitHub 은 그걸 떼지만 그때는 글자만 남아 그대로 읽힌다. 접기는 <details> 로 — JS 가 필요 없다.
-    ⚠️ 블록 안에 **빈 줄을 두지 않는다.** 빈 줄이 들어가면 마크다운이 끊고 <p> 를 끼운다.
+    ⚠️ 입체 금지 · 값은 공통 눈금 위 길이로만 (CLAUDE.md).
+    ⚠️ 장 이름은 글자상징 — 이모지는 파일명·moc 에만 (2026-12-04 룰링).
+
+    카드 셋을 이 그림이 대신한다. 카드는 수 셋만 말했고 **어디에 닿았는지가 없었다.**
+    한 뜻을 두 번 말하지 않으려고 카드는 걷었다 — 출처 한 줄만 남긴다.
     """
-    CARD = ("flex:1 1 180px;min-width:0;border:1px solid currentColor;border-radius:9px;"
-            "padding:12px 14px;opacity:.95")
-    SUM = "cursor:pointer;list-style:none;font-weight:600;font-size:1.05rem"
-    NUM = "font-family:ui-monospace,Menlo,monospace;font-size:1.5rem;display:block;margin:.2rem 0"
-    SUB = "font-size:.85rem;opacity:.7;margin:0"
-    BODY = "font-size:.88rem;margin:.6rem 0 0;line-height:1.6"
-    # 날 <a> 는 reader.html 의 링크 색을 못 받아 기본 파랑으로 뜬다(실측). 글자색을 물려받게 한다.
-    LNK = "color:inherit;text-decoration:underline;text-underline-offset:3px"
-    def card(nm, does, num, unit, inner):
-        return (f'<details style="{CARD}"><summary style="{SUM}">{nm} ▸</summary>'
-                f'<span style="{NUM}">{num}<small style="font-size:.6em;opacity:.7"> {unit}</small></span>'
-                f'<p style="{SUB}">{does}</p><p style="{BODY}">{inner}</p></details>')
-    return (
-        '<p style="margin:.2rem 0 .6rem"><b>고치 → 실 → 천.</b> 걸음마다 단위가 하나다. '
-        '누르면 그 걸음의 글이 열린다. <b>이 부록은 셋째 걸음(천)의 장부다.</b></p>'
-        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 1.2rem">'
-        + card("고치", "쓴 글이 쌓인다", COCOON, "편",
-               f'이 저장소의 공개 이슈에 쓴 글 전부다. 아직 아무 자도 안 걸렸다 — '
-               f'세기만 한다. <a href="{C155}" style="{LNK}">{ASOF} 실측 →</a>')
-        + card("실", "글을 올로 가른다", YARN, "올",
-               f'조각글을 이어 붙인 글 68편에서 올 {YARN}개를 갈랐다. '
-               f'둥지가 많은 곳은 #78 노래 · #166 현황판 · #177 이미지화 언어다. '
-               f'<a href="{C155}" style="{LNK}">목록 전수 →</a>')
-        + card("천", "올이 본문을 받친다", f"{full} / {total}", "조각",
-               '아래 표가 그 장부다. 한 조각이 한 글이고, 「깔린 자리」는 '
-               '그 글이 본문에 닿은 곳이다.')
-        + '</div>')
+    BG, INK, GRID, HI, DIM = "#090c15", "#E9E4D8", "#232A3A", "#E8BC5C", "#6E7585"
+    W, LX = 1180, 44
+    def esc(t): return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    def tx(x, y, t, sz, col, bold=False, anc="start", op=1.0):
+        b = ' font-weight="700"' if bold else ''
+        return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{sz}" fill="{col}" '
+                f'text-anchor="{anc}" opacity="{op}"{b}>{esc(str(t))}</text>')
+
+    full = sum(1 for n, _s, _t in rows if n in L)
+    seats = sum(len(v) for v in L.values())
+    STEP = [("고치", COCOON, "편", "쓴 글이 쌓인다"),
+            ("실", YARN, "올", "글을 올로 가른다"),
+            ("천", len(rows), "조각", "올을 글로 다듬는다"),
+            ("받침", full, "조각", "조각이 본문을 받친다")]
+    o = []
+    o.append(tx(LX, 50, "고치 → 실 → 천, 그리고 척추에 닿은 자리", 30, INK, bold=True))
+    o.append(tx(LX, 82, f"쓴 글 {COCOON}편 가운데 {full}편이 원고를 받친다 — "
+                        f"{100*full/COCOON:.1f}%. 닿은 자리는 {seats}곳이다.", 16.5, INK, op=.8))
+
+    # ══ 깔때기 — 너비가 편수에 그대로 비례한다(눈에 띄게 최소 5px)
+    BW, AY, BX = 520, 132, LX + 86
+    o.append(tx(LX, AY, "① 네 걸음 — 띠의 길이가 곧 편수다", 19, INK, bold=True))
+    for i, (nm, n, unit, does) in enumerate(STEP):
+        y = AY + 36 + i * 52
+        w = max(5.0, n / STEP[0][1] * BW)
+        o.append(tx(LX, y + 15, nm, 17, INK, bold=True))
+        o.append(f'<rect x="{BX}" y="{y}" width="{w:.1f}" height="19" rx="3" '
+                 f'fill="{HI}" opacity="{1.0 - i * .17:.2f}"/>')
+        o.append(tx(BX + w + 12, y + 15, f"{n}{unit}", 17, INK, bold=True))
+        o.append(tx(BX + BW + 130, y + 15, does, 14.5, INK, op=.6))
+        if i:
+            o.append(tx(LX, y - 9, f"×{n/STEP[i-1][1]:.2f}", 12.5, DIM))
+    o.append(tx(LX, AY + 36 + 4 * 52 + 6,
+                "가장 좁아지는 목은 실 → 천이다. 거기가 병목이다.", 15, INK, op=.7))
+
+    # ══ 척추 — 장마다 몇 조각이 닿았나, 어느 조각인가
+    BY = AY + 36 + 4 * 52 + 52
+    o.append(tx(LX, BY, "② 척추 열 장 — 어느 조각이 어디를 받치나", 19, INK, bold=True))
+    thin = [c for c in ORDER if sum(1 for v in L.values() if c in v) <= 1]
+    o.append(tx(LX, BY + 23, f"열 장 전부 하나씩은 닿았고, {len(thin)}장이 아직 하나뿐이다.", 13.5, INK, op=.55))
+    for i, c in enumerate(ORDER):
+        y = BY + 54 + i * 34
+        got = sorted((n for n, v in L.items() if c in v), key=int)
+        o.append(tx(LX, y + 5, CH[c], 16.5, DOT[c], bold=True))
+        for k, n in enumerate(got):
+            cx = 230 + k * 74
+            o.append(f'<circle cx="{cx}" cy="{y}" r="7" fill="{DOT[c]}"/>')
+            o.append(tx(cx + 13, y + 5, n, 14.5, INK, op=.8))
+        if len(got) <= 1:
+            o.append(tx(316, y + 5, "한 조각뿐", 13.5, HI, op=.75))
+    LY = BY + 54 + 10 * 34 + 24
+    todo = sorted((n for n, _s, _t in rows if n not in L), key=int)
+    o.append(tx(LX, LY, f"아직 자리를 못 찾은 {len(todo)}조각 — 품질로 떨어진 것은 하나도 없다",
+                14.5, DIM))
+    o.append(tx(LX, LY + 24, "  ".join(todo), 15, DIM, op=.85))
+
+    FY = LY + 58
+    o.append(f'<line x1="{LX}" y1="{FY-20}" x2="{W-LX}" y2="{FY-20}" stroke="{GRID}" stroke-width="1.5"/>')
+    o.append(tx(LX, FY, f"고치·실 두 수는 {ASOF} 이슈 실측(#155) · 천·받침은 이 저장소에서 센다 "
+                        f"· 그린 것 = scripts/gen_patchwork.py", 13, INK, op=.45))
+
+    H = FY + 28
+    svg = ([f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+            f'font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Noto Sans KR, sans-serif">',
+            f'<rect width="{W}" height="{H}" fill="{BG}"/>'] + o + ["</svg>"])
+    d = os.path.join(ROOT, "interactive", "diagrams")
+    os.makedirs(d, exist_ok=True)
+    io.open(os.path.join(d, "patchwork_spine.svg"), "w", encoding="utf-8").write("\n".join(svg))
+    import subprocess
+    subprocess.run(["rsvg-convert", "-w", str(W),
+                    os.path.join(d, "patchwork_spine.svg"),
+                    "-o", os.path.join(d, "patchwork_spine.png")], check=True)
+    # 공개면 주소로 건다 — reader.html 과 GitHub 양쪽에서 같은 한 장을 가리킨다.
+    return (f"![고치 {COCOON}편 → 실 {YARN}올 → 천 {len(rows)}조각 → 받침 {full}조각, "
+            f"그리고 그 {full}조각이 열 장에 닿은 {seats}자리]"
+            f"(https://hyunjimoon.github.io/golden-cage-book/interactive/diagrams/patchwork_spine.png)\n\n"
+            f"**고치 → 실 → 천.** 걸음마다 단위가 하나고, 이 부록은 셋째 걸음(천)의 장부다. "
+            f"고치·실 두 수는 저장소 밖에서 센 것이다 — [{ASOF} 실측 →]({C155}).\n")
 
 
 def build():
@@ -141,7 +193,7 @@ def build():
             f"#### 아직 못 받쳤다 — {len(TODO)}편\n\n"
             "받칠 대사를 아직 못 찾은 것이다. 품질로 떨어진 글이 하나도 없다.\n\n"
             f"{table(TODO, '찾는 중', '전부 받쳤다')}")
-    return OPEN + "\n\n" + _band(full, len(rows)) + "\n" + head + "\n" + body + "\n" + CLOSE
+    return OPEN + "\n\n" + figure(L, rows) + "\n" + head + "\n" + body + "\n" + CLOSE
 
 
 def main():
