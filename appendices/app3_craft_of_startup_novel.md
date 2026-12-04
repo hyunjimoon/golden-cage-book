@@ -14,7 +14,7 @@ purpose: 창업가가 자기 삶을 소설로 짓는 법 — 한글의 세 자�
 
 <!-- 조각천:시작 -->
 
-![고치 935편 → 실 462올 → 천 23조각 → 받침 10조각, 그리고 그 10조각이 열 장에 닿은 15자리](https://hyunjimoon.github.io/golden-cage-book/interactive/diagrams/patchwork_spine.png)
+![고치 935편 → 실 462올 → 천 23조각 → 받침 10조각, 그리고 그 10조각이 열 장에 닿은 15자리](../img/patchwork_spine.png)
 
 **고치 → 실 → 천.** 걸음마다 단위가 하나고, 이 부록은 셋째 걸음(천)의 장부다. 고치·실 두 수는 저장소 밖에서 센 것이다 — [2026-12-03 실측 →](https://github.com/hyunjimoon/golden-cage-book/issues/155#issuecomment-7371803432).
 

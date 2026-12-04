@@ -132,17 +132,21 @@ def figure(L, rows):
     svg = ([f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
             f'font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Noto Sans KR, sans-serif">',
             f'<rect width="{W}" height="{H}" fill="{BG}"/>'] + o + ["</svg>"])
-    d = os.path.join(ROOT, "interactive", "diagrams")
+    # 🚨 `interactive/diagrams/` 에 두면 안 된다 — sync_to_golden_cage_book.sh 의 고아 청소가
+    #    PUBLISHED_DIAGRAMS 에 없는 것을 **지운다.** 부록이 이미 쓰는 자리는 `img/` 다
+    #    (app3_iceberg_elephant.png · wtk_iceberg.svg). 거기는 안 쓸린다.
+    d = os.path.join(ROOT, "img")
     os.makedirs(d, exist_ok=True)
     io.open(os.path.join(d, "patchwork_spine.svg"), "w", encoding="utf-8").write("\n".join(svg))
     import subprocess
     subprocess.run(["rsvg-convert", "-w", str(W),
                     os.path.join(d, "patchwork_spine.svg"),
                     "-o", os.path.join(d, "patchwork_spine.png")], check=True)
-    # 공개면 주소로 건다 — reader.html 과 GitHub 양쪽에서 같은 한 장을 가리킨다.
+    # `../img/` 상대주소 — reader.html(기준 interactive/) 과 GitHub(기준 appendices/)
+    # 양쪽에서 같은 한 장을 가리킨다. 부록의 다른 그림 둘이 쓰는 꼴 그대로다.
     return (f"![고치 {COCOON}편 → 실 {YARN}올 → 천 {len(rows)}조각 → 받침 {full}조각, "
             f"그리고 그 {full}조각이 열 장에 닿은 {seats}자리]"
-            f"(https://hyunjimoon.github.io/golden-cage-book/interactive/diagrams/patchwork_spine.png)\n\n"
+            f"(../img/patchwork_spine.png)\n\n"
             f"**고치 → 실 → 천.** 걸음마다 단위가 하나고, 이 부록은 셋째 걸음(천)의 장부다. "
             f"고치·실 두 수는 저장소 밖에서 센 것이다 — [{ASOF} 실측 →]({C155}).\n")
 
