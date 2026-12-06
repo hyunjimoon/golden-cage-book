@@ -6,3 +6,4 @@
 # 검사 = python3 scripts/08_pull_essays.py --check
 id	날짜	종류	실린 곳	sha256	공개
 mail-2026-01-23	2026-01-23	메일	docs/essays/53_no_becomes_condition.md	4ad675fd3581ec063495500c6396be2944e1e6ae2fcbcffc07ed52ccefa76388	예
+transcript-2026-01-28	2026-01-28	전사록	docs/essays/64_counted_as_owed.md	204e90149d57e31f938d39207f9f0115292fa52d8448835942c839f1cf7c3df5	예
