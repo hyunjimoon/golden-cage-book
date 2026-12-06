@@ -1,0 +1,88 @@
+name: 공개면 배포
+
+# 2026-12-06 — 공개면을 **legacy 빌드에서 이 workflow 로** 옮겼다.
+# 옮긴 까닭 하나뿐이다: 올리기 **직전에** 모든 .html 의 닫는 머리 앞에
+# 공통 한 줄을 끼울 자리가 필요했다. 끼울 내용은 저장소에 없다 —
+# Secret `HEAD_SNIPPET` 에 있고, 비어 있으면 아무것도 안 끼운다.
+#
+# ⚠️ 이 workflow 가 깨지면 **면이 조용히 안 갱신된다** — legacy 는 깨질 일이 없었다.
+#    그래서 ⑴ 주입은 배포를 막지 않고 ⑵ 되돌리려면 Settings → Pages 를
+#    「Deploy from a branch(main /)」로 한 번 되돌리면 끝이다(파일은 안 건드려도 된다).
+#
+# Jekyll 은 전부터 꺼져 있다(.nojekyll) — 그래서 이 옮김으로 **면이 보여주는 것은
+# 한 글자도 안 바뀐다**. 바뀌는 것은 올리는 길뿐이다.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 밀기가 겹치면 **나중 것이 이긴다** — 취소하면 면이 옛 판에 멈춘다.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 닫는 머리 앞에 공통 한 줄 (Secret 비면 통과)
+        env:
+          HEAD_SNIPPET: ${{ secrets.HEAD_SNIPPET }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, sys
+
+          MARK = "<!-- head:snippet -->"
+          SKIP = {".git", "node_modules", "__pycache__"}
+
+          snip = os.environ.get("HEAD_SNIPPET", "").strip()
+          if not snip:
+              print("HEAD_SNIPPET 이 비었다 — 주입 없이 그대로 올린다")
+              sys.exit(0)
+
+          root = pathlib.Path(".")
+          done, already, tail = 0, 0, []
+          for p in sorted(root.rglob("*.html")):
+              if SKIP & set(p.parts):
+                  continue
+              t = p.read_text(encoding="utf-8")
+              if MARK in t:
+                  already += 1
+                  continue
+              # 닫는 태그를 셋까지 물러선다 — 실측 2026-12-06: interactive/glossary.html 은
+              # </head> · </body> · </html> 이 **하나도 없다**(암묵 태그로 쓴 면이다).
+              # 자리를 </head> 로만 잡으면 그 면은 영영 안 세어진다.
+              low = t.lower()
+              i = -1
+              for tag in ("</head>", "</body>", "</html>"):
+                  i = low.find(tag)
+                  if i >= 0:
+                      break
+              if i < 0:
+                  i = len(t)
+                  tail.append(str(p))
+              p.write_text(t[:i] + MARK + snip + "\n" + t[i:], encoding="utf-8")
+              done += 1
+
+          print(f"끼운 면 {done} · 이미 있던 면 {already} · 끝에 붙인 면 {len(tail)}")
+          for f in tail:
+              print(f"  · {f} — 닫는 태그가 없어 끝에 붙였다")
+          PY
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
