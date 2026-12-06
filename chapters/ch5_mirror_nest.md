@@ -69,7 +69,7 @@
 
 > "저는 시험 통과 목적으로, 열발짝 갈 걸 반발짝에 머무르고 싶지 않아요."
 
-원망이 아니라 산수였다. 열 발짝과 반 발짝. 나눠보면 스무 배다. 허용된 속도로 걸으면 만족할 곳까지 스무 생애가 필요했다. 그래서 한 자리에 전부를 걸었다.
+원망이 아니라 산수였다. 열 발짝과 반 발짝. 나눠보면 스무 배다. 허용된 속도로 걸으면 만족할 곳까지 스무 생애가 필요했다. 그래서 한 자리에 전부를 걸었다. <sup>[해설](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=app3_craft_of_startup_novel&q=2%EC%B0%A8%2011)</sup>
 
 주머니에는 구근 세 알이 있었다. 겨우내 만지작거리다 심을 자리를 못 정해 그대로 봄을 보냈다.
 
@@ -91,7 +91,7 @@
 
 그 세 달 동안 나는 아무것도 재지 않았다. 아침에 일어나 오늘 몇 시간을 썼는지 세지 않았고, 주에 몇 쪽을 읽었는지 적지 않았다. 첫 주는 해방이었다. 둘째 주는 불안이었다. 셋째 주부터는 내가 조금씩 없어졌다.
 
-재지 않으면 없어지는 것이 있다. 그게 나였다면, 나는 그동안 눈금이었다는 뜻이다.
+재지 않으면 없어지는 것이 있다. 그게 나였다면, 나는 그동안 눈금이었다는 뜻이다. <sup>[해설](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=app3_craft_of_startup_novel&q=3%EC%B0%A8%2063)</sup>
 
 넷째 주에 나는 공책을 폈다가 덮었다. 폈다가 덮은 것을 그날의 일로 쳤다. 그런 날이 예순 날쯤 있었다.
 
@@ -165,6 +165,8 @@
 문 밖에서 발소리가 난다. 익숙한 보폭이다. 나를 늘 보던 사람의 보폭.
 
 손을 든다. 왼손이다.
+
+> 인용: Fiona Murray · Philippe Aghion · Mathias Dewatripont · Julian Kolev · Scott Stern, "Of Mice and Academics: Examining the Effect of Openness on Innovation," *American Economic Journal: Economic Policy* 8(1), 2016, 212–252. 1990년대 말 NIH 협약이 유전자조작 쥐의 접근 비용을 낮춘 것을 자연실험으로 삼아, **개방이 새 연구 방향의 탐색을 늘린다**는 것을 이중차분으로 쟀다. 이 방의 쥐와 그 논문의 쥐를 잇는 것은 이 책이고, 「과학에서 기술로만 흐르지 않는다」는 읽기도 이 책의 것이다 — 논문이 잰 것은 개방과 탐색이다.
 
 ### 세
 척추 왼쪽 아래 고통이 밀려온다.
