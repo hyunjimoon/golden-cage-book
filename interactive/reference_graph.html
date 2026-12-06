@@ -614,10 +614,19 @@ cv.addEventListener('dblclick',e=>{ e.preventDefault();
   if(kk){ const c={}; DATA.edges.forEach(e=>{ if(e.kind) c[e.kind]=(c[e.kind]||0)+1; });
     const row=k=>`<b style="color:${KIND[k].c.replace(/,\s*\.[0-9]+\)/,",.95)")}">${KIND[k].nm}</b> ${c[k]||0}`;
     const named=Object.values(c).reduce((a,b)=>a+b,0);
+    // 🪞 거울짝 — 번호 차가 5 인 장↔장 선. 끊긴 짝이 생기면 그림이 스스로 말하게 센다.
+    //   5↔10 이 넉 줄 원고에 서 있는데 지도엔 없던 적이 있다(2026-12-07). 수가 없으면 안 보인다.
+    const NB=Object.fromEntries(DATA.nodes.map(n=>[n.id,n]));
+    const pr=new Set(DATA.edges.filter(e=>{const x=NB[e.s],y=NB[e.t];
+        return x&&y&&x.layer==="chapter"&&y.layer==="chapter"&&Math.abs(x.chap-y.chap)===5;})
+      .map(e=>Math.min(NB[e.s].chap,NB[e.t].chap)));
+    const miss=[1,2,3,4,5].filter(p=>!pr.has(p));
     kk.innerHTML=`<b>선 ${DATA.edges.length} — 무슨 자로 그었나</b>`
       +(named===DATA.edges.length?``:` <b style="color:var(--epi)">🚨 이름 없는 선 ${DATA.edges.length-named}</b>`)+` · `
       +["seat","ink","ref","lean","pass","told","ask"].map(row).join(" · ")
-      +`<br><b>민 선은 책에 실린 것, 점선은 책 밖 메모가 가리킨 것.</b> 선을 짚으면 무슨 선인지 말한다. <b>5·10장의 지식·사례 칸이 빈 것은 결손이 아니라 산출물이다</b> — 마디면이라 안 쓴다.`; }
+      +` · <b style="color:${miss.length?"var(--epi)":"var(--l2)"}">거울짝 ${pr.size}/5</b>`
+      +(miss.length?` <span style="color:var(--epi)">끊긴 짝 ${miss.map(p=>p+"↔"+(p+5)).join(" · ")}</span>`:``)
+      +`<br><b>민 선은 책에 실린 것, 점선은 책 밖 메모가 가리킨 것.</b> 선을 짚으면 무슨 선인지 말한다. <b>번호 차가 5 인 장끼리의 선이 거울짝</b>이고 짝색을 입는다. <b>5·10장의 지식·사례 칸이 빈 것은 결손이 아니라 산출물이다</b> — 마디면이라 안 쓴다.`; }
 })();
 const card=document.getElementById('card');
 function closeCard(){ sel=null; selB=null; card.classList.remove('on'); draw(); }
