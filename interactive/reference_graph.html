@@ -66,17 +66,6 @@ header .stat{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var
  padding:5px 11px;font:400 11.5px var(--sans);cursor:pointer;white-space:nowrap}
 #bar .plain:hover{background:rgba(255,255,255,.05)}
 
-/* ── 👁️ 한 줄 판독 — 전에는 290px 카드가 상시 떠서 그림을 덮었다 ── */
-#read{padding:7px 18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink2);
- display:flex;align-items:center;gap:11px;flex-wrap:wrap;line-height:1.5}
-#read b{color:var(--ink);font-weight:500}
-.meter{display:flex;gap:2px;height:8px;width:132px;flex:none}
-.meter i{display:block;border-radius:2px;min-width:3px}
-.meter .m1{background:var(--ink)}
-.meter .m2{box-shadow:inset 0 0 0 1px var(--ink3)}
-.meter .m3{box-shadow:inset 0 0 0 1px var(--line);
- background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 5px)}
-
 #stage{flex:1;position:relative;overflow:hidden;min-height:300px}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 canvas.drag{cursor:grabbing}
@@ -158,15 +147,14 @@ font-family:var(--emoji);margin-top:2px}
 .rrow.fresh .rval{color:var(--l1)}
 .rrow.pivot .rlab b{color:var(--l1)}
 @media (max-width:980px){#dock{grid-template-columns:1fr;gap:14px}}
-@media (max-width:760px){#card{width:100%}#read .meter{display:none}}
+@media (max-width:760px){#card{width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="app">
 <header>
  <h1>투향 — 세 층 지도</h1>
- <div class="sub"><b>세로가 층</b> — 상징 · 장 · 지식 · 간접경험 · 직접경험 · 사례. <b>가로가 장</b>. <b>점 크기는 무게</b> — 지식 하나가 겪은 일 몇 편을 무나.<br><b>선을 두 번 누르면 원고의 그 자리로 간다</b> — 선 <span id="rdn">…</span>. <!-- 🚫 숫자를 손으로 적지 마라 — 아래 JS 가 DATA 에서 센다(2026-11-28: 87/66 으로 굳어 실측 88/67 과 어긋나 있었다). --> <b>점이 아니라 선이다</b> — 한 재료가 여러 장에 서므로(『三國遺事』는 넷) 갈 곳을 정하는 것은 선이다. 점을 한 번 누르면 그 점이 선 장이 카드에 줄줄이 선다.</div>
- <div class="sub" style="margin-top:4px"><b>장 줄 위 띠 넷은 인물</b> — 다 · 세 · 세다, 그리고 셋을 꿰는 붉은 일기장. 한 장에 사는 게 아니라 열 장을 가로지르는 상징이라 장 위에 선다. <b>띠를 누르면 그 인물의 카드</b>(강점 · 빚 · 원하는 것 · 두려운 것)가 열린다.<br><b>겪은 일(🎞️)을 누르면 핵심갈등 하나와 양가감정 둘</b>이 선다 — 경험·지식·사례를 꿰는 실이 감정이고, 그 실이 다음 장 행동을 자연스럽게 만든다.</div>
- <div class="sub" style="margin-top:4px"><b>상징 띠에서 이름이 적힌 점은 하나뿐이다</b> — 바로 아래 장 이름이 제 상징을 이미 들고 있으면 거기선 안 적는다(여덟이 그렇다). 남는 하나가 <b>5장 쥐</b>이고 그 장 이름은 「101₂호」다 — <b>마디면이라 상징과 장 이름이 갈린다.</b><br><b>점이 아홉인데 장은 열이다</b> — 10장 상징은 설계도의 <b>빈칸</b>이고, 5·10장의 지식·사례 칸이 빈 것도 같은 까닭이다. <b>결손이 아니라 산출물이다</b>(빈칸이 다음 책).</div>
+ <div class="sub"><b>가로는 장</b> 1~10(맨 오른쪽은 전반·부록). <b>세로는 층 여섯</b> — 상징 · 장 · 지식(기댄 생각) · 읽은 책 · 겪은 일 · 사례(회사 이름).<br><b>점을 누르면 카드</b>가 열리고 <b>선을 두 번 누르면 원고의 그 자리</b>로 간다 — 선 <span id="rdn">…</span>. <!-- 🚫 숫자를 손으로 적지 마라 — 아래 JS 가 DATA 에서 센다. --> 한 재료가 여러 장에 서므로 <b>갈 곳을 정하는 것은 점이 아니라 선이다</b>.</div>
+ <div class="sub" style="margin-top:4px"><b>장 줄 위 띠 넷은 인물</b> — 다 · 세 · 세다, 그리고 셋을 꿰는 붉은 일기장. 한 장에 살지 않고 열 장을 가로지르므로 장 위에 선다. 누르면 그 인물 카드가 열린다.</div>
  <div class="sub" id="kinds" style="margin-top:4px"></div>
  <div class="sub" id="muted" style="margin-top:4px"></div>
  <div class="stat" id="stat"></div>
@@ -177,8 +165,6 @@ font-family:var(--emoji);margin-top:2px}
  <span id="chips"></span>
  <span class="gap"></span> <button class="plain" id="reset">시점 초기화</button>
 </div>
-
-<div id="read"></div>
 
 <div id="stage">
  <canvas id="cv"></canvas>
@@ -255,9 +241,10 @@ const BY={}; BAND.forEach((b,i)=>BY[b.k]={...b,i});
   const mute=(DATA.nodes||[]).filter(n=>n.named===false);
   const asof=DATA.asof? ' · 잰 날 '+DATA.asof : '';
   el.innerHTML = mute.length
-    ? '<b style="color:#e8b84b">노란 점선 '+mute.length+'</b> — 원고가 그 <b>이름</b>을 한 번도 안 부른다('
-      + mute.map(n=>n.label.replace(/^📜\s*/,'')).join(' · ')
-      + '). 생각은 설 수 있다 — 지우지 않고 찍어 둔다.' + asof
+    ? '<b style="color:#e8b84b">노란 점선 '+mute.length+'</b> — 원고가 그 <b>이름</b>을 한 번도 안 부르는 책이다('
+      + mute.map(n=>{const t=n.label.replace(/^📜\s*/,'');
+          return t.length>26? t.slice(0,26)+'…' : t;}).join(' · ')
+      + '). 지우지 않고 찍어 둔다 — 생각은 설 수 있다.' + asof
     : '원고가 모든 이름을 부른다.' + asof;
 })();
 /* 다이아몬드 4축 색 — 🦋BLUE · 🧅PURPLE · 🌫️RED · 🐦‍⬛GREEN.
@@ -301,18 +288,18 @@ const edgeChap=e=>(e.a.layer==="chapter")?e.a:((e.b.layer==="chapter")?e.b:null)
    「원고가 다른 장에서 스치기만 한 자리」가 한 꼴이었고, 둘을 가릴 길이 그림에 없었다.
    굵고 민 선 = 책에 실린 것 · 점선 = 책 밖 메모가 가리킨 것. 색이 자를 뜻한다. */
 const KIND={
-  seat:{c:"rgba(150,160,190,.18)", w:1.1, dash:[],    nm:"좌석 — 주춧돌 표가 이 장에 앉혔다"},
-  ink :{c:"rgba(255,206,130,.45)", w:1.4, dash:[],    nm:"원고가 제 손으로 쓴 [[ ]]"},
-  ref :{c:"rgba(120,200,210,.34)", w:1.0, dash:[3,3], nm:"재료 파일끼리 가리켰다 (책 밖)"},
-  lean:{c:"rgba(190,150,235,.42)", w:1.2, dash:[5,3], nm:"이 지식이 기댄 책"},
-  pass:{c:"rgba(232,119,107,.44)", w:1.1, dash:[2,4], nm:"스침 — 다른 장 원고에 글자째 있다"},
-  told:{c:"rgba(150,160,190,.13)", w:0.9, dash:[],    nm:"신고 — 그 파일이 제 장을 적었다"},
-  ask :{c:"rgba(232,184,75,.34)",  w:1.0, dash:[1,3], nm:"3차가 이 장에 걸라고 청했다"},
-  spine:{c:"rgba(150,160,190,.09)",w:0.8, dash:[],    nm:"제본선 — 책이 장을 쥔다"}};
+  seat:{c:"rgba(150,160,190,.18)", w:1.1, dash:[],    nm:"이 장에 앉았다"},
+  ink :{c:"rgba(255,206,130,.45)", w:1.4, dash:[],    nm:"원고가 쓴 링크"},
+  ref :{c:"rgba(120,200,210,.34)", w:1.0, dash:[3,3], nm:"메모끼리 가리킴"},
+  lean:{c:"rgba(190,150,235,.42)", w:1.2, dash:[5,3], nm:"기댄 책"},
+  pass:{c:"rgba(232,119,107,.44)", w:1.1, dash:[2,4], nm:"다른 장에도 이름만 있다"},
+  told:{c:"rgba(150,160,190,.13)", w:0.9, dash:[],    nm:"파일이 제 장을 적었다"},
+  ask :{c:"rgba(232,184,75,.34)",  w:1.0, dash:[1,3], nm:"걸어 달라 청한 자리"},
+  spine:{c:"rgba(150,160,190,.09)",w:0.8, dash:[],    nm:"책이 장을 쥔다"}};
 const TOP=16;
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1, view={x:0,y:0,k:1}, N=[], E=[], byId={}, EDGEOF={}, hot=null, hotE=null, sel=null, on={}, q="";
-let COLX={}, CW=40, DEG={}, LINK={};
+let COLX={}, CW=40, LINK={};
 // 👥 인물 띠 — 그린 자리를 적어 두고 짚는다. 띠는 점이 아니라 **구간**이라 N 에 안 산다.
 let BANDBOX=[], hotB=null, selB=null;
 const bandY=b=>TOP+(H-TOP-20)*b.y;
@@ -320,19 +307,10 @@ BAND.forEach(b=>on[b.k]=true); on.root=true;
 
 /* 무게 — 생각원소 하나가 겪은 일 몇 편을 무나. 반지름 = 4·√n 이라 **넓이가 곧 편수**다.
    전에는 전부 3.4px 였다. 8편과 1편이 같은 크기면 그림이 답을 숨긴다. */
-function degrees(){
-  DEG={};
-  DATA.edges.forEach(e=>{
-    const a=DATA.nodes.find(n=>n.id===e.s), b=DATA.nodes.find(n=>n.id===e.t);
-    if(!a||!b) return;
-    if(a.layer==="first_hand"&&b.layer==="knowledge") DEG[b.id]=(DEG[b.id]||0)+1;
-    if(b.layer==="first_hand"&&a.layer==="knowledge") DEG[a.id]=(DEG[a.id]||0)+1;
-  });
-}
 const RAD=n=> n.layer==="chapter"?7
             : n.layer==="symbol"?9
             : n.layer==="second_hand"?5
-            : n.layer==="knowledge"?4*Math.sqrt(Math.max(1,DEG[n.id]||1))
+            : n.layer==="knowledge"?4.5
             : 4.5;
 
 function layout(){
@@ -348,7 +326,7 @@ function layout(){
   N=[];
   Object.entries(grp).forEach(([key,arr])=>{
     const [lay,ch]=key.split("|"); const b=BY[lay]; const base=cx(+ch);
-    arr.sort((p,r)=>(DEG[r.id]||0)-(DEG[p.id]||0));   // 무거운 것이 위
+    arr.sort((p,r)=>(p.label||p.id).localeCompare(r.label||r.id));   // 이름 순 — 자리가 안 흔들린다
     arr.forEach((n,i)=>N.push({...n, x:base, y:bandY(b)+i*b.rowh, band:b, row:i}));
   });
   byId={}; N.forEach(n=>byId[n.id]=n);
@@ -557,8 +535,6 @@ function draw(){
         ctx.textAlign=right?'left':'right';
         let t=SHORT(n); const lim=big?22:19; if(t.length>lim) t=t.slice(0,lim)+'…';
         ctx.fillText(t, p.x+(right?rr+6:-rr-6), p.y+3.5);
-        if(big){ ctx.font='500 9.5px '+CSS('--mono'); ctx.fillStyle=CSS('--dyn');
-          ctx.textAlign='center'; ctx.fillText(String(DEG[n.id]||0), p.x, p.y-rr-4); }
       }
     }
     ctx.globalAlpha=1;
@@ -601,7 +577,6 @@ cv.addEventListener('mousemove',e=>{
   else if(best){tip.style.opacity=1;
     tip.style.left=Math.min(mx+14,W-300)+'px'; tip.style.top=(my+14)+'px';
     tip.innerHTML=`<b>${best.label}</b><span class="m">${best.band.nm} · ${best.chap?best.chap+"장":"전반·부록"}`
-      +(best.layer==="knowledge"?` · 직접경험 <b style="color:var(--dyn)">${DEG[best.id]||0}편</b>을 문다`:"")
       +(best.pole&&POLE[best.pole]?" · "+best.pole+POLE[best.pole].n:"")
       +`<br>자리 ${POSNM[best.pos]||"—"}`+(best.friction?'<br>마찰 '+best.friction:'')
       // 🫀 겪은 일은 **갈등 하나와 감정 둘**을 쥔다 — 꿰는 실이 감정이므로 짚으면 바로 보인다
@@ -660,7 +635,7 @@ cv.addEventListener('dblclick',e=>{ e.preventDefault();
     kk.innerHTML=`<b>선 ${DATA.edges.length} — 무슨 자로 그었나</b>`
       +(named===DATA.edges.length?``:` <b style="color:var(--epi)">🚨 이름 없는 선 ${DATA.edges.length-named}</b>`)+` · `
       +["seat","ink","ref","lean","pass","told","ask","spine"].map(row).join(" · ")
-      +`<br><b>민 선은 책에 실린 것, 점선은 책 밖 메모가 가리킨 것</b> — 좌석은 「장마다 무엇이 앉았나」 표가, 원고선은 원고의 <code>[[ ]]</code> 가 쥔다. <b>스침은 좌석이 아니다</b> — 그 이름이 다른 장에도 글자째 있다는 말이고, 거기 앉았다는 말이 아니다.`; }
+      +`<br><b>민 선은 책에 실린 것, 점선은 책 밖 메모가 가리킨 것.</b> 선을 짚으면 무슨 선인지 말한다. <b>5·10장의 지식·사례 칸이 빈 것은 결손이 아니라 산출물이다</b> — 마디면이라 안 쓴다.`; }
 })();
 const card=document.getElementById('card');
 function closeCard(){ sel=null; selB=null; card.classList.remove('on'); draw(); }
@@ -709,7 +684,6 @@ function openCard(){
   card.innerHTML=`<button class="x" aria-label="닫기">×</button>
     <h3>${sel.label}</h3>
     <div class="m">${sel.band.nm} · ${sel.chap?sel.chap+'장':'전반·부록'} · 잇는 선 ${ins.length}</div>`
-   +(sel.layer==="knowledge"?`<p style="margin:9px 0 0">겪은 일 <b style="color:var(--dyn)">${DEG[sel.id]||0}편</b>을 문다 — 자리 받은 20편 중.</p>`:'')
    +(sel.friction?`<p style="margin:9px 0 0">마찰 — ${sel.friction}</p>`:'')
    /* 🫀 겪은 일의 속 — **핵심갈등 하나 · 양가감정 둘.** 장의 세 원소(경험·지식·사례)를
       꿰는 실이 감정이고, 그 실이 다음 장 행동을 자연스럽게 만든다(gcb #186).
@@ -763,20 +737,6 @@ document.getElementById('reset').onclick=()=>{view={x:0,y:0,k:1};draw()};
    「점 수」는 재고지 측정이 아니다. 눈이 묻는 것은 둘 —
    **이 점들의 자리를 누가 박았나**, 그리고 **한 생각이 몇 편을 무나.**
    수치는 전부 DATA 에서 센다(손으로 안 적는다). */
-function readLine(){
-  const corp=DATA.nodes.filter(n=>n.layer!=="root"&&n.layer!=="chapter");
-  const w=corp.filter(WRITTEN).length, v=corp.filter(n=>n.pos==="vote").length,
-        z=corp.filter(n=>n.pos==="none").length, t=corp.length;
-  const top=Object.entries(DEG).sort((a,b)=>b[1]-a[1])[0]||["",0];
-  const eps=DATA.nodes.filter(n=>n.layer==="first_hand").length;
-  const nm=(byId[top[0]]&&SHORT(byId[top[0]]))||top[0];
-  document.getElementById('read').innerHTML=
-    `<span><b>${w}/${t}</b> 점만 제 자리를 스스로 적었다 — 이웃이 투표해 준 것 ${v} · 빈칸 ${z}.</span>
-     <span class="meter" role="img" aria-label="적힘 ${w} · 이어 그린 ${v} · 빈칸 ${z}">
-      ${w?`<i class="m1" style="flex:${w}"></i>`:""}${v?`<i class="m2" style="flex:${v}"></i>`:""}${z?`<i class="m3" style="flex:${z}"></i>`:""}
-     </span>
-     <span>가장 무거운 생각 <b>${nm}</b> 하나가 겪은 일 <b>${top[1]}/${eps}</b>편을 문다.</span>`;
-}
 /* <details> 안의 SVG 는 접혀 있을 때 clientWidth 가 0 이라 빈 채로 그려진다.
    열리는 순간 탈피 띠를 다시 그리고 캔버스도 다시 잰다(무대 높이가 바뀐다). */
 const more=document.getElementById('more');
@@ -786,10 +746,8 @@ more.addEventListener('toggle',()=>{
     try{ moltGo(typeof mstep==="number"?mstep:COIL.length-1); }catch(e){}
   }
 });
-degrees();
 addEventListener('resize',resize);
 resize(); requestAnimationFrame(resize); setTimeout(resize,120);
-readLine();
 </script>
 <script>
 /* ══ 장별 두 자(尺) — 2026-10-14 scene_or_summary.html 에서 이관 ══
