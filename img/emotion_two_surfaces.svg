@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="430" viewBox="0 0 1240 430" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Noto Sans KR, Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="1240" height="430" fill="#0B0B0C"/>
+<line x1="92" y1="330.0" x2="1186" y2="330.0" stroke="#242422" stroke-width="1"/>
+<text x="80.0" y="334.0" font-size="12" fill="#242422" fill-opacity="1.0" text-anchor="end">0</text>
+<line x1="92" y1="271.5" x2="1186" y2="271.5" stroke="#242422" stroke-width="1"/>
+<text x="80.0" y="275.5" font-size="12" fill="#242422" fill-opacity="1.0" text-anchor="end">4</text>
+<line x1="92" y1="213.0" x2="1186" y2="213.0" stroke="#242422" stroke-width="1"/>
+<text x="80.0" y="217.0" font-size="12" fill="#242422" fill-opacity="1.0" text-anchor="end">8</text>
+<line x1="92" y1="154.5" x2="1186" y2="154.5" stroke="#242422" stroke-width="1"/>
+<text x="80.0" y="158.5" font-size="12" fill="#242422" fill-opacity="1.0" text-anchor="end">12</text>
+<line x1="92" y1="96.0" x2="1186" y2="96.0" stroke="#242422" stroke-width="1"/>
+<text x="80.0" y="100.0" font-size="12" fill="#242422" fill-opacity="1.0" text-anchor="end">16</text>
+<text x="80.0" y="80.0" font-size="12" fill="#242422" fill-opacity="1.0" text-anchor="end">적중 수</text>
+<rect x="117.7" y="227.6" width="26" height="102.4" fill="#EDE7DC" fill-opacity="0.92"/>
+<text x="130.7" y="220.6" font-size="13" fill="#EDE7DC" fill-opacity="1.0" text-anchor="middle" font-weight="700">7</text>
+<text x="130.7" y="347.0" font-size="10.5" fill="#EDE7DC" fill-opacity="0.55" text-anchor="middle">3.0</text>
+<line x1="149.7" y1="330" x2="175.7" y2="330" stroke="#F0605A" stroke-width="3"/>
+<text x="162.7" y="323.0" font-size="13" fill="#F0605A" fill-opacity="1.0" text-anchor="middle" font-weight="700">0</text>
+<text x="162.7" y="347.0" font-size="10.5" fill="#E8BC5C" fill-opacity="0.55" text-anchor="middle">1.2</text>
+<text x="146.7" y="368.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.85" text-anchor="middle">1 거울</text>
+<rect x="227.1" y="242.2" width="26" height="87.8" fill="#EDE7DC" fill-opacity="0.92"/>
+<text x="240.1" y="235.2" font-size="13" fill="#EDE7DC" fill-opacity="1.0" text-anchor="middle" font-weight="700">6</text>
+<text x="240.1" y="347.0" font-size="10.5" fill="#EDE7DC" fill-opacity="0.55" text-anchor="middle">4.9</text>
+<line x1="259.1" y1="330" x2="285.1" y2="330" stroke="#F0605A" stroke-width="3"/>
+<text x="272.1" y="323.0" font-size="13" fill="#F0605A" fill-opacity="1.0" text-anchor="middle" font-weight="700">0</text>
+<text x="272.1" y="347.0" font-size="10.5" fill="#E8BC5C" fill-opacity="0.55" text-anchor="middle">0.4</text>
+<text x="256.1" y="368.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.85" text-anchor="middle">2 망원경</text>
+<rect x="336.5" y="96.0" width="26" height="234.0" fill="#EDE7DC" fill-opacity="0.92"/>
+<text x="349.5" y="89.0" font-size="13" fill="#EDE7DC" fill-opacity="1.0" text-anchor="middle" font-weight="700">16</text>
+<text x="349.5" y="347.0" font-size="10.5" fill="#EDE7DC" fill-opacity="0.55" text-anchor="middle">5.6</text>
+<line x1="368.5" y1="330" x2="394.5" y2="330" stroke="#F0605A" stroke-width="3"/>
+<text x="381.5" y="323.0" font-size="13" fill="#F0605A" fill-opacity="1.0" text-anchor="middle" font-weight="700">0</text>
+<text x="381.5" y="347.0" font-size="10.5" fill="#E8BC5C" fill-opacity="0.55" text-anchor="middle">0.3</text>
+<text x="365.5" y="368.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.85" text-anchor="middle">3 스테인굴레스</text>
+<rect x="445.9" y="198.4" width="26" height="131.6" fill="#EDE7DC" fill-opacity="0.92"/>
+<text x="458.9" y="191.4" font-size="13" fill="#EDE7DC" fill-opacity="1.0" text-anchor="middle" font-weight="700">9</text>
+<text x="458.9" y="347.0" font-size="10.5" fill="#EDE7DC" fill-opacity="0.55" text-anchor="middle">5.5</text>
+<rect x="477.9" y="315.4" width="26" height="14.6" fill="#E8BC5C" fill-opacity="0.8"/>
+<text x="490.9" y="308.4" font-size="13" fill="#E8BC5C" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
+<text x="490.9" y="347.0" font-size="10.5" fill="#E8BC5C" fill-opacity="0.55" text-anchor="middle">0.4</text>
+<text x="474.9" y="368.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.85" text-anchor="middle">4 시계</text>
+<line x1="555.3" y1="330" x2="581.3" y2="330" stroke="#F0605A" stroke-width="3"/>
+<text x="568.3" y="323.0" font-size="13" fill="#F0605A" fill-opacity="1.0" text-anchor="middle" font-weight="700">0</text>
+<text x="568.3" y="347.0" font-size="10.5" fill="#EDE7DC" fill-opacity="0.55" text-anchor="middle">0</text>
+<rect x="587.3" y="169.1" width="26" height="160.9" fill="#E8BC5C" fill-opacity="0.8"/>
+<text x="600.3" y="162.1" font-size="13" fill="#E8BC5C" fill-opacity="1.0" text-anchor="middle" font-weight="700">11</text>
+<text x="600.3" y="347.0" font-size="10.5" fill="#E8BC5C" fill-opacity="0.55" text-anchor="middle">3.7</text>
+<text x="584.3" y="368.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.85" text-anchor="middle">5 101</text>
+<rect x="664.7" y="139.9" width="26" height="190.1" fill="#EDE7DC" fill-opacity="0.92"/>
+<text x="677.7" y="132.9" font-size="13" fill="#EDE7DC" fill-opacity="1.0" text-anchor="middle" font-weight="700">13</text>
+<text x="677.7" y="347.0" font-size="10.5" fill="#EDE7DC" fill-opacity="0.55" text-anchor="middle">5.3</text>
+<rect x="696.7" y="300.8" width="26" height="29.2" fill="#E8BC5C" fill-opacity="0.8"/>
+<text x="709.7" y="293.8" font-size="13" fill="#E8BC5C" fill-opacity="1.0" text-anchor="middle" font-weight="700">2</text>
+<text x="709.7" y="347.0" font-size="10.5" fill="#E8BC5C" fill-opacity="0.55" text-anchor="middle">1.5</text>
+<text x="693.7" y="368.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.85" text-anchor="middle">6 나비</text>
+<rect x="774.1" y="169.1" width="26" height="160.9" fill="#EDE7DC" fill-opacity="0.92"/>
+<text x="787.1" y="162.1" font-size="13" fill="#EDE7DC" fill-opacity="1.0" text-anchor="middle" font-weight="700">11</text>
+<text x="787.1" y="347.0" font-size="10.5" fill="#EDE7DC" fill-opacity="0.55" text-anchor="middle">5.1</text>
+<line x1="806.1" y1="330" x2="832.1" y2="330" stroke="#F0605A" stroke-width="3"/>
+<text x="819.1" y="323.0" font-size="13" fill="#F0605A" fill-opacity="1.0" text-anchor="middle" font-weight="700">0</text>
+<text x="819.1" y="347.0" font-size="10.5" fill="#E8BC5C" fill-opacity="0.55" text-anchor="middle">1.6</text>
+<text x="803.1" y="368.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.85" text-anchor="middle">7 튤립</text>
+<rect x="883.5" y="154.5" width="26" height="175.5" fill="#EDE7DC" fill-opacity="0.92"/>
+<text x="896.5" y="147.5" font-size="13" fill="#EDE7DC" fill-opacity="1.0" text-anchor="middle" font-weight="700">12</text>
+<text x="896.5" y="347.0" font-size="10.5" fill="#EDE7DC" fill-opacity="0.55" text-anchor="middle">4.2</text>
+<line x1="915.5" y1="330" x2="941.5" y2="330" stroke="#F0605A" stroke-width="3"/>
+<text x="928.5" y="323.0" font-size="13" fill="#F0605A" fill-opacity="1.0" text-anchor="middle" font-weight="700">0</text>
+<text x="928.5" y="347.0" font-size="10.5" fill="#E8BC5C" fill-opacity="0.55" text-anchor="middle">2.0</text>
+<text x="912.5" y="368.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.85" text-anchor="middle">8 안개</text>
+<rect x="992.9" y="198.4" width="26" height="131.6" fill="#EDE7DC" fill-opacity="0.92"/>
+<text x="1005.9" y="191.4" font-size="13" fill="#EDE7DC" fill-opacity="1.0" text-anchor="middle" font-weight="700">9</text>
+<text x="1005.9" y="347.0" font-size="10.5" fill="#EDE7DC" fill-opacity="0.55" text-anchor="middle">7.9</text>
+<rect x="1024.9" y="315.4" width="26" height="14.6" fill="#E8BC5C" fill-opacity="0.8"/>
+<text x="1037.9" y="308.4" font-size="13" fill="#E8BC5C" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
+<text x="1037.9" y="347.0" font-size="10.5" fill="#E8BC5C" fill-opacity="0.55" text-anchor="middle">1.6</text>
+<text x="1021.9" y="368.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.85" text-anchor="middle">9 까마귀</text>
+<line x1="1102.3" y1="330" x2="1128.3" y2="330" stroke="#F0605A" stroke-width="3"/>
+<text x="1115.3" y="323.0" font-size="13" fill="#F0605A" fill-opacity="1.0" text-anchor="middle" font-weight="700">0</text>
+<text x="1115.3" y="347.0" font-size="10.5" fill="#EDE7DC" fill-opacity="0.55" text-anchor="middle">0</text>
+<rect x="1134.3" y="286.1" width="26" height="43.9" fill="#E8BC5C" fill-opacity="0.8"/>
+<text x="1147.3" y="279.1" font-size="13" fill="#E8BC5C" fill-opacity="1.0" text-anchor="middle" font-weight="700">3</text>
+<text x="1147.3" y="347.0" font-size="10.5" fill="#E8BC5C" fill-opacity="0.55" text-anchor="middle">1.5</text>
+<text x="1131.3" y="368.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.85" text-anchor="middle">10 투향</text>
+<line x1="92" y1="330" x2="1186" y2="330" stroke="#242422" stroke-width="1.5"/>
+<line x1="584.3" y1="376" x2="584.3" y2="388" stroke="#F0605A" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="1131.3" y1="376" x2="1131.3" y2="388" stroke="#F0605A" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="584.3" y1="388" x2="1131.3" y2="388" stroke="#F0605A" stroke-width="1.5" stroke-opacity=".7"/>
+<text x="857.8" y="406.0" font-size="13" fill="#F0605A" fill-opacity="1.0" text-anchor="middle" font-weight="700">이 두 장에는 「**이름:**」 꼴 대사가 한 줄도 없다</text>
+<text x="80.0" y="42.0" font-size="23" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">감정이 선 면 둘</text>
+<text x="80.0" y="68.0" font-size="13.5" fill="#242422" fill-opacity="1.0" text-anchor="start">대사 83 + 지문 18 = 101  ·  막대 아래 작은 수 = 그 면의 글자 수(천 자)</text>
+<rect x="1036" y="34" width="13" height="13" fill="#EDE7DC"/>
+<text x="1054.0" y="46.0" font-size="13" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start">대사</text>
+<rect x="1114" y="34" width="13" height="13" fill="#E8BC5C"/>
+<text x="1132.0" y="46.0" font-size="13" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start">지문</text>
+<text x="80.0" y="416.0" font-size="11.5" fill="#242422" fill-opacity="1.0" text-anchor="start">실측 2026-12-06 · 공개면 chapters/ · 자 scripts/09_rotor_stator.py (씨앗 열다섯 칸) · 「다른 입」과 인용은 안 센다</text>
+</svg>
