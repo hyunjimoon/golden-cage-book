@@ -8,8 +8,10 @@
 """
 gen_graph_data.py — Build 3-Layer Galaxy Knowledge Graph Data:
   Layer 1 (Computational): 상징_감정 (22 Emoji/Emotion Nodes)
-  Layer 2 (Algorithmic): 생각원소 (154 Thinking Element Nodes)
-  Layer 3 (Implementational): 경험 두 갈래 — 📜신의전언(간접경험) · 🎞️일화원소(직접경험)
+  Layer 2: 🍇 지식 knowledge
+  Layer 3: 경험 experience 두 갈래 — 📜 간접경험 second_hand · 🎞️ 직접경험 first_hand
+  그리고 🏭 사례 example. ⚠️ 옛 이름 god·element 는 안 쓴다(2026-12-05 자장).
+  (vault 폴더 이름 「신의전언」·「생각원소」는 아직 옛말이다 — 폴더는 안 건드렸다)
   
 Generates JSON for golden-cage-book/interactive/reference_graph.html
 """
@@ -25,10 +27,13 @@ import molt_map as _molt          # 🐍 탈피 코일의 자(尺) — SSOT
 VAULT_ROOT = "/Users/hyunjimoon/tolzul"          # Obsidian vault 루트 (vault 이름 = tolzul)
 ME_DIR     = "/Users/hyunjimoon/tolzul/시공간멜로디/On/me_문현지"
 TOLZUL_DIR = os.path.join(ME_DIR, "제품/소설")
-ELEMENTS_DIR = os.path.join(TOLZUL_DIR, "_채석장/2차소통/원고/diagrams/생각원소")
-GODS_DIR     = os.path.join(TOLZUL_DIR, "3차소통/_연료/🗣️현재_신의전언")
+import vault_paths as _VP                        # 🧭 폴더 이름 SSOT
+from vault_paths import ELEMENTS_DIR, GODS_DIR
+# 🔔 끊기면 소리가 나게 — 없는 폴더는 빈 목록을 돌려주고, 그러면 이 자가 「0개」를 멀쩡히 그린다.
+if _VP.check(): raise SystemExit("❌ 폴더가 없다: " + " · ".join(_VP.check())
+                                 + "\n   폴더 이름을 바꿨으면 .claude/vault_paths.py 두 줄을 고쳐라.")
 # 2026-09-18 이관: 일화원소 → me_문현지/기억🎞️ · 상징_감정 → me_문현지/감정_상징
-# ⚠️ 2026-10-09 재교정: 상징이 하위폴더 `대본_감정이미지`(이모지 4개)를 가리켜 L1 이 4노드로 쪼그라들어 있었다.
+# ⚠️ 2026-10-09 재교정: 상징이 하위폴더 `대본_감정이미지`(이모지 4개)를 가리켜 L1 이 점 4개로 쪼그라들어 있었다.
 #    실물 이모지 .md 16개는 부모 `감정_상징/` 에 있다. 하위폴더는 그 중 다섯의 사본 — SSOT 위반, 정리 필요.
 EPISODES_DIR = os.path.join(ME_DIR, "생산자", "기억")               # L3 직접경험
 SYMBOLS_DIR  = os.path.join(ME_DIR, "생산자", "감정_상징")        # L1 상징·감정
@@ -39,9 +44,10 @@ for _n, _d in [("ELEMENTS", ELEMENTS_DIR), ("GODS", GODS_DIR),
         raise SystemExit(f"❌ {_n}_DIR 없음 — 경로가 또 썩었다: {_d}")
 
 import unicodedata
+import io
 
 # ── 공개 금지 제목 (⚓ 자장 2026-10-29) ───────────────────────────────────
-#  이 토큰이 든 파일은 **노드로도 라벨로도 안 나간다.** 공개 그래프는 제목만으로도 공개다.
+#  이 토큰이 든 파일은 **점으로도 라벨로도 안 나간다.** 공개 그래프는 제목만으로도 공개다.
 #  같은 목록이 .claude/redact_private.py 에도 있다 — 둘 다 고칠 것.
 PRIVATE_TOKENS = ()   # ⚠️ 사본에서 비웠다 — 목록 자체가 비공개 제목이다.
 #   공개 사본에 적으면 「제목만으로도 공개」라는 그 룰링을 이 줄이 깬다.
@@ -49,7 +55,7 @@ PRIVATE_TOKENS = ()   # ⚠️ 사본에서 비웠다 — 목록 자체가 비�
 def _private(name):
     return any(t in unicodedata.normalize("NFC", name) for t in PRIVATE_TOKENS)
 def _vp(abspath):
-    """노드 → vault 상대경로.  없으면 "" — 화면이 「열기」를 안 띄운다.
+    """점 → vault 상대경로.  없으면 "" — 화면이 「열기」를 안 띄운다.
        ⚠️ NFC 정규화 필수: macOS listdir 이 NFD 를 주면 Obsidian 이 파일을 못 찾는다."""
     if not abspath or not os.path.exists(abspath): return ""
     return unicodedata.normalize("NFC", os.path.relpath(abspath, VAULT_ROOT))
@@ -209,7 +215,7 @@ for c in list(CHAP)+[0]: edges.append({"s": "황금새장을열다", "t": f"ch{c
 # 2. Layer 1: 상징_감정 (Computational / 22 Nodes)
 # L1 상징 = **이모지 파일만** (2026-09-06). 폴더에 상징 아닌 것이 섞여 있었다 —
 #   세는세다로싹튼다(5~10연 감정 배정 설계) · 선악상변화(그 짝, 생리 축)
-#   · claude_emotions · 감정교육 ⏱️.  넷 다 물밑 설계라 L1 노드로 서면 안 된다.
+#   · claude_emotions · 감정교육 ⏱️.  넷 다 물밑 설계라 L1 점으로 서면 안 된다.
 # ⑶ 🔫(多)·🧫(世) 는 키가 `**자리**` 라 위 정규식에 애초에 안 걸리지만, 걸리게 고치지 않는다.
 #   두 파일이 **스스로** 「챕터 상징 아님 — 책 전체를 관통하는 메타 상징」이라 적어 두었다
 #   (룰링 2026-07-28). 거기 적힌 5·10장 링크로 장을 붙이면 관측이 아니라 **파생**이고,
@@ -268,7 +274,7 @@ for sf in symbol_files:
     #   원소·일화만 읽은 탓에 상징 15개가 장 이름표에만 매달린 바큇살이 됐다
     #   (허브 12개를 빼면 원작 47 + 상징 15가 통째로 떨어져 나갔다).
     #   상징 루프는 다른 층보다 **먼저** 돌아 node_ids 가 아직 비어 있으므로,
-    #   일화와 같은 방식으로 뒤로 미뤄 둔다 — 여기서 이으면 장 노드밖에 못 문다.
+    #   일화와 같은 방식으로 뒤로 미뤄 둔다 — 여기서 이으면 그 장의 점밖에 못 문다.
     _txt_links = re.findall(r'\[\[(.*?)\]\]', _txt)
     symbol_links.extend((sid, l.split("|")[0].strip().split("/")[-1]) for l in _txt_links)
 
@@ -307,7 +313,7 @@ for gf in god_files:
     _why = next((l.strip() for l in _body.split("\n")
                  if l.strip() and not l.startswith("#")), "")
     _why = re.sub(r"^[>\s]+", "", _why).replace("**", "")
-    nodes.append({"id": gid, "label": "📜 " + label, "layer": "god",
+    nodes.append({"id": gid, "label": "📜 " + label, "layer": "second_hand",
                   "chap": (min(_own) if _own else (min(_cs) if _cs else 0)),
                   "pos": (POS_SELF if _cs else POS_NONE),
                   "why": _why[:90],
@@ -331,7 +337,7 @@ for ef in elem_files:
     if _cs:    _chap, _pos, _claim = min(_cs), POS_SELF, _cs
     elif _obs: _chap, _pos, _claim = min(_obs), POS_OBS, set()
     else:      _chap, _pos, _claim = 0, POS_NONE, {0}
-    nodes.append({"id": eid, "label": eid, "layer": "element",
+    nodes.append({"id": eid, "label": eid, "layer": "knowledge",
                   "chap": _chap, "pos": _pos,
                   "vpath": _vp(os.path.join(ELEMENTS_DIR, ef))})
     node_ids.add(eid)
@@ -342,18 +348,18 @@ for ef in elem_files:
     # Parse wikilinks inside element file to build edges
     content = open(os.path.join(ELEMENTS_DIR, ef), encoding="utf-8").read()
     # 2026-09-06: 구 코드는 `nid in target or target in nid` 부분일치로 이었다.
-    #   짧은 id가 긴 id에 먹혀 헛엣지가 생긴다(g4_01_거울 ⊂ 여러 이름). 정확 일치만 쓴다.
+    #   짧은 id가 긴 id에 먹혀 헛선가 생긴다(g4_01_거울 ⊂ 여러 이름). 정확 일치만 쓴다.
     for link in re.findall(r'\[\[(.*?)\]\]', content):
         target = link.split("|")[0].strip().split("/")[-1]
         if target in node_ids and target != eid:
             edges.append({"s": eid, "t": target})
 # 5. Layer 3-b: 🎞️일화원소 (Implementational / 직접경험)
-#    신의전언(📜 간접경험)과 같은 L3 층. 차이는 layer 값("episode") 하나.
-#    엣지는 wikilink *정확 일치*로만 만든다 — 생각원소의 느슨한 부분일치와 달리
-#    일화는 어떤 원소를 낳았는지가 주장이므로, 헛엣지가 곧 거짓 주장이 된다.
+#    신의전언(📜 간접경험)과 같은 L3 층. 차이는 layer 값("first_hand") 하나.
+#    선은 wikilink *정확 일치*로만 만든다 — 생각원소의 느슨한 부분일치와 달리
+#    일화는 어떤 원소를 낳았는지가 주장이므로, 헛선가 곧 거짓 주장이 된다.
 # ⚠️ 2026-09-18 — 「00_ 아닌 모든 .md」는 **덜렁이(Type I)** 필터였다.
 #   폴더가 일화 전용일 때만 참인 규칙인데, `기억🎞️` 로 옮기며 점·향·🗣️feedback 이 같이 살게 되어
-#   셋이 가짜 일화 노드로 섰다(48 → 51). 폴더가 아니라 **이름**으로 잰다 — `_episode_wired()` 와 같은 자.
+#   셋이 가짜 일화 점로 섰다(48 → 51). 폴더가 아니라 **이름**으로 잰다 — `_episode_wired()` 와 같은 자.
 episode_files = sorted(f for f in os.listdir(EPISODES_DIR)
                        if f.startswith("ep") and f.endswith(".md") and not _private(f)) if os.path.exists(EPISODES_DIR) else []
 # 소심이(Type II) 대칭 점검 — 이름 규약을 안 따르는 일화가 생기면 여기서 잡힌다.
@@ -366,13 +372,13 @@ for pf in episode_files:
     pid = pf.replace(".md", "")
     fm = parse_fm(os.path.join(EPISODES_DIR, pf))
     label = "🎞️ " + pid.split("_", 1)[-1].replace("_", " ")
-    # 🔥다이나모선: 마찰(고통) 기록 여부가 노드/선의 발광을 결정한다
+    # 🔥다이나모선: 마찰(고통) 기록 여부가 점/선의 발광을 결정한다
     fric = fm.get("마찰", "")
     _pole = next((e for e in POLES if e in fm.get("극","")), "")
     # 🐍 탈피 코일 — 자(尺)는 molt_map 하나뿐이다. 날짜 파서를 여기서 또 쓰지 않는다.
     _ym, _prec = _molt.to_ym(fm.get("날짜", ""))
     nodes.append({"id": pid, "label": label,
-                  "layer": "episode", "friction": fric, "dynamo": bool(fric), "pole": _pole,
+                  "layer": "first_hand", "friction": fric, "dynamo": bool(fric), "pole": _pole,
                   "coil": _molt.coil_of(_ym, _prec) or "",
                   "vpath": _vp(os.path.join(EPISODES_DIR, pf))})
     node_ids.add(pid)
@@ -389,7 +395,7 @@ for pf in episode_files:
 # 일화의 장 = 그 일화가 무는 생각원소들의 최빈 장 (2026-09-06).
 #   일화 자체엔 chapter 가 없다. 없다고 전부 「전반」에 몰면 47개가 한 열에 뭉쳐
 #   가로축이 죽는다 — 무는 원소가 어느 장에 사는지로 자리를 준다.
-_elem_chap = {n["id"]: n.get("chap", 0) for n in nodes if n["layer"] == "element"}
+_elem_chap = {n["id"]: n.get("chap", 0) for n in nodes if n["layer"] == "knowledge"}
 _ep_votes = {}
 for _pid, _t in episode_links:
     _t = _t.split("/")[-1]
@@ -416,7 +422,7 @@ def _declared_chap(eid):
 
 _self_seat = 0
 for n in nodes:
-    if n["layer"] == "episode":
+    if n["layer"] == "first_hand":
         _d = _declared_chap(n["id"])
         v = _ep_votes.get(n["id"], [])
         if _d:
@@ -428,11 +434,11 @@ for n in nodes:
             n["pos"] = POS_VOTE if v else POS_NONE
 print("   🪑 일화 자리 — 제 입으로 신고 %d · 이웃 투표 %d · 없음 %d"
       % (_self_seat,
-         sum(1 for n in nodes if n["layer"] == "episode" and n["pos"] == POS_VOTE),
-         sum(1 for n in nodes if n["layer"] == "episode" and n["pos"] == POS_NONE)))
+         sum(1 for n in nodes if n["layer"] == "first_hand" and n["pos"] == POS_VOTE),
+         sum(1 for n in nodes if n["layer"] == "first_hand" and n["pos"] == POS_NONE)))
 
 dynamo_ids = {n['id'] for n in nodes if n.get('dynamo')}
-# 일화 → 생각원소 엣지는 모든 노드가 등록된 뒤 정확 일치로 연결
+# 일화 → 생각원소 선은 모든 점이 등록된 뒤 정확 일치로 연결
 for pid, target in episode_links:
     if target in node_ids and target != pid:
         edges.append({"s": pid, "t": target, "dynamo": pid in dynamo_ids})
@@ -451,7 +457,7 @@ def get_sector(nid):
     return 0
 
 # 잎 제거: 📜신의전언·🔵상징 중 뿌리에만 매달린 것
-# ⚠️ 2026-09-20 — 같은 두 노드를 잇는 선을 **링크가 나올 때마다** 그었다.
+# ⚠️ 2026-09-20 — 같은 두 점을 잇는 선을 **링크가 나올 때마다** 그었다.
 #   한 편이 같은 원소를 다섯 번 부르면 다섯 줄. 실측 186/658(28%)이 겹선이라
 #   평균 차수 ⟨k⟩ 가 통째로 부풀고, 그 값 위에서 「겔」 판정이 나왔다.
 #   쌍으로 접되 무게(w)를 남긴다 — 여러 번 부른 것은 굵게 그리면 되지, 여러 줄이 아니다.
@@ -501,7 +507,7 @@ def _name_probes(fm, nid):
 
 _mute = []
 for _n in nodes:
-    if _n["layer"] != "god": continue
+    if _n["layer"] != "second_hand": continue
     try: _fm = parse_fm(os.path.join(GODS_DIR, _n["id"] + ".md")) or {}
     except Exception: _fm = {}
     _ps = _name_probes(_fm, _n["id"])
@@ -509,7 +515,7 @@ for _n in nodes:
     _n["named"] = bool(_hit)
     if not _hit: _mute.append((_n["id"], _ps))
 print("   📏 원고가 이름을 부르나 — 📜 %d 중 **안 부르는 것 %d**"
-      % (sum(1 for n in nodes if n["layer"] == "god"), len(_mute)))
+      % (sum(1 for n in nodes if n["layer"] == "second_hand"), len(_mute)))
 for _i, _p in _mute:
     print("      🚨 %-44s 찾아본 이름 %s" % (_i, _p))
 
@@ -532,7 +538,7 @@ try:
                             if x.strip() and x.strip() not in ("—", "(빈칸)", "**(빈칸)**")]
         CORNER[_ch] = {"ep": [x.strip("*") for x in _split(_c[1])],
                        "g":  [x.strip("*") for x in _split(_c[2])],
-                       "case": [x.strip("*") for x in _split(_c[3])]}
+                       "example": [x.strip("*") for x in _split(_c[3])]}
 except Exception as _e:
     print("   🚨 주춧돌 표를 못 읽었다 — 자리를 신고(투향장)로 둔다:", _e)
 
@@ -546,7 +552,7 @@ if CORNER:
     #   ⚠️ baesun_mcmf · jisik_cover 는 **지우지 않는다** — 「채석장에서 무엇을 고를까」를
     #      푸는 기획 도구로 제자리에 둔다. 이 지도는 「책에 무엇이 들어갔나」만 묻는다.
     #      두 물음이 한 표에 있던 것이 빚이었다.
-    _drop = {n["id"] for n in nodes if n["layer"] in ("episode", "element")}
+    _drop = {n["id"] for n in nodes if n["layer"] in ("first_hand", "knowledge")}
     nodes = [n for n in nodes if n["id"] not in _drop]
     edges = [e for e in edges if e["s"] not in _drop and e["t"] not in _drop]
     node_ids -= _drop
@@ -604,7 +610,7 @@ if CORNER:
         _seat = _want if _want in _chs else min(_chs)
         _id = "ex_" + _e
         nodes.append({"id": _id, "label": "🎞️ " + _EPT.get(_e, _e), "depth": 3,
-                      "marr_layer": 3, "layer": "episode", "r": 11, "chap": _seat,
+                      "marr_layer": 3, "layer": "first_hand", "r": 11, "chap": _seat,
                       "pos": POS_SELF, "pole": "", "ep": _e, **_ep_heart(_e)})
         node_ids.add(_id)
         for _c in _chs: edges.append({"s": _id, "t": "ch%d" % _c, "w": 1})
@@ -612,7 +618,7 @@ if CORNER:
         for _g in _v["g"]:                        # 지식 — §2 가 세운 것 (이름 그대로)
             _id = "kn_%d_%s" % (_ch, re.sub(r"\s+", "_", _g))
             nodes.append({"id": _id, "label": _g, "depth": 2, "marr_layer": 2,
-                          "layer": "element", "r": 8, "chap": _ch,
+                          "layer": "knowledge", "r": 8, "chap": _ch,
                           "pos": POS_SELF, "pole": ""})
             node_ids.add(_id); edges.append({"s": _id, "t": "ch%d" % _ch, "w": 1})
     _ep_seat = {e: c for c, v in CORNER.items() for e in v["ep"]}
@@ -623,17 +629,17 @@ if CORNER:
                8:"8🌫️_안개투자자", 9:"9🐦‍⬛_까마귀협력자", 10:"10🧫_101"}
     _case_hit = 0
     for _ch, _v in sorted(CORNER.items()):
-        for _nm in _v["case"]:
+        for _nm in _v["example"]:
             _txt = _pages.get(_CHFILE.get(_ch, ""), "")
             _in = _nm in _txt
             _case_hit += bool(_in)
             _cid = "case_%02d_%s" % (_ch, re.sub(r"\s+", "_", _nm))
             nodes.append({"id": _cid, "label": _nm,
-                          "layer": "case", "chap": _ch,
+                          "layer": "example", "chap": _ch,
                           "pos": POS_SELF if _in else POS_NONE, "pole": ""})
             node_ids.add(_cid)
             edges.append({"s": _cid, "t": "ch%d" % _ch, "w": 1})
-    _ncase = sum(len(v["case"]) for v in CORNER.values())
+    _ncase = sum(len(v["example"]) for v in CORNER.values())
     _nep   = sum(len(v["ep"]) for v in CORNER.values())
     print("   🧱 주춧돌 표 — 경험 %d · 지식 %d · 사례 %d(원고가 쥔 것 %d) · 1장 빈칸 %d"
           % (_nep, len({g for v in CORNER.values() for g in v["g"]}),
@@ -646,12 +652,42 @@ print(f"   🔗 겹선 접기: {_before} → {len(edges)} (겹 {_before - len(ed
 if not CORNER:
     sys.exit("🚨 명부(주춧돌_셋_장마다.md)를 못 읽었다 — 자가 없으면 그리지 않는다.")
 
+# ── 📨 3차 청구선 (2026-12-06) ───────────────────────────────────────────────
+#  3차 손글씨 122건 중 **18건**이 「이 자료를 이 장에 걸어라」고 적었다. 그런데 원고가
+#  아직 그 이름을 안 부르므로, 아래 `_keep_god`(= 원고가 부르나) 가 전부 떨어뜨린다.
+#  빈칸이 그림에서 사라지면 「청한 적이 없다」와 구별이 안 된다 — 그래서 명부로 남긴다.
+#  ⚠️ **자는 안 는다.** 고르는 자는 그대로 하나고(원고가 부르나), 이 블록은 *고르는 자가
+#    아니라 명부*다 — 2026-11-25 「명부에는 덮개를 안 돌린다」와 같은 꼴이다.
+#  ⚠️ **닻도 안 단다.** 구절이 원고에 아직 없으니 선은 **장 머리까지만** 간다.
+#    아래 `_anchor` 가 이름을 못 찾아 저절로 그렇게 된다 — 여기서 손대지 않는다.
+#  화면은 `named=False` 를 이미 점선 고리로 그린다(reference_graph.html). 새 그림말 없음.
+ASK_TSV = os.path.join(MANUSCRIPT_DIR, "사람현지피드백3차", "3차_청구선.tsv")
+if not os.path.exists(ASK_TSV):
+    sys.exit("🚨 3차 청구선 명부가 없다 — %s" % ASK_TSV)
+_ask_rows = []
+for _ln in io.open(ASK_TSV, encoding="utf-8"):
+    _ln = _ln.rstrip("\n")
+    if not _ln.strip() or _ln.lstrip().startswith("#"): continue
+    _f = [c.strip() for c in _ln.split("\t")]
+    if len(_f) < 3 or not _f[2].isdigit(): continue
+    _ask_rows.append((_f[0], unicodedata.normalize("NFC", _f[1]), int(_f[2])))
+_have = {n["id"] for n in nodes}
+_asked, _ask_new, _ask_nofile = set(), 0, 0
+for _no, _mid, _ch in _ask_rows:
+    if _mid == "-" or _mid not in _have:
+        _ask_nofile += 1; continue
+    _asked.add(_mid)
+    if _ch and not any(e["s"] == _mid and e["t"] == "ch%d" % _ch for e in edges):
+        edges.append({"s": _mid, "t": "ch%d" % _ch, "ask": _no}); _ask_new += 1
+print("   📨 3차 청구 — 명부 %d줄 · 살린 점 %d · 새 선 %d · 자료 파일 없음 %d"
+      % (len(_ask_rows), len(_asked), _ask_new, _ask_nofile))
+
 # 표가 명부다. 흐름도도 덮개도 안 돌린다 — 깎을 것이 애초에 없다.
-_keep_ep = {n["id"] for n in nodes if n["layer"] == "episode"}
-_keep_el = {n["id"] for n in nodes if n["layer"] == "element"}
+_keep_ep = {n["id"] for n in nodes if n["layer"] == "first_hand"}
+_keep_el = {n["id"] for n in nodes if n["layer"] == "knowledge"}
 # 📜🪞 의 불 = 장 열. 같은 탐욕 덮개를 장 위에서 돌린다.
 _claim = {n["id"]: ({n["chap"]} if n.get("chap") else set())
-          for n in nodes if n["layer"] in ("god", "symbol")}
+          for n in nodes if n["layer"] in ("second_hand", "symbol")}
 for e in edges:
     for a, t in ((e["s"], e["t"]), (e["t"], e["s"])):
         if a in _claim and isinstance(t, str) and t.startswith("ch") and t[2:].isdigit():
@@ -661,8 +697,10 @@ _lay = {n["id"]: n["layer"] for n in nodes}
 _fires = set(range(1, 11))
 # 📜 도 **같은 자 하나**로 고른다 (2026-11-27) — 덮개를 돌리지 않고 「원고가 그 책
 #   이름을 부르나」만 본다. 종이로도 된다: 책 이름을 원고에서 찾아보면 끝이다.
-_named = {n["id"] for n in nodes if n["layer"] == "god" and n.get("named")}
-_keep_god = sorted(_named)
+_named = {n["id"] for n in nodes if n["layer"] == "second_hand" and n.get("named")}
+# 📨 3차가 청한 📜 는 원고가 아직 안 불러도 남긴다 — named=False 그대로라 점선으로 선다.
+_keep_god = sorted(_named | {i for i in _asked
+                             if _lay.get(i) == "second_hand"})
 # ⚠️ 2026-11-25 — **명부에는 덮개를 안 돌린다.** 돌렸더니 🪞가 1·5·9 를 덮어
 #   🐦‍⬛까마귀가 「이미 덮였다」로 떨어졌고, 📕(열 장)을 넣자 나머지 여덟이 통째로
 #   잉여가 됐다. 덮개는 **많은 것 중 고르는 자**고 열넷은 **고를 것이 아니라 명부**다.
@@ -671,11 +709,11 @@ _keep_sym = [i for i, l in _lay.items() if l == "symbol"]
 
 _keep = ({"황금새장을열다"} | {n["id"] for n in nodes if n["layer"] == "chapter"}
          | _keep_ep | _keep_el | set(_keep_god) | set(_keep_sym)
-         | {n["id"] for n in nodes if n["layer"] == "case"})
+         | {n["id"] for n in nodes if n["layer"] == "example"})
 _n0, _e0 = len(nodes), len(edges)
 nodes = [n for n in nodes if n["id"] in _keep]
 edges = [e for e in edges if e["s"] in _keep and e["t"] in _keep]
-print("   ⛺️ 가차없이 깎았다 — 노드 %d → %d · 선 %d → %d"
+print("   ⛺️ 가차없이 깎았다 — 점 %d → %d · 선 %d → %d"
       % (_n0, len(nodes), _e0, len(edges)))
 print("      🎞️ 일화 %d(자리) · 🍇 생각원소 %d(덮개) · 📜 신의전언 %d(장 덮개) · 🪞 상징 %d(장 덮개)"
       % (len(_keep_ep), len(_keep_el), len(_keep_god), len(_keep_sym)))
@@ -687,12 +725,12 @@ for n in nodes:
 from collections import Counter as _PC
 _pc = _PC((n["layer"], n["pos"]) for n in nodes if n["layer"] not in ("root", "chapter"))
 _tot = sum(_pc.values())
-_nm = {"symbol": "🪞상징", "element": "🧩생각원소", "god": "📜간접경험", "episode": "🎞️직접경험"}
+_nm = {"symbol": "🪞상징", "knowledge": "🍇지식", "second_hand": "📜간접경험", "first_hand": "🎞️직접경험"}
 print("   👁️ 자리 기재 — 적힌 "
       f"{sum(v for (l, p), v in _pc.items() if p in ('self', 'obs'))}"
       f" · 이어 그린 {sum(v for (l, p), v in _pc.items() if p == 'vote')}"
       f" · 빈칸 {sum(v for (l, p), v in _pc.items() if p == 'none')} / {_tot}")
-for _l in ("symbol", "element", "god", "episode"):
+for _l in ("symbol", "knowledge", "second_hand", "first_hand"):
     print(f"      {_nm[_l]} self {_pc[(_l,'self')]} · obs {_pc[(_l,'obs')]} "
           f"· vote {_pc[(_l,'vote')]} · none {_pc[(_l,'none')]}")
 
@@ -704,12 +742,12 @@ if _PUBLIC:
     for _n in nodes: _n.pop("vpath", None)
     print("   🔒 공개판 출력 — vpath 제거(로컬 경로 비공개)")
 
-# ── 🔗 닻 — 노드마다 **원고의 어느 자리**로 가나 (2026-11-27 신설) ──────────
+# ── 🔗 닻 — 점마다 **원고의 어느 자리**로 가나 (2026-11-27 신설) ──────────
 #    왜 — 지도는 공간 축이고 원고는 시간 축이다. 둘이 같은 것을 가리키는데 서로를
 #    못 가리켰다. 「이 점이 책의 어디냐」를 사람이 눈으로 찾아야 했다.
 #
 #    reader.html 이 이미 `?file=…&q=…` 로 **구절을 찾아 형광까지** 한다. 그러니
-#    새 기계를 안 만든다 — 노드마다 **그 장 원고에 실제로 있는 구절 하나**를 재서
+#    새 기계를 안 만든다 — 점마다 **그 장 원고에 실제로 있는 구절 하나**를 재서
 #    달아 주면 끝이다. 자가 하나 더 느는 게 아니라, **이미 쓰는 자의 답을 적어 두는** 것.
 #
 #    ⚠️ 닻은 **재서** 단다. 못 재면 장 머리로 보내고 `q` 를 비운다 — 없는 구절을
@@ -744,30 +782,30 @@ def _longest_shared(src, page, lo=14, hi=70):
             i += 1
     return best
 
-# ⚓ 룰링 2026-11-27 (둘째) — **닻은 노드가 아니라 선이 쥔다.**
-#    까닭(실측) — 노드와 장은 1:다다. 📜『The Lever of Riches』는 4장과 9장 둘에 서고,
-#    『三國遺事』는 넷에 선다. 노드에 닻을 하나 달면 **나머지가 못 닿는다** —
-#    1:다 노드 아홉이 선 서른을 쥐는데 노드 클릭으로 닿는 곳은 아홉뿐이었다.
+# ⚓ 룰링 2026-11-27 (둘째) — **닻은 점이 아니라 선이 쥔다.**
+#    까닭(실측) — 점과 장은 1:다다. 📜『The Lever of Riches』는 4장과 9장 둘에 서고,
+#    『三國遺事』는 넷에 선다. 점에 닻을 하나 달면 **나머지가 못 닿는다** —
+#    1:다 점 아홉이 선 서른을 쥐는데 점 클릭으로 닿는 곳은 아홉뿐이었다.
 #    선 하나 = (재료, 장) 한 쌍이고, 그 쌍에는 갈 자리가 **딱 하나**다.
 #    ⇒ 닻을 선마다 그 **선이 가리키는 장**에서 잰다. 같은 책도 장마다 다른 구절에 선다.
 
 def _anchor(node, chap, pg):
-    """그 노드가 **그 장** 원고에서 서는 자리. 못 찾으면 빈 글자."""
+    """그 점이 **그 장** 원고에서 서는 자리. 못 찾으면 빈 글자."""
     lay = node["layer"]
-    if lay in ("case", "element", "symbol"):
+    if lay in ("example", "knowledge", "symbol"):
         cand = node.get("label", "")
         if cand and cand in pg: return cand
-        if cand and lay == "element":
+        if cand and lay == "knowledge":
             tok = [w for w in re.split(r"\s+", cand)
                    if len(w) > 2 and w in pg
                    and (_cite_ok(lay) or not any(b in w for b in _FORBIDDEN))]
             if tok: return max(tok, key=len)
-    elif lay == "god":
+    elif lay == "second_hand":
         try: f2 = parse_fm(os.path.join(GODS_DIR, node["id"] + ".md")) or {}
         except Exception: f2 = {}
         c2 = [p for p in _name_probes(f2, node["id"]) if p in pg]
         if c2: return min(c2, key=lambda p: (pg.count(p), -len(p)))
-    elif lay == "episode":
+    elif lay == "first_hand":
         epf = None
         for f3 in os.listdir(EPISODES_DIR):
             if unicodedata.normalize("NFC", f3).startswith(node.get("ep", "\0") + "_"):
@@ -780,7 +818,7 @@ def _anchor(node, chap, pg):
     return ""
 
 _byid = {n["id"]: n for n in nodes}
-for _n in nodes:                      # 장 노드만 제 닻을 쥔다 (그 장 머리)
+for _n in nodes:                      # 장의 점만 제 닻을 쥔다 (그 장 머리)
     if _n["layer"] == "chapter" and (_n.get("chap") or 0) in _RD:
         _n["rd"] = _RD[_n["chap"]]
 _rd_hit = _rd_miss = 0
@@ -817,7 +855,7 @@ if _block:
     sys.exit(1)
 
 # ── 📏 원고가 이 이름을 부르나 (2026-11-23 신설) ────────────────────────────
-#    이 그래프의 덮개는 **frontmatter 의 `chapter`** 로 장을 덮는다. 그래서 한 노드가
+#    이 그래프의 덮개는 **frontmatter 의 `chapter`** 로 장을 덮는다. 그래서 한 점가
 #    「3·5·7장」이라 적어 두기만 하면, 원고가 그 이름을 **한 번도 안 불러도** 살아남는다.
 #
 #    ⚠️ 이 자가 답하는 것은 **이름을 부르나** 하나뿐이다. 「쓸모가 있나」가 아니다.
@@ -838,7 +876,7 @@ if _block:
 # ── 인물 띠 넷 (2026-11-25 · /reader 8:0) ──────────────────────────────────
 #   인물은 **점이 아니라 구간**이다. 다·세·세다는 한 장에 사는 게 아니라 몇 장에
 #   걸쳐 있다가 교대한다 — 점으로 찍으면 그 교대가 안 보이고 띠로 그으면 그게 전부다.
-#   노드로 세우면 장 줄을 가로지르는 선이 10 → 26 이 되어 거미줄이 된다(/reader 실측).
+#   점로 세우면 장 줄을 가로지르는 선이 10 → 26 이 되어 거미줄이 된다(/reader 실측).
 #   ⚠️ 자를 두 벌 만들지 않는다 — 감정은 `scripts/09_rotor_stator.py` 가 지고
 #   여기서는 그 **장부를 읽기만** 한다. 장부가 없으면 lead 를 비운다(0 이 아니라 빈칸).
 _CHDIR = os.path.join(TOLZUL_DIR, "4차소통/원고")
@@ -944,4 +982,11 @@ if os.path.exists(GRAPH_HTML):
     
     with open(GRAPH_HTML, "w", encoding="utf-8") as f:
         f.write(new_html)
+    # 🚧 멈춤선 — 실측 2026-12-05 점 83 · 선 111. 15% 아래로 떨어지면 멈춘다.
+    #    왜 — 폴더 하나가 끊겨도 이 자는 그림을 멀쩡히 그린다. 소리를 내는 것은 이 두 줄뿐이다.
+    #    원고가 자라 수가 오르면 아래 두 수를 **올려** 적는다(내려 적으면 자가 죽는다).
+    _FLOOR_N, _FLOOR_E = 70, 94
+    if len(nodes) < _FLOOR_N or len(edges) < _FLOOR_E:
+        raise SystemExit(f"❌ 멈춤선 — 점 {len(nodes)}(바닥 {_FLOOR_N}) · 선 {len(edges)}(바닥 {_FLOOR_E}). "
+                         "폴더가 끊겼는지 `python3 .claude/vault_paths.py --check` 로 먼저 본다.")
     print(f"✅ Successfully updated {GRAPH_HTML} with {len(nodes)} nodes and {len(edges)} edges!")

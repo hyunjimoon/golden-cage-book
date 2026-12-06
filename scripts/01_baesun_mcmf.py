@@ -26,8 +26,7 @@ import jisik_cover as _jc          # ⛺️ 덮개의 자 — SSOT
 EP_DIR = "시공간멜로디/On/me_문현지/생산자/기억"
 # 세 층 배선을 세려면 이웃 두 층의 이름표가 있어야 한다 (gen_graph_data.py 와 같은 주소).
 _NOVEL  = "시공간멜로디/On/me_문현지/제품/소설"
-ELEM_DIR = f"{_NOVEL}/_채석장/2차소통/원고/diagrams/생각원소"   # L2 🍇생각원소
-GOD_DIR  = f"{_NOVEL}/3차소통/_연료/🗣️현재_신의전언"            # L3 📜신의전언 (간접경험)
+from vault_paths import ELEMENTS_REL as ELEM_DIR, GODS_REL as GOD_DIR  # 🧭 폴더 이름 SSOT
 # 공표값 — 이슈 #117 이 든 숫자. 지금 값과 어긋나면 이슈가 낡은 것이다.
 # 2026-11-11 다시 못 박음. 옛 값 dict(god=0, 거울=115, 다이나모=167) 은 2026-09-21 실측이고,
 # 두 달 사이에 god 이 0→10 으로 섰다 — 「간접경험은 서로 안 엮인다」를 0 으로 단정할 수 없다.
