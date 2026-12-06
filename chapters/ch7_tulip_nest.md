@@ -1,7 +1,7 @@
 
 # 7 🧅 튤립— 기술자
 
-![7 🧅 튤립— 기술자](diagrams/_원판/07_panel_튤립기술자.png){width=14cm}
+![7 🧅 튤립— 기술자](../interactive/diagrams/_원판/07_panel_튤립기술자.png){width=14cm}
 
 
 > **2부· 둥지**· 7장— 지어지는가를 잰다

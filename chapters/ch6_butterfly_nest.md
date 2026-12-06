@@ -1,7 +1,7 @@
 
 # 6 🦋 나비— 사용자
 
-![6 🦋 나비— 사용자](diagrams/_원판/06_panel_나비사용자.png){width=14cm}
+![6 🦋 나비— 사용자](../interactive/diagrams/_원판/06_panel_나비사용자.png){width=14cm}
 
 > **2부· 둥지**· 6장— 원하는가를 잰다
 

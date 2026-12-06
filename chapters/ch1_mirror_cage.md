@@ -1,7 +1,7 @@
 
 # 1 🪞 거울새장— 욕망해
 
-![1 🪞 거울새장— 욕망해](diagrams/_원판/01_panel_거울새장.png){width=14cm}
+![1 🪞 거울새장— 욕망해](../interactive/diagrams/_원판/01_panel_거울새장.png){width=14cm}
 
 
 > **1부· 새장**· 1장— 욕망을 얹는다

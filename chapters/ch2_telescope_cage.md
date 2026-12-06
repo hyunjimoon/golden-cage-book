@@ -1,7 +1,7 @@
 
 # 2 🔭 망원경새장— 상상해
 
-![2 🔭 망원경새장— 상상해](diagrams/_원판/02_panel_망원경새장.png){width=14cm}
+![2 🔭 망원경새장— 상상해](../interactive/diagrams/_원판/02_panel_망원경새장.png){width=14cm}
 
 
 > **1부· 새장**· 2장— 욕망 위에 믿음을 얹는다

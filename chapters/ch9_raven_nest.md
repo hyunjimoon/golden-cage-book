@@ -1,7 +1,7 @@
 
 # 9 🐦‍⬛ 까마귀— 협력자
 
-![9 🐦‍⬛ 까마귀— 협력자](diagrams/_원판/09_panel_까마귀협력자.png){width=14cm}
+![9 🐦‍⬛ 까마귀— 협력자](../interactive/diagrams/_원판/09_panel_까마귀협력자.png){width=14cm}
 
 > **2부· 둥지**· 9장— 자가 맞는가를 잰다
 
