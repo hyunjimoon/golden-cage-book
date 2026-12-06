@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="752" viewBox="0 0 1320 752" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Noto Sans KR, Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="1320" height="752" fill="#0B0B0C"/>
+<text x="64.0" y="48.0" font-size="24" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">배정한 감정이 대사에 서 있나 — 스무 칸</text>
+<text x="64.0" y="76.0" font-size="13.5" fill="#8A867C" fill-opacity="1.0" text-anchor="start">칸마다 「배정한 감정 / 대사에 실제로 쓰인 말」. 말이 없으면 그 감정은 원고에서 한 번도 입 밖으로 안 나왔다는 뜻이다.</text>
+<text x="64.0" y="98.0" font-size="13.5" fill="#8A867C" fill-opacity="1.0" text-anchor="start">1~4장은 정전이 「꺼짐」이라 부른 자리다 — 거기서 0 은 결함이 아니라 설계다. 6~9장은 「켜짐」이라 0 이 빚이다.</text>
+<text x="64.0" y="136.0" font-size="13" fill="#242422" fill-opacity="1.0" text-anchor="start" font-weight="700">장</text>
+<text x="214.0" y="136.0" font-size="13" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다 (로터)</text>
+<text x="574.0" y="136.0" font-size="13" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">세 · 세다 (스테이터)</text>
+<text x="934.0" y="136.0" font-size="13" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">그 장에 실제로 가장 많이 선 감정</text>
+<line x1="64" y1="144" x2="1280" y2="144" stroke="#242422" stroke-width="1.5"/>
+<rect x="54" y="150" width="1226" height="44" fill="#EDE7DC" fill-opacity="0.030"/>
+<text x="64.0" y="174.0" font-size="14" fill="#242422" fill-opacity="1.0" text-anchor="start">1 거울</text>
+<text x="64.0" y="190.0" font-size="10.5" fill="#242422" fill-opacity="1.0" text-anchor="start">꺼짐</text>
+<text x="214.0" y="174.0" font-size="14.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">절망</text>
+<text x="252.0" y="174.0" font-size="12.5" fill="#F08A3C" fill-opacity="0.95" text-anchor="start">／ 한심해서요</text>
+<text x="574.0" y="174.0" font-size="14.5" fill="#242422" fill-opacity="1.0" text-anchor="start" font-weight="700">놀람</text>
+<text x="612.0" y="174.0" font-size="12.5" fill="#242422" fill-opacity="0.6" text-anchor="start">／ 없다</text>
+<text x="934.0" y="174.0" font-size="12.5" fill="#E8BC5C" fill-opacity="0.9" text-anchor="start">다 두려움·압도 3 · 세 두려움·압도 3</text>
+<rect x="54" y="200" width="1226" height="44" fill="#EDE7DC" fill-opacity="0.030"/>
+<text x="64.0" y="224.0" font-size="14" fill="#242422" fill-opacity="1.0" text-anchor="start">2 망원경</text>
+<text x="64.0" y="240.0" font-size="10.5" fill="#242422" fill-opacity="1.0" text-anchor="start">꺼짐</text>
+<text x="214.0" y="224.0" font-size="14.5" fill="#242422" fill-opacity="1.0" text-anchor="start" font-weight="700">두려움</text>
+<text x="267.0" y="224.0" font-size="12.5" fill="#242422" fill-opacity="0.6" text-anchor="start">／ 없다</text>
+<text x="574.0" y="224.0" font-size="14.5" fill="#242422" fill-opacity="1.0" text-anchor="start" font-weight="700">사랑</text>
+<text x="612.0" y="224.0" font-size="12.5" fill="#242422" fill-opacity="0.6" text-anchor="start">／ 없다</text>
+<text x="934.0" y="224.0" font-size="12.5" fill="#E8BC5C" fill-opacity="0.9" text-anchor="start">다 절망·수치 2 · 세 두려움·압도 2</text>
+<rect x="54" y="250" width="1226" height="44" fill="#EDE7DC" fill-opacity="0.030"/>
+<text x="64.0" y="274.0" font-size="14" fill="#242422" fill-opacity="1.0" text-anchor="start">3 스테인굴레스</text>
+<text x="64.0" y="290.0" font-size="10.5" fill="#242422" fill-opacity="1.0" text-anchor="start">꺼짐</text>
+<text x="214.0" y="274.0" font-size="14.5" fill="#242422" fill-opacity="1.0" text-anchor="start" font-weight="700">분노</text>
+<text x="252.0" y="274.0" font-size="12.5" fill="#242422" fill-opacity="0.6" text-anchor="start">／ 없다</text>
+<text x="574.0" y="274.0" font-size="14.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">슬픔</text>
+<text x="612.0" y="274.0" font-size="12.5" fill="#E07AC8" fill-opacity="0.95" text-anchor="start">／ 슬퍼요</text>
+<text x="934.0" y="274.0" font-size="12.5" fill="#E8BC5C" fill-opacity="0.9" text-anchor="start">다 두려움·압도 6 · 세 두려움·압도 1</text>
+<rect x="54" y="300" width="1226" height="44" fill="#EDE7DC" fill-opacity="0.030"/>
+<text x="64.0" y="324.0" font-size="14" fill="#242422" fill-opacity="1.0" text-anchor="start">4 시계</text>
+<text x="64.0" y="340.0" font-size="10.5" fill="#242422" fill-opacity="1.0" text-anchor="start">꺼짐</text>
+<text x="214.0" y="324.0" font-size="14.5" fill="#242422" fill-opacity="1.0" text-anchor="start" font-weight="700">죄책</text>
+<text x="252.0" y="324.0" font-size="12.5" fill="#242422" fill-opacity="0.6" text-anchor="start">／ 없다</text>
+<text x="574.0" y="324.0" font-size="14.5" fill="#242422" fill-opacity="1.0" text-anchor="start" font-weight="700">환희</text>
+<text x="612.0" y="324.0" font-size="12.5" fill="#242422" fill-opacity="0.6" text-anchor="start">／ 없다</text>
+<text x="934.0" y="324.0" font-size="12.5" fill="#E8BC5C" fill-opacity="0.9" text-anchor="start">다 두려움·압도 2 · 세 사랑 1 · 지문 평온 1</text>
+<text x="64.0" y="374.0" font-size="14" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">5 101</text>
+<text x="214.0" y="374.0" font-size="14.5" fill="#242422" fill-opacity="1.0" text-anchor="start" font-weight="700">두려움</text>
+<text x="267.0" y="374.0" font-size="12.5" fill="#F0605A" fill-opacity="1" text-anchor="start" font-weight="700">／ 없다</text>
+<text x="574.0" y="374.0" font-size="14.5" fill="#242422" fill-opacity="1.0" text-anchor="start" font-weight="700">영감</text>
+<text x="614.0" y="374.0" font-size="12" fill="#F0605A" fill-opacity="1.0" text-anchor="start">— 이 감정을 셀 칸이 자에 없다</text>
+<text x="934.0" y="374.0" font-size="12.5" fill="#E8BC5C" fill-opacity="0.9" text-anchor="start">지문 두려움·압도 6</text>
+<text x="64.0" y="424.0" font-size="14" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">6 나비</text>
+<text x="214.0" y="424.0" font-size="14.5" fill="#242422" fill-opacity="1.0" text-anchor="start" font-weight="700">절망</text>
+<text x="252.0" y="424.0" font-size="12.5" fill="#F0605A" fill-opacity="1" text-anchor="start" font-weight="700">／ 없다</text>
+<text x="574.0" y="424.0" font-size="14.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">놀람</text>
+<text x="612.0" y="424.0" font-size="12.5" fill="#E07AC8" fill-opacity="0.95" text-anchor="start">／ 놀라워요 · 놀라워요</text>
+<text x="934.0" y="424.0" font-size="12.5" fill="#E8BC5C" fill-opacity="0.9" text-anchor="start">다 두려움·압도 6 · 세다 놀람 2 · 지문 절망·수치 2</text>
+<text x="64.0" y="474.0" font-size="14" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">7 튤립</text>
+<text x="214.0" y="474.0" font-size="14.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">두려움</text>
+<text x="267.0" y="474.0" font-size="12.5" fill="#F08A3C" fill-opacity="0.95" text-anchor="start">／ 무서웠습니다 · 두려움의 · 서늘했어요</text>
+<text x="574.0" y="474.0" font-size="14.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">사랑</text>
+<text x="612.0" y="474.0" font-size="12.5" fill="#E07AC8" fill-opacity="0.95" text-anchor="start">／ 사랑인데</text>
+<text x="934.0" y="474.0" font-size="12.5" fill="#E8BC5C" fill-opacity="0.9" text-anchor="start">다 두려움·압도 3 · 세다 평온 2</text>
+<text x="64.0" y="524.0" font-size="14" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">8 안개</text>
+<text x="214.0" y="524.0" font-size="14.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">분노</text>
+<text x="252.0" y="524.0" font-size="12.5" fill="#F08A3C" fill-opacity="0.95" text-anchor="start">／ 화를 냈을</text>
+<text x="574.0" y="524.0" font-size="14.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">슬픔</text>
+<text x="612.0" y="524.0" font-size="12.5" fill="#E07AC8" fill-opacity="0.95" text-anchor="start">／ 슬픔</text>
+<text x="934.0" y="524.0" font-size="12.5" fill="#E8BC5C" fill-opacity="0.9" text-anchor="start">다 두려움·압도 6 · 세다 두려움·압도 2</text>
+<text x="64.0" y="574.0" font-size="14" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">9 까마귀</text>
+<text x="214.0" y="574.0" font-size="14.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">죄책</text>
+<text x="252.0" y="574.0" font-size="12.5" fill="#F08A3C" fill-opacity="0.95" text-anchor="start">／ 자책</text>
+<text x="574.0" y="574.0" font-size="14.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">환희</text>
+<text x="612.0" y="574.0" font-size="12.5" fill="#E07AC8" fill-opacity="0.95" text-anchor="start">／ 기쁨</text>
+<text x="934.0" y="574.0" font-size="12.5" fill="#E8BC5C" fill-opacity="0.9" text-anchor="start">다 두려움·압도 2 · 세다 사랑 2 · 지문 평온 1</text>
+<text x="64.0" y="624.0" font-size="14" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">10 투향</text>
+<text x="214.0" y="624.0" font-size="14.5" fill="#242422" fill-opacity="1.0" text-anchor="start" font-weight="700">평온</text>
+<text x="252.0" y="624.0" font-size="12.5" fill="#F0605A" fill-opacity="1" text-anchor="start" font-weight="700">／ 없다</text>
+<text x="574.0" y="624.0" font-size="14.5" fill="#242422" fill-opacity="1.0" text-anchor="start" font-weight="700">자긍</text>
+<text x="612.0" y="624.0" font-size="12.5" fill="#F0605A" fill-opacity="1" text-anchor="start" font-weight="700">／ 없다</text>
+<text x="934.0" y="624.0" font-size="12.5" fill="#E8BC5C" fill-opacity="0.9" text-anchor="start">지문 사랑 2</text>
+<line x1="64" y1="670" x2="1280" y2="670" stroke="#242422" stroke-width="1"/>
+<text x="64.0" y="692.0" font-size="14" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">오른쪽 칸을 세로로 읽어라 — 열 장 가운데 9장에서 1위가 「두려움」이다. 배정은 장마다 다른데 원고는 한 자리에 못 박혀 있다.</text>
+<text x="64.0" y="734.0" font-size="11.5" fill="#242422" fill-opacity="1.0" text-anchor="start">실측 2026-12-06 · 공개면 chapters/ · 자 scripts/09_rotor_stator.py · 배정 출처 = #135 표결(6\~9장) · #9 2026-11-01 거울짝(나머지). 1\~4장의 사람 배정은 짝에서 내려 읽은 추정이다.</text>
+</svg>
