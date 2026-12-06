@@ -149,6 +149,29 @@ def measure():
                               for _n, seeds, _x in CLUSTERS]
             if words:
                 ev[(ch, who)] = sorted(words.items(), key=lambda kv: (-kv[1], kv[0]))
+        # 🚨 2026-12-06 — 지문을 받는다. 5장·10장에는 `**이름:**` 꼴 대사가 **한 줄도 없다**
+        #    (실측: 대사 0자 · 속말+해설 3,699자·1,480자). 그 두 장이 0 으로 보였던 까닭이 이것이고,
+        #    같은 자를 속말·해설에 대면 **11건·3건**이 선다. 버리고 있던 것을 받는 것이라 자는 안 늘었다.
+        #    ⚠️ 입이 아니라 **면**이다 — 지문은 **누구 감정인지 모른다.** 5장은 다·세가, 10장은 셋이
+        #       함께 선 장이다. 그래서 `(ch,"지문")` 이라는 **딴 칸**에 둔다. 입의 수에 섞으면 귀속이 녹는다.
+        #    🚫 `prof` 에는 안 넣는다 — prof 는 **인물**별 성향이고 지문은 인물이 아니다.
+        #    🚫 `signature` 에도 안 넣는다 — 판에 안 그리는 사실로 그림을 다시 그리면
+        #       **바뀐 것 없는 그림을 다시 민다**(「안 그리는 것이 곧 안 미는 것」).
+        #    🚫 「다른 입」과 「인용」은 여전히 안 받는다 — 남의 입이다(12-03 룰링).
+        gtxt = "\n".join(buf.get("속말", []) + buf.get("해설", []))
+        gtot, gw = 0, {}
+        for name, seeds, _n in CLUSTERS:
+            gtot += sum(len(seed(s).findall(gtxt)) for s in seeds)
+            for sd in seeds:
+                for mm in seed(sd).finditer(gtxt):
+                    k = (mm.group(0) + TAIL.match(gtxt[mm.end():]).group(0)).strip()
+                    gw[k] = gw.get(k, 0) + 1
+        per[(ch, "지문")] = gtot
+        body[(ch, "지문")] = len(re.sub(r"\s", "", gtxt))
+        vec[(ch, "지문")] = [sum(len(seed(s).findall(gtxt)) for s in seeds)
+                            for _n, seeds, _x in CLUSTERS]
+        if gw:
+            ev[(ch, "지문")] = sorted(gw.items(), key=lambda kv: (-kv[1], kv[0]))
     return per, prof, ev, vec, body
 
 
@@ -497,6 +520,10 @@ def build(per, prof, ev, vec, why=""):
 
 if __name__ == "__main__":
     per, prof, ev, vec, _body = measure()
+    # 지문은 판에 안 그린다(그 단은 ②다). 그래도 수는 늘 보여야 하므로 문턱 **앞**에 찍는다 —
+    # 안 그리는 날에도 5·10장이 몇인지 알 수 있어야 한다.
+    print("지문 " + " · ".join(f"{c}장 {per[(c, '지문')]}" for c, _ in CHS
+                               if per[(c, "지문")]))
     new = signature(per, prof)
     old = None
     if os.path.exists(LEDGER):
