@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>접지 않은 예측 — 거절 아홉 · 투향</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=DM+Mono:wght@500&display=swap');
+  :root{--bg:#0a0e1a;--card:#1a2234;--line:rgba(255,255,255,.07);
+    --t:#f0f2f5;--t2:#94a3b8;--dim:#5a6a7a;--s:#D4A574;--d:#4A7A6B}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--t);
+    font-size:14px;line-height:1.7}
+  .page{max-width:720px;margin:0 auto;padding:34px 20px 60px}
+  a.back{font-size:12px;color:var(--dim);text-decoration:none}
+  h1{font-size:1.3em;margin:14px 0 14px}
+
+  .now{background:var(--card);border-left:3px solid var(--s);border-radius:10px;
+    padding:15px 18px;margin-bottom:10px}
+  .now p{font-size:15px;color:var(--t2);text-decoration:line-through;
+    text-decoration-color:rgba(212,165,116,.55)}
+  .now span{display:block;font-size:12px;color:var(--t2);margin-top:9px}
+  .now span b{color:var(--s)}
+  .swap{font-size:12px;color:var(--t2);margin:0 0 22px;line-height:1.9}
+  .swap li{list-style:none}
+  .swap b{color:var(--t);margin-right:7px}
+  .sub{font-size:12.5px;color:var(--t2);margin:-6px 0 15px}
+  .sub b{color:var(--t)}
+  .verdict{font-size:12.5px;color:var(--t2);line-height:1.85;
+    border-left:3px solid var(--s);padding:11px 0 11px 14px;margin:0 0 22px}
+  .verdict b{color:var(--t)}
+
+  table{width:100%;border-collapse:separate;border-spacing:5px;margin-bottom:10px}
+  th{font-size:11px;font-weight:700;color:var(--t2);padding:2px;vertical-align:bottom}
+  th u{display:block;font-family:'DM Mono',monospace;font-size:9.5px;
+    text-decoration:none;font-weight:400;margin-top:3px}
+  th u.y{color:var(--dim)}
+  th u.n{color:var(--s)}
+  th em{display:block;font-family:'DM Mono',monospace;font-size:10px;
+    color:var(--dim);font-style:normal}
+  th.rw{width:64px;text-align:left;font-size:11px;color:var(--t2);vertical-align:middle}
+  th.rw span{display:block;font-size:10px;color:var(--dim);font-weight:400}
+  td{border-radius:9px;padding:11px 10px;font-size:11.5px;line-height:1.55;
+    cursor:pointer;vertical-align:top;border:1px solid transparent;transition:.12s}
+  td b{display:block;font-size:9.5px;font-weight:700;letter-spacing:.3px;
+    margin-bottom:4px;opacity:.9}
+  td i{display:block;font-style:normal;font-size:9.5px;color:var(--dim);margin-top:5px}
+  td.c원함{background:rgba(212,165,116,.13);color:var(--s)}
+  td.c믿음{background:rgba(74,122,107,.19);color:#8FBDAD}
+  td.aim{border-color:var(--s)}
+  td:hover{filter:brightness(1.35)}
+  td.on{filter:brightness(1.5);border-color:#fff}
+
+  .key{display:flex;flex-wrap:wrap;gap:16px;font-size:11px;color:var(--dim);margin-bottom:18px}
+  .key i{font-style:normal;font-weight:700;margin-right:5px}
+  .key .w i{color:var(--s)} .key .b i{color:#8FBDAD}
+  .key .g i{color:var(--dim)}
+
+  .pick{background:var(--card);border-radius:11px;padding:17px 19px;min-height:120px}
+  .pick .hint{font-size:12.5px;color:var(--dim)}
+  .pick h2{font-size:12px;color:var(--t2);font-weight:700;margin-bottom:10px}
+  .pick h2 em{font-style:normal;color:var(--dim);font-weight:400}
+  .pick .q{font-size:15px;line-height:1.75;
+    padding-left:13px;border-left:2px solid var(--dim)}
+  .pick .case{font-size:11.5px;color:var(--t2);line-height:1.7;margin-top:12px}
+  .pick .case b{color:var(--t)}
+  .pick .case u{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);
+    text-decoration:none;margin-left:3px}
+  .pick .fix{font-size:12.5px;color:#9fd0c0;line-height:1.7;margin-top:13px;
+    padding-top:12px;border-top:1px solid var(--line)}
+  .pick .fix em{display:block;font-style:normal;font-size:10px;color:var(--dim)}
+  .pick .guess{font-size:10.5px;color:var(--dim);margin-top:10px}
+  .pick .guess b{color:var(--t2)}
+
+  .end{font-size:12px;color:var(--t2);line-height:1.85;margin-top:20px}
+  .end b{color:var(--t)}
+  .src{font-size:10.5px;color:var(--dim);margin-top:16px}
+  code{font-family:'DM Mono',monospace;font-size:.92em}
+  @media(max-width:560px){td{font-size:10.5px;padding:9px 7px}th.rw{width:52px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="./">← 대문</a>
+  <h1>접지 않은 예측은 언제나 맞는다</h1>
+  <p class="sub">10장이 독자에게 시킨 것을 10장에 먼저 한다 —
+    <b>받기 전에</b> 거절 아홉을 적어 접는다.</p>
+
+  <div class="now">
+    <p>창업문학이 시작 앞에 선 사람과 그 곁에 선 사람에게 가치를 <b>발견하게</b> 한다.</p>
+    <span>받는 것이 <b>「가치」</b>라서 거절할 데가 없다.
+      거절할 수 없는 문장은 <b>접을 수도 없다.</b></span>
+  </div>
+  <ul class="swap"><li><b>접은 예측</b>날짜·믿음·확률 세 칸이 적혀 봉해진 종이 한 장</li><li><b>오산 장부</b>「내가 틀렸던 자리」 한 줄씩의 목록</li><li><b>멈춤선</b>받을 돈이나 기회를 거절하는 숫자 규칙 한 줄</li></ul>
+  <p class="verdict">셋 중 둘은 원고가 이미 적어 뒀다.
+    금테 두 칸(<code>#03·#09</code>)이 <b>돈 댈 사람의 「원함」</b>이고 그게 제일 안 닫히는데 —
+    그 거절을 <b>안 받는 후보가 「오산 장부」 하나</b>다.
+    그리고 「오산 장부」만 원고에 자리가 없다.
+    <b>다음 손은 그 칸을 6장 §結에 내는 일이다.</b></p>
+
+  <table><thead><tr><th class="rw"></th><th><em>ㄱ</em>접은 예측<u class="y">✓ 10장에 있다</u></th><th><em>ㄴ</em>오산 장부<u class="n">○ 10장에 없다</u></th><th><em>ㄷ</em>멈춤선<u class="y">✓ 10장에 있다</u></th></tr></thead><tbody><tr><th class="rw">🔵<span>읽을 사람</span></th><td class="c원함" data-n="#01"><b>원함</b>아침 20분에 원하는 건 숙제가 아니다<i>안 잰 값</i></td><td class="c원함" data-n="#04"><b>원함</b>저자에게 좋은 건 알겠다<i>안 잰 값</i></td><td class="c원함" data-n="#07"><b>원함</b>거절권 없는 자리엔 멈출 대상이 없다<i>안 잰 값</i></td></tr><tr><th class="rw">🟣<span>만들 사람</span></th><td class="c믿음" data-n="#02"><b>믿음</b>봉투를 여는 날짜가 없다<i>안 잰 값</i></td><td class="c믿음" data-n="#05"><b>믿음</b>적는 것 → 고치는 것 고리가 미증명<i>안 잰 값</i></td><td class="c믿음" data-n="#08"><b>믿음</b>미리 박은 선이 늙었을 때의 값이 없다<i>안 잰 값</i></td></tr><tr><th class="rw">🔴<span>돈 댈 사람</span></th><td class="c원함 aim" data-n="#03"><b>원함</b>봉투 수는 방 안에서도 오른다</td><td class="c믿음" data-n="#06"><b>믿음</b>표본이 하나다</td><td class="c원함 aim" data-n="#09"><b>원함</b>그 자리에 선 사람은 책 없이도 한다</td></tr></tbody></table>
+  <div class="key">
+    <span class="w"><i>원함</i>참이어도 내 것은 아니다</span>
+    <span class="b"><i>믿음</i>그게 참이냐</span>
+    <span class="g"><i>안 잰 값</i>밖에서 온 거절이 아니다 — 여섯 칸</span>
+  </div>
+
+  <div class="pick" id="pick"><div class="hint">칸을 하나 누르면 그 사람의 말과 접어 둘 한 줄이 여기 뜬다.</div></div>
+
+  <div class="end">
+    <b>멈춤을 먼저 적는다.</b> 밖에서 온 거절은 <b>셋</b>(🔴 줄)이고 여섯은 내가 지었다.
+    다음 회차에 밖에서 온 거절이 셋에서 <b>안 늘면</b>, 칸을 더 지어내지 않고 원고로 돌아간다.
+    지어낸 칸을 늘리는 것이 점수를 올리는 가장 싼 길이 되면 <b>이 자는 그 자리에서 죽는다.</b>
+  </div>
+  <div class="src">사례 아홉은 원고가 이미 쥔 열여덟 중에서 골랐다 ·
+    글자의 주인 <code>🎟️ 사기투_수용확률.md</code> · 이 화면은 생성물이다</div>
+</div>
+<script>
+const D = {"#01": {"w": "읽을 사람", "p": "🔵", "l": "원함", "g": true, "q": "「맞는 말이에요. 그런데 아침 20분에 제가 원하는 건 쥘 문장 하나예요. 확률을 적는 건 숙제고, 숙제는 가방에 안 들어가요.」", "c": "세그웨이", "ch": "ch3", "ct": "공개 전에 투자자와 유명인들이 타 봤고 도시를 다시 설계할 거라는 말이 나왔다. 돌아온 대답은 <b>「좋은데, 지금은 아니고」</b>였다. 제품이 나빠서가 아니다 — <b>세그웨이가 설 자리를 정해 둔 도시가 없었다.</b> 접은 예측도 독자의 하루에 설 자리가 없다.", "f": "§結의 접는 동작을 「확률 쓰기」가 아니라 <b>「한 문장 쓰기」</b>로 내리고, 확률 칸은 그 문장 옆 <b>선택 칸</b>으로 강등한다.", "k": "접은 예측"}, "#02": {"w": "만들 사람", "p": "🟣", "l": "믿음", "g": true, "q": "「봉투를 반증 장치라고 부르는데, <b>누가 언제 그 봉투를 열어 채점하는지</b>가 원고에 없어요. 순서가 없으면 장치가 아니라 의식이에요.」", "c": "ASML", "ch": "ch7", "ct": "원고가 직접 적은 문장이 이 반론의 자다 — <i>「ASML의 20년은 기다린 20년이 아니라 해마다 <b>스스로를 반증에 내준</b> 20년이었다.」</i> 봉투를 접는 동작만 있고 <b>여는 날짜가 없으면</b> 반증에 내준 것이 아니다.", "f": "접는 칸 옆에 <b>여는 날짜 칸</b>을 하나 더 세운다. ch10이 북토크를 「세 번」으로 박은 그 자리에 봉투 <b>개봉 회차</b>를 겹친다.", "k": "접은 예측"}, "#03": {"w": "돈 댈 사람", "p": "🔴", "l": "원함", "g": false, "q": "「참이라 치죠. 봉투가 몇 장 돌아왔다는 수가 <b>팔 것의 꼴</b>은 아니에요. <b>팔 걸 만들어야지.</b>」 (2026-11-26 실측)", "c": "Quibi", "ch": "ch1", "ct": "17억 5천만 달러가 모였고, 원고는 그것을 Juicero의 400달러와 <b>같은 실사 실패</b>로 묶었다 — <b><i>방 안의 합의</b>를 <b>시장의 수요</b>로 착각한 것.</i> 봉투 수는 <b>방 안에서도 올라간다.</b> 북토크에 온 사람이 봉투를 접으면 수는 서고, 그 수는 홍보의 함수다 — ch10이 이미 버린 자(「온 사람 수」)와 같은 병이다.", "f": "봉투 수를 <b>독립된 자로 쓰지 않는다.</b> ch10 전향률 셋째 단(네 주 안에 <b>자기 글</b>)의 <b>분자</b>로만 넣고, 분모는 봉투가 아니라 온 사람으로 둔다.", "k": "접은 예측"}, "#04": {"w": "읽을 사람", "p": "🔵", "l": "원함", "g": true, "q": "「제 오산을 적는 게 왜 제게 좋은지 모르겠어요. 작가님한테 좋은 건 알겠어요.」", "c": "Juicero", "ch": "ch1", "ct": "원고의 인물이 그 자리에서 직접 말한다 — <i>「저는 이걸 샀을 거예요. <b>내가 1호 고객입니다.</b>」</i> 작동하고, 만져지고, 주스가 나왔다. 그래도 팔리지 않았다. <b>오산 장부도 저자가 1호 고객인 물건이다.</b>", "f": "6장 §結에 독자가 <b>적기 전에 받는 것</b> 한 줄을 먼저 놓는다. 장부 쓰기의 <b>대가</b>가 아니라 <b>선금</b>이어야 한다.", "k": "오산 장부"}, "#05": {"w": "만들 사람", "p": "🟣", "l": "믿음", "g": true, "q": "「적는 것이 고치는 것으로 간다는 고리가 증명되지 않았어요. 저는 적기만 하는 사람을 많이 봤습니다.」", "c": "코닥", "ch": "ch2", "ct": "1975년에 자기 손으로 디지털 카메라를 만들었고 필름이 죽으리라는 것도 <b>봤다</b>. 원고의 문장이 그 고리의 부재를 그대로 적는다 — <i>「삼십칠 년간 봤고, 삼십칠 년간 안 움직였어요. <b>봤던 시간이 통째로 빚이 됐어요.</b>」</i> 기록량은 교정으로 가는 고리를 <b>따로</b> 증명해야 한다.", "f": "ch10에 세 번째 자를 <b>보태지 않는다.</b> 대신 ch10이 스스로 적은 자리(「받기 쪽은 <b>자가 아예 없다</b>」)를 6~9장 §結에서 호출해, 장부가 <b>아직 안 잰 값</b>임을 독자 쪽에서도 읽히게 한다.", "k": "오산 장부"}, "#06": {"w": "돈 댈 사람", "p": "🔴", "l": "믿음", "g": false, "q": "「저자의 오산 열 개가 독자의 오산과 같은 종류라는 보장이 없어요. 표본이 하나예요.」", "c": "위워크", "ch": "ch3", "ct": "상장 서류 <b>첫 쪽</b>에 <i>「세계의 의식을 고양한다」</i>가 실제로 적혀 있었다 — 사무실을 빌려주는 회사의 증권 서류에. 한 사람의 서사가 장부를 덮을 때 가장 먼저 지워지는 것이 <b>n</b>이다.", "f": "열 방의 오산을 <b>두 줄로 갈라</b> 적는다 — 「저자의 것」과 「원고가 쥔 18개 사례의 것」. 독자에게 자기 것을 <b>비교할 자리</b>를 준다.", "k": "오산 장부"}, "#07": {"w": "읽을 사람", "p": "🔵", "l": "원함", "g": true, "q": "「참이에요. 그런데 저는 거절할 권한이 없는 자리에 있어요. 멈춤선은 결정권 있는 사람의 물건이에요.」", "c": "블록버스터", "ch": "ch4", "ct": "거절할 수 있는 자리에 있던 사람들이 거절했고, 원고는 그 거절을 멍청함이 아니라 <b>눈금의 문제</b>로 읽었다 — <i>「그때 블록버스터의 눈금으로 재면 넷플릭스는 작았어요.」</i> 거절권이 없는 독자에게는 <b>멈출 대상 자체가 없다.</b>", "f": "8장 §結에 <b>권한 없는 자리에서 긋는 멈춤선</b> 한 꼴을 넣는다 — 돈이 아니라 자기 <b>시간·주의</b>에 긋는 선.", "k": "멈춤선"}, "#08": {"w": "만들 사람", "p": "🟣", "l": "믿음", "g": true, "q": "「미리 박은 선이 <b>늙은 자</b>일 때의 값이 안 적혀 있어요. 선을 박는 일은 틀린 선을 박는 위험을 함께 삽니다.」", "c": "두산", "ch": "ch4", "ct": "130년 동안 다섯 번 넘게 자기를 재정의했고, <i>「매번 지금 잘 되는 것을 태우고, 재에서 다음 불을 피웠어요. 이 시계도 잘 돌았어요. <b>그런데 멈췄어요.</b>」</i> 원고가 두산을 세운 자리가 바로 <b>「밖에서 온 눈금으로 멈춘 회사」</b>다. 멈춤선도 눈금이고, 눈금은 늙는다.", "f": "9장(자가 맞는가)에서 <b>멈춤선을 다시 재는 규칙</b> 한 줄을 받는다. ch10이 「첫 회차는 문턱을 <i>재는</i> 회차」라 적은 그 동작을 <b>8↔9 거울짝</b>으로 명시한다.", "k": "멈춤선"}, "#09": {"w": "돈 댈 사람", "p": "🔴", "l": "원함", "g": false, "q": "「맞는 말이고 제게도 좋은 규칙이에요. 그런데 그 자리에 선 사람은 <b>책 없이도</b> 합니다. 책이 거기서 벌어 오는 게 안 보여요.」", "c": "MercadoLibre", "ch": "ch8", "ct": "1999년 11월, 닷컴 정점을 넉 달 앞두고 760만 달러를 받았고 — 원고가 그 절을 부른 이름이 <b><i>「돈이 결정을 사게 두지 않았다」</b></i>다. 그 규칙을 <b>스스로</b> 세웠다. 책에서 배운 것이 아니다. 멈춤선을 이미 쥔 사람에게 이 제안은 <b>참이면서 불필요</b>하다.", "f": "ch10 투자자 칸의 「<b>재배치 횟수</b>」를 <b>거절이 만든 수</b>로 한 줄 바꿔 적는다. 멈춤선이 <b>받는 쪽에도 수를 남긴다</b>는 것을 보이면 참이면서 불필요하던 것이 참이면서 필요해진다.", "k": "멈춤선"}};
+const pick = document.getElementById('pick');
+document.querySelectorAll('td').forEach(td => td.onclick = () => {
+  document.querySelectorAll('td').forEach(x => x.classList.toggle('on', x === td));
+  const o = D[td.dataset.n];
+  pick.innerHTML =
+    '<h2>' + o.p + ' ' + o.w + ' <em>— 「' + o.k + '」에 대해</em></h2>' +
+    '<div class="q">' + o.q + '</div>' +
+    '<div class="case"><b>' + o.c + '</b><u>' + o.ch + '</u> ' + o.ct + '</div>' +
+    '<div class="fix"><em>접어 두는 한 줄</em>' + o.f + '</div>' +
+    (o.g ? '<div class="guess">밖에서 온 거절이 아니다 — 내가 지은 사람의 말이다. <b>0은 틀림이 아니라 빈칸이다.</b></div>' : '');
+});
+</script>
+</body>
+</html>
