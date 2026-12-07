@@ -48,6 +48,18 @@
 
 갈리는 자리는 **그 운을 삼키나 던지나**다. 9장이 그것을 이미 적었다 — *빛은 당신이 물고 있을 때가 아니라 던질 때 해가 된다.* 삼키면 안에서 자라 블랙홀이 되고, 던지면 궤도가 된다.
 
+## 빚은 내가 세기 전에 시작됐다
+
+받은 것을 세는 글인데, **처음 들어간 까닭도 받은 것이었다.**
+
+> **「좋은 사무실을 받아서 창업에 끌려 들어갔어요. 그게 이 고생을 넘는 데 필요했던 판타지였어요.」**
+
+일이 좋아서가 아니라 **그 일에 딸린 그림**이 좋아서 들어갔다는 말이다. 1장의 다가 같은 것을 다른 낱말로 말한다 — *글을 쓰고 싶었던 건지, 「작가」라는 타이틀이 주는 이미지에 끌렸던 건지.* 사무실은 작가라는 낱말의 다른 꼴이다.
+
+그래서 장부는 **자를 들기 전에 이미 열려 있었다.** 받은 것을 세기 시작한 날이 아니라, 받은 것에 끌려 들어간 날이 첫 줄이다.
+
+**그리고 다가 그것을 「판타지」라고 부른다.** 이 책이 사례를 가를 때 쓰는 제 낱말이다 — 🌱판타지와 💀호러. 남의 회사를 가르던 자를 제 시작에 댄 것이고, 그 자로 보면 **제 창업의 첫 칸은 판타지 쪽**이었다.
+
 ## 던지는 꼴이 한 번 나왔다
 
 > **「제가 선생님을 고른 까닭을 조금 더 믿어 주세요. MIT 박사를 따려고 선생님을 쓰는 게 아니에요.」**
@@ -82,10 +94,12 @@
 >
 > `1:49:23` Yeah, so I think you should have a little more trust in My reasoning for choosing you, not just as MIT PhD, like using you as getting the MIT PhD.
 >
-> `2:20:56` I'll be happy to climb in with you now that our trust animal is a lie, I want to experiment with this.
+> `1:57:34` Oh, I wasn't aware of that. I was saying this because I was drawn into the entrepreneurship because I was given a nice office. That was the fantasy needed for me to get over this hardship.
+>
+> `2:20:56` I'll be happy to climb in with you now that our trust animal is alive, I want to experiment with this.
 <!-- 📎원문:transcript-2026-01-28 끝 -->
 
-마지막 줄의 `is a lie`는 **`is alive`**다. 고치지 않고 적어 둔다. 그리고 「두 가지」의 출처는 **「한국 소설」이라고만 했고 제목이 없다** — 빚으로 적어 둔다.
+마지막 줄은 받아쓰기가 `is a lie` 로 깨졌다. **`is alive` 가 맞다** — 그 방에 있던 사람이 고쳤다. 그리고 「두 가지」의 출처는 **「한국 소설」이라고만 했고 제목이 없다** — 빚으로 적어 둔다.
 
 ## 세는 것
 
