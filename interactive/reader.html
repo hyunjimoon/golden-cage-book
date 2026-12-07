@@ -320,34 +320,42 @@
       font-size: 0.98em;
     }
 
-    /* 조각천 모음 (2026-12-02) — 부록3의 첫 표만 조각보로 편다.
+    /* 조각천 모음 (2026-12-02 · 고르개 고침 2026-12-06) — 머리글 첫 칸이 「조각」인 표만 조각보로 편다.
        원본은 그냥 markdown 표다: GitHub·docx·다른 글에서는 표로 읽히고 여기서만 조각이 된다.
-       🚫 생 HTML 을 원고에 넣지 않는다 — 원고에 새 꼴을 요구하면 SSOT 가 둘이 된다. */
-    body[data-file="app3_craft_of_startup_novel"] .content table {
+       🚫 생 HTML 을 원고에 넣지 않는다 — 원고에 새 꼴을 요구하면 SSOT 가 둘이 된다.
+       🐛 2026-12-06 — 주석은 「첫 표만」인데 고르개가 `.content table` 이라 부록3의 표 아홉을 전부 집었다.
+          둘(「받쳤다 10편」·「아직 못 받쳤다 13편」)만 조각보이고 일곱은 그냥 표인데, 머리글이 숨고
+          칸이 첫·둘째·끝 셋으로만 꾸며져 넷째 칸은 아무 옷도 못 입었다.
+          🚫 `table:first-of-type` 으로는 안 된다 — 조각천 표가 둘이라 둘째(13편)가 옷을 잃는다.
+          자리로 집으면 위에 표 하나가 끼는 날 어긋난다. 그래서 내용으로 집는다(tbl() 이 .patchwork 를 단다).
+       📜 계약 — 「머리글 첫 칸이 `조각` 인 표」는 **어느 글에서든** 조각보가 된다(파일 꼬리표를 안 쓴다).
+          조각천이 다른 글로 옮겨도 옷이 따라가는 것이 값이고, 뜻 없이 `| 조각 | … |` 로 표를 열면
+          옷이 따라붙는 것이 그 값이다. 2026-12-06 실측 — 공개면(chapters·appendices·docs) 전수에 이 표는 app3 의 둘뿐. */
+    .content table.patchwork {
       display: block;
       border: 0;
       margin: 18px 0 26px;
     }
-    body[data-file="app3_craft_of_startup_novel"] .content thead { display: none; }
-    body[data-file="app3_craft_of_startup_novel"] .content tbody {
+    .content table.patchwork thead { display: none; }
+    .content table.patchwork tbody {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
       gap: 10px;
     }
-    body[data-file="app3_craft_of_startup_novel"] .content tbody tr {
+    .content table.patchwork tbody tr {
       display: block;
       padding: 11px 13px 12px;
       border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 7px;
       background: rgba(255, 255, 255, 0.022);
     }
-    body[data-file="app3_craft_of_startup_novel"] .content tbody td {
+    .content table.patchwork tbody td {
       display: block;
       border: 0;
       padding: 0;
     }
     /* 첫 칸 = 조각 번호 (작게, 모서리에) */
-    body[data-file="app3_craft_of_startup_novel"] .content tbody td:first-child {
+    .content table.patchwork tbody td:first-child {
       font-size: 0.72em;
       letter-spacing: 0.06em;
       color: var(--dim);
@@ -355,12 +363,12 @@
       margin-bottom: 4px;
     }
     /* 가운데 칸 = 글 제목 */
-    body[data-file="app3_craft_of_startup_novel"] .content tbody td:nth-child(2) {
+    .content table.patchwork tbody td:nth-child(2) {
       font-size: 0.97em;
       line-height: 1.42;
     }
     /* 끝 칸 = 깔린 자리. 안 깔린 조각은 흐리게 둔다 — 빈 칸도 읽혀야 한다 */
-    body[data-file="app3_craft_of_startup_novel"] .content tbody td:last-child {
+    .content table.patchwork tbody td:last-child {
       margin-top: 7px;
       font-size: 0.76em;
       color: var(--dim);
@@ -1176,7 +1184,10 @@
       if (!rows || !rows.length) return '';
       const cut = r => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => inl(c.trim()));
       const head = cut(rows[0]);
-      let h = '<table class="md-table"><thead><tr>' + head.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+      // 조각보는 「첫 표」가 아니라 「조각 표」다 — 머리글 첫 칸으로 집는다(inl 전 날글자로).
+      const raw0 = rows[0].trim().replace(/^\|/, '').replace(/\|$/, '').split('|')[0].trim();
+      const cls = 'md-table' + (raw0 === '조각' ? ' patchwork' : '');
+      let h = '<table class="' + cls + '"><thead><tr>' + head.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
       for (let i = 1; i < rows.length; i++) {
         h += '<tr>' + cut(rows[i]).map(c => `<td>${c}</td>`).join('') + '</tr>';
       }
