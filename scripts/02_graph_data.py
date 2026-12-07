@@ -139,7 +139,14 @@ def parse_fm(path):
     for line in txt[1:end]:
         m = re.match(r'^([a-z_가-힣]+):\s*(.*)$', line)   # 한글 키(마찰·연료) 허용
         if not m: continue
-        k, v = m.group(1), m.group(2).strip().strip('"')
+        k, v = m.group(1), m.group(2).strip()
+        # 🐛 2026-12-07 — 따옴표 친 값 뒤의 YAML 주석이 값에 붙어 지도 라벨로 샜다
+        #   (`work_ko: "전쟁론"   # 원고가 부르는 이름 — …` 넷이 점 위에 통째로 떴다).
+        #   따옴표가 있으면 닫는 따옴표까지가 값이고, 없으면 ` #` 앞까지가 값이다.
+        if v.startswith('"') and v.count('"') >= 2:
+            v = v[1:v.index('"', 1)]
+        else:
+            v = v.split(" #")[0].rstrip().strip('"')
         fm[k] = v
     return fm
 
@@ -548,9 +555,17 @@ _CO_DIR = os.path.join(ME_DIR, "제품/전집/company")
 #   실측으로 다섯뿐이다(남은 열셋은 이름이 그대로 맞물린다 — 전수 확인 2026-12-06).
 #   제록스·블록버스터는 전집 파일이 **아예 없다** — 지어내지 않고 빈칸으로 둔다.
 #   「Tesla↔테슬라」만 방향이 거꾸로다: 원고 7장은 둘 다 쓰고 6장은 한글만 쓴다.
+# ⚠️ 왼쪽이 **명부가 쓰는 이름**(= 지도 라벨), 오른쪽이 원고·전집이 쓰는 다른 꼴.
+#   2026-12-07 — 명부의 기업명 여덟을 한글로 통일하자 선이 149→142 로 끊겼다.
+#   원고가 아직 `Tesla`·`Better Place` 를 쓰고(7장은 한 장 안에서 두 꼴을 섞어 쓴다),
+#   남의 장은 못 고치니 **여기서 둘 다 집는다.** 원고가 한글로 통일되면 오른쪽만 지운다.
 _ALIAS = {"코닥": ["Kodak"], "위워크": ["WeWork"], "세그웨이": ["Segway"],
-          "노키아": ["Nokia"], "Tesla": ["테슬라"],
-          "제록스": ["xerox_parc"], "블록버스터": ["blockbuster"]}
+          "노키아": ["Nokia"], "테슬라": ["Tesla"],
+          "제록스": ["xerox_parc"], "블록버스터": ["blockbuster"],
+          "퀴비": ["Quibi"], "주세로": ["Juicero"], "러에코": ["LeEco", "leeco"],
+          "베터플레이스": ["Better Place", "better_place"],
+          "메르카도리브레": ["MercadoLibre"], "비욘드미트": ["Beyond Meat"],
+          "버진오빗": ["Virgin Orbit"]}
 
 # 열쇠 → (파일 이름, 주소). ⚠️ `co` 로 내보내는 것은 **파일 이름**이어야 한다 —
 #   원고가 `[[leeco]]` 로 부르므로 `company:` 값("LeEco")을 들고 있으면 안 걸린다.
