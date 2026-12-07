@@ -8,7 +8,7 @@ import re, sys, os, datetime
 
 # 꼴: nest = 맺음 네 자리 · cage = 번호 셋 · both = 둘 다 · hinge = 어느 꼴도 안 정해졌다
 CH = [("1","🪞 거울","ch1_mirror_cage","both"),   ("2","🔭 망원경","ch2_telescope_cage","cage"),
-      ("3","💒 스테인굴레스","ch3_glass_cage","cage"), ("4","⏱️ 시계","ch4_clock_cage","cage"),
+      ("3","💒 색유리","ch3_glass_cage","cage"), ("4","⏱️ 시계","ch4_clock_cage","cage"),
       ("5","🐀 101호","ch5_mirror_nest","hinge"),  ("6","🦋 나비","ch6_butterfly_nest","nest"),
       ("7","🧅 튤립구근","ch7_tulip_nest","nest"),  ("8","🌫️ 안개","ch8_mist_nest","nest"),
       ("9","🐦‍⬛ 까마귀","ch9_raven_nest","nest"),  ("10","🧫 투향","ch10_mirror_close","nest")]

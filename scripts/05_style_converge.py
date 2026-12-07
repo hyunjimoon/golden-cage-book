@@ -80,7 +80,7 @@ CH = [("ch1_mirror_cage.md", 1), ("ch2_telescope_cage.md", 2), ("ch3_glass_cage.
       ("ch4_clock_cage.md", 4), ("ch5_mirror_nest.md", 5), ("ch6_butterfly_nest.md", 6),
       ("ch7_tulip_nest.md", 7), ("ch8_mist_nest.md", 8),
       ("ch9_raven_nest.md", 9), ("ch10_mirror_close.md", 10)]
-CHNAME = {1: "1 거울새장", 2: "2 망원경", 3: "3 스테인굴레스", 4: "4 시계", 5: "5 101₂호",
+CHNAME = {1: "1 거울새장", 2: "2 망원경", 3: "3 색유리", 4: "4 시계", 5: "5 101₂호",
           6: "6 나비", 7: "7 튤립", 8: "8 안개", 9: "9 까마귀", 10: "10 투향"}
 PAIRCOL = {1: "#0026FB", 6: "#0026FB", 2: "#491786", 7: "#491786",
            3: "#DF1F16", 8: "#DF1F16", 4: "#006610", 9: "#006610",

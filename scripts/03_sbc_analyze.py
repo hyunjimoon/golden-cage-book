@@ -41,7 +41,7 @@ MODEL = "claude-sonnet-5-5"   # 2026-10-11: 4-5 는 11-30 EOL 예고 — 돌 때
 CHAPTERS = [
     (1,  "ch1_mirror_cage",     "1장 🪞 거울새장",        ["da", "se"]),
     (2,  "ch2_telescope_cage",  "2장 🔭 망원경새장",      ["da", "se"]),
-    (3,  "ch3_glass_cage",      "3장 💒 스테인굴레스새장", ["da", "se"]),
+    (3,  "ch3_glass_cage",      "3장 💒 색유리새장", ["da", "se"]),
     (4,  "ch4_clock_cage",      "4장 ⏱️ 시계새장",        ["da", "se"]),
     (5,  "ch5_mirror_nest",     "5장 🐀 101₂호 (★멈춤)",  ["da", "se"]),
     (6,  "ch6_butterfly_nest",  "6장 🦋 나비둥지",        ["seda", "da"]),

@@ -20,7 +20,7 @@ COCOON, YARN, ASOF = 935, 462, "2026-12-03"
 C155 = "https://github.com/hyunjimoon/golden-cage-book/issues/155#issuecomment-7371803432"
 
 CH = {"ch1_mirror_cage": "1 거울", "ch2_telescope_cage": "2 망원경",
-      "ch3_glass_cage": "3 스테인굴레스", "ch4_clock_cage": "4 시계",
+      "ch3_glass_cage": "3 색유리", "ch4_clock_cage": "4 시계",
       "ch5_mirror_nest": "5 101₂호", "ch6_butterfly_nest": "6 나비",
       "ch7_tulip_nest": "7 튤립구근", "ch8_mist_nest": "8 안개",
       "ch9_raven_nest": "9 까마귀", "ch10_mirror_close": "10 101₃호"}

@@ -15,7 +15,7 @@
 |:--:|:--|:--|:--|
 | **1** | 이 원함이 내 것인가, 빌린 것인가 | *"저도 이게 필요해서 만들었어요"* | [1 거울 → 6 나비](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=ch1_mirror_cage) |
 | **2** | 다 알겠는데 왜 시작을 못 하나 | *"우리 시장은 원래…"* | [2 망원경 → 7 튤립구근](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=ch2_telescope_cage) |
-| **3** | 내 확신을 되물어 줄 사람이 있나 | **—** | [3 스테인굴레스 → 8 안개](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=ch3_glass_cage) |
+| **3** | 내 확신을 되물어 줄 사람이 있나 | **—** | [3 색유리 → 8 안개](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=ch3_glass_cage) |
 | **4** | 누구의 자로, 누구와 재나 | *"제 대시보드는 초록인데요"* | [4 시계 → 9 까마귀](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=ch4_clock_cage) |
 | **5** | 멈춰서 잃은 시간이 갚아지나 | *"제가 그렇게 말해버렸으니 어떻게든 해야죠"* | [5 101호 → 10 101호](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=ch5_mirror_nest) |
 
@@ -197,7 +197,7 @@ dG/dF = (dG/dR) × (dR/dF) = (+) × (−) = (−)
 | :--- | :--- | :--- | :--- |
 | **1 🪞 거울새장** | **D** 욕망 | 036 마담 보바리 · 엠마 | 이 욕망은 빌린 것인가? → 빌린 욕망을 **센 다** |
 | **2 🔭 망원경새장** | **+B** 믿음 | 456 표범 · 살리나 | 관조가 안 움직일 알리바이가 되었나? → 빌린 한 점을 **센 다** |
-| **3 💒 스테인굴레스새장** | **+A** 행동 | 267 페스트 · 파늘루 | 되물음을 모욕으로 받나? → 빌린 확신을 **센 다** |
+| **3 💒 색유리새장** | **+A** 행동 | 267 페스트 · 파늘루 | 되물음을 모욕으로 받나? → 빌린 확신을 **센 다** |
 | **4 ⏱️ 시계새장** | **+M** 자 | 091 방드르디 · 로빈슨 | 정사(正史)에 묶여 유사(遺事)를 흘리나? → 빌린 질서를 **센 다** |
 | **5 🐀 101₂호** | **·점** | 077 1984 · 윈스턴 · 다 · 세 | 빚의 장부를 펴고 멈추었나? → 기대던 자리가 사라져 **모른 다** · **빚을 쓴다** |
 | **6 🦋 나비둥지** | **D** · 🦋 사용자 | M. Butterfly *(전집 밖)* · 송 릴링 | 매일 자발로 켜는가? → 사용자가 고쳐 줘 **안 다** |
