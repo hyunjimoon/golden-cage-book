@@ -8,7 +8,7 @@
   <rect width="960" height="440" fill="#F3EEE3"/>
 
   <!-- ① 제목줄 -->
-  <text x="480" y="28" text-anchor="middle" font-size="17" font-weight="700" class="t">3장 스테인굴레스새장 — 설득해</text>
+  <text x="480" y="28" text-anchor="middle" font-size="17" font-weight="700" class="t">3장 색유리새장 — 설득해</text>
   <text x="480" y="46" text-anchor="middle" font-size="10" class="gy" letter-spacing="2">행동 | 혈청을 바꿔라, 손으로 | 페스트 × 세그웨이</text>
 
   <!-- 갈등 이름 여덟 (룰링 2026-10-11) — 거울짝 3 ↔ 8. 짝색은 면으로만 쓴다 -->
@@ -23,7 +23,7 @@
   <!-- ② 좌측 표제 카드 -->
   <rect x="50" y="68" width="210" height="295" rx="5" fill="none" stroke="#C8102E" stroke-width="2.5"/>
   <path d="M 50,68 Q 155,42 260,68" fill="none" stroke="#C8102E" stroke-width="2.5"/>
-  <!-- 스테인굴레스 창 -->
+  <!-- 색유리 창 -->
   <g stroke="#C8102E" stroke-width="1.4">
     <path d="M 112 200 L 112 128 Q 155 92 198 128 L 198 200 Z" fill="#C8102E" fill-opacity="0.06"/>
     <line x1="155" y1="96" x2="155" y2="200"/>
@@ -33,7 +33,7 @@
   </g>
   <rect x="126" y="144" width="24" height="22" fill="#C8102E" fill-opacity="0.16"/>
   <rect x="160" y="174" width="24" height="22" fill="#C8102E" fill-opacity="0.16"/>
-  <text x="155" y="234" text-anchor="middle" font-size="14" font-weight="700" class="t" letter-spacing="2">스테인굴레스 새장</text>
+  <text x="155" y="234" text-anchor="middle" font-size="14" font-weight="700" class="t" letter-spacing="2">색유리 새장</text>
   <text x="155" y="256" text-anchor="middle" font-size="10.5" class="ink">아름다운데, 바깥이 안 보인다</text>
   <text x="155" y="286" text-anchor="middle" font-size="9" class="gy">파늘루 — 원인·결과·처방 한 문장, 불확실성 0</text>
   <text x="155" y="301" text-anchor="middle" font-size="9" class="gy">세그웨이 — 한 대도 팔기 전에 주당 만 대를 적었다</text>
