@@ -467,11 +467,13 @@ function draw(){
       ctx.textBaseline='alphabetic';
     }
 
-    // 5·10 은 대사가 없다 — 빈칸을 「안 쟀다」로 읽지 않게 글자를 박는다
+    // 대사가 없는 장 — 빈칸을 「안 쟀다」로 읽지 않게 글자를 박는다.
+    // ⚠️ 장 번호를 손으로 적지 마라. [5,10] 으로 박혀 있었더니 10 장에 대사가 생긴
+    //    뒤에도 그림이 「대사 없음」을 계속 말했다(실측 2026-12-09). 자는 생성기가 진다.
     ctx.font='400 8.5px '+CSS('--sans'); ctx.fillStyle="rgba(237,231,218,.40)";
     ctx.textAlign='center';
-    [5,10].forEach(c=>{ if(COLX[c]===undefined) return;
-      ctx.fillText("대사 없음", (COLX[c]+view.x)*view.k, laneY(-0.8)); });
+    Object.keys(DATA.silent||{}).forEach(c=>{ if(COLX[c]===undefined) return;
+      ctx.fillText("대사 없음", (COLX[c]+view.x)*view.k, laneY(-2.8)); });
   }
 
   // 선 — 기본은 아주 조용하게. 고른 점에 닿는 선만 밝힌다.
