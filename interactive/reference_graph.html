@@ -611,10 +611,11 @@ function edgeAt(mx,my){ let best=null,bd=7;
 cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.12:1/1.12;
   view.k=Math.max(.45,Math.min(5,view.k*f));draw();},{passive:false});
 cv.addEventListener('click',()=>{
-  if(hot){ sel=hot; selB=null; openCard(); draw(); return; }
+  if(hot){ sel=hot; selB=null; openCard(); draw(); hashPut('n='+encodeURIComponent(hot.id)); return; }
   if(hotB){ selB=hotB; sel=null; openCast(selB); draw(); return; }
-  if(hotE){ sel=edgeTarget(hotE); selB=null; openCard(); draw(); return; }
-  closeCard(); });
+  if(hotE){ sel=edgeTarget(hotE); selB=null; openCard(); draw();
+            hashPut('e='+encodeURIComponent(hotE.a.id)+'--'+encodeURIComponent(hotE.b.id)); return; }
+  closeCard(); hashPut(''); });
 // 더블클릭 = 바로 원고로. 한 번 누르면 카드, 두 번이면 그 자리 — 손이 둘로 안 갈린다.
 // 재료 점는 **제 닻이 없다** — 장이 여럿이라 갈 곳이 하나로 안 정해진다.
 // 그래서 더블클릭은 **선**과 **장의 점**에만 듣는다.
@@ -789,8 +790,32 @@ more.addEventListener('toggle',()=>{
     try{ moltGo(typeof mstep==="number"?mstep:COIL.length-1); }catch(e){}
   }
 });
+/* 주소 — 점과 선마다 URL (2026-12-11)
+   꼴 둘 — `#n=<점 id>` · `#e=<보낸 점>--<받은 점>`.
+   누르면 그 점·선을 고르고 카드를 열되 **화면을 당기지 않는다** — 읽는 이가
+   전체 맥락 안에서 그 자리를 봐야 하기 때문이다. 손으로 고를 때도 주소가
+   저절로 바뀌니, 그 줄을 복사하면 같은 자리를 남에게 그대로 보낼 수 있다.
+   ⚠️ 숨겨 둔 층이 있으면 그 점이 안 보이므로 층을 전부 켠다. */
+function hashShowAll(){ BAND.forEach(b=>on[b.k]=true);
+  document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed','true')); }
+function hashGo(){
+  const h=location.hash.replace(/^#/,''); if(!h) return false;
+  const m=/^(n|e)=([\s\S]+)$/.exec(h); if(!m) return false;
+  let v; try{ v=decodeURIComponent(m[2]); }catch(_){ v=m[2]; }
+  if(m[1]==='n'){ const n=byId[v]; if(!n) return false;
+    hashShowAll(); sel=n; selB=null; hotE=null; openCard(); draw(); return true; }
+  const q2=v.split('--'); if(q2.length<2) return false;
+  const e=(E||[]).find(x=>x.a.id===q2[0]&&x.b.id===q2[1])
+        ||(E||[]).find(x=>x.a.id===q2[1]&&x.b.id===q2[0]);
+  if(!e) return false;
+  hashShowAll(); hotE=e; sel=edgeTarget(e); selB=null; openCard(); draw(); return true;
+}
+function hashPut(s){ try{ history.replaceState(null,'',s?('#'+s):location.pathname); }catch(_){} }
+addEventListener('hashchange',hashGo);
+
 addEventListener('resize',resize);
 resize(); requestAnimationFrame(resize); setTimeout(resize,120);
+setTimeout(hashGo,140);
 </script>
 <script>
 /* ══ 장별 두 자(尺) — 2026-10-14 scene_or_summary.html 에서 이관 ══
