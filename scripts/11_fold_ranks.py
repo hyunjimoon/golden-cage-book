@@ -13,12 +13,12 @@
 
 ⚠️ SVG 안에 이모지 금지 · CSS 변수 금지(rsvg-convert 가 var() 를 못 읽는다) · 입체 금지.
 
-    python3 scripts/11_fold_ranks.py        # → img/issue158/*.png (밝은판·어두운판)
+    python3 scripts/11_fold_ranks.py        # → img/issue/issue158_*.png (밝은판·어두운판)
 """
 import os, math, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT  = os.path.join(ROOT, "img", "issue158")
+OUT  = os.path.join(ROOT, "img", "issue")   # 파일 이름이 issue158_* 로 선다
 FONT = "Apple SD Gothic Neo, AppleGothic, Noto Sans KR, sans-serif"
 
 LIGHT = dict(bg="#fcfbf8", ink="#1c1c1c", mut="#8b8b85", line="#d8d5cd",
@@ -170,9 +170,9 @@ def fig_shapes(C):
 
 def write(name, svg):
     os.makedirs(OUT, exist_ok=True)
-    sp = os.path.join(OUT, name + ".svg")
+    sp = os.path.join(OUT, "issue158_" + name + ".svg")
     open(sp, "w", encoding="utf-8").write(svg)
-    png = os.path.join(OUT, name + ".png")
+    png = os.path.join(OUT, "issue158_" + name + ".png")
     subprocess.run(["rsvg-convert", "-z", "2", "-o", png, sp], check=True)
     os.remove(sp)
     print(f"  {png}  {os.path.getsize(png)//1024}KB")

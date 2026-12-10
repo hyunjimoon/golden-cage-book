@@ -9,7 +9,7 @@
 입체 금지(값은 공통 눈금 위 위치로) · SVG 안에 이모지 금지 · CSS 변수 금지
 (rsvg-convert 가 var() 를 못 읽어 색이 검정으로 떨어진다).
 
-    python3 scripts/07_molecule_bridge.py     → img/molecule_bridge.png
+    python3 scripts/07_molecule_bridge.py     → img/book/molecule_bridge.png
 """
 import subprocess, os, pathlib
 
@@ -126,7 +126,7 @@ o.append(t(60,H-34,"2026-11-20 실측 · scripts/07_molecule_bridge.py",11.5,CAP
 o.append("</svg>")
 
 root=pathlib.Path(__file__).resolve().parent.parent
-svg=root/"img/molecule_bridge.svg"; png=root/"img/molecule_bridge.png"
+svg=root/"img/book/molecule_bridge.svg"; png=root/"img/book/molecule_bridge.png"
 svg.write_text("\n".join(o),encoding="utf-8")
 subprocess.run(["rsvg-convert","-w","1480",str(svg),"-o",str(png)],check=True)
 print(f"✅ {png.relative_to(root)}  ({png.stat().st_size:,} bytes)")

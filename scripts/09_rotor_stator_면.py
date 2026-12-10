@@ -5,7 +5,7 @@
 09_rotor_stator 는 `**이름:**` 꼴 대사만 읽고, 5장·10장에는 그 꼴이 한 줄도 없다.
 그 사실은 수로 적으면 표 열 줄이 필요한데, 한 눈금 위에 올리면 **한 눈**이다.
 
-읽는 것 = 09_rotor_stator.measure() 하나(같은 씨앗·같은 화자 판정).  쓰는 것 = img/ 아래 둘.
+읽는 것 = 09_rotor_stator.measure() 하나(같은 씨앗·같은 화자 판정).  쓰는 것 = img/meter/ 아래 둘.
 ⚠️ `interactive/diagrams/` 에 두지 않는다 — sync 의 고아 청소가 지우는 자리다.
 
 쓰기: python3 scripts/09_rotor_stator_면.py
@@ -17,8 +17,8 @@ ROOT = os.path.dirname(HERE)
 spec = importlib.util.spec_from_file_location("rs", os.path.join(HERE, "09_rotor_stator.py"))
 R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
 
-OUT_SVG = os.path.join(ROOT, "img", "emotion_two_surfaces.svg")
-OUT_PNG = os.path.join(ROOT, "img", "emotion_two_surfaces.png")
+OUT_SVG = os.path.join(ROOT, "img", "meter", "emotion_two_surfaces.svg")
+OUT_PNG = os.path.join(ROOT, "img", "meter", "emotion_two_surfaces.png")
 DREW = os.environ.get("DREW") or datetime.date.today().isoformat()
 
 W, H = 1240, 430

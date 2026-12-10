@@ -11,7 +11,7 @@ r"""배정과 실측 — 「이 장에서 이 감정이 난다」는 주장이 �
     ⚠️ 1\~4장에서 「어느 사람이 그 감정을 지나」는 정전이 안 적었다. 6\~9장의 짝을 그대로
        내려 읽은 것이라 **추정**이고, 판에 점선으로 적는다.
 
-읽는 것 = 09_rotor_stator 의 씨앗과 화자 판정 하나.  쓰는 것 = img/ 아래 둘.
+읽는 것 = 09_rotor_stator 의 씨앗과 화자 판정 하나.  쓰는 것 = img/meter/ 아래 둘.
 
 쓰기: python3 scripts/09_rotor_stator_배정.py
 """
@@ -22,8 +22,8 @@ ROOT = os.path.dirname(HERE)
 spec = importlib.util.spec_from_file_location("rs", os.path.join(HERE, "09_rotor_stator.py"))
 R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
 
-OUT_SVG = os.path.join(ROOT, "img", "emotion_assigned.svg")
-OUT_PNG = os.path.join(ROOT, "img", "emotion_assigned.png")
+OUT_SVG = os.path.join(ROOT, "img", "meter", "emotion_assigned.svg")
+OUT_PNG = os.path.join(ROOT, "img", "meter", "emotion_assigned.png")
 DREW = os.environ.get("DREW") or datetime.date.today().isoformat()
 
 # 장 → (다 배정, 상대 배정, 상대 이름, 켜짐인가)

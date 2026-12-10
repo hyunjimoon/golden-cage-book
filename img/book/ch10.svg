@@ -70,11 +70,15 @@
   <text x="459" y="132" text-anchor="middle" font-size="15" font-weight="700" class="t">세</text>
   <text x="459" y="151" text-anchor="middle" font-size="8" class="gy">믿음</text>
 
-  <!-- 찢는다 — 5장의 「쏜다」와 같은 자리 -->
+  <!-- 당긴다 — 5장의 「쏜다」와 같은 자리.
+       ⚠️ 2026-12-08 — 「찢는다」에서 갈았다. 원고 10장 §結 이 「당긴다」를 다섯 번 쓰고
+       (2026-11-27 룰링: 거절하는 것은 세다가 아니라 「너는 못 센다」는 전제라 동사가 안 바뀐다),
+       CLAUDE.md 인물 표도 「다가 세다를 당긴다 · 찢김=이동 ✗」으로 못 박았다.
+       바로 아래 줄이 이미 「세다가 내민 손을 거둔다」라, 한 판 안에서 두 말을 하고 있었다. -->
   <defs><marker id="ah10" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
     <path d="M0,0 L7,3 L0,6 Z" fill="#C8102E"/></marker></defs>
   <path d="M 394 168 L 394 190" stroke="#C8102E" stroke-width="2" fill="none" marker-end="url(#ah10)"/>
-  <text x="408" y="186" font-size="9.5" font-weight="700" class="a">다가 세다를 찢는다</text>
+  <text x="408" y="186" font-size="9.5" font-weight="700" class="a">다가 세다를 당긴다</text>
   <text x="300" y="214" font-size="8.5" class="gy">세다가 내민 손을 거둔다 — 둘이 스스로 세면 사라진다</text>
 
   <!-- 두 자리로 돌아간다 -->
