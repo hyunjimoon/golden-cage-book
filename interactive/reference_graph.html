@@ -61,6 +61,12 @@ header .stat{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var
 .chip i{width:9px;height:9px;border-radius:50%;flex:none;font-style:normal}
 .chip b{font-family:var(--mono);font-weight:500;font-size:11px;color:var(--ink3)}
 .chip.sq i{border-radius:2px}
+/* 🏷️ 자 칩 — 머리글의 「무슨 자로 그었나」 일곱을 **범례이자 손잡이**로 쓴다.
+   새 줄을 만들지 않는다. 색은 이미 그 자리에 있었고 누를 수가 없었을 뿐이다. */
+.kchip{background:none;border:0;padding:0 2px;font:inherit;color:inherit;cursor:pointer;
+ border-bottom:1px solid transparent;border-radius:3px}
+.kchip:hover{border-bottom-color:var(--ink3)}
+.kchip[aria-pressed="false"]{opacity:.28}
 #bar .gap{flex:1}
 #bar .plain{background:none;border:1px solid var(--line);border-radius:7px;color:var(--ink2);
  padding:5px 11px;font:400 11.5px var(--sans);cursor:pointer;white-space:nowrap}
@@ -321,6 +327,14 @@ const KIND={
   told:{c:"rgba(150,160,190,.13)", w:0.9, dash:[],    nm:"파일이 제 장을 적었다"},
   ask :{c:"rgba(232,184,75,.34)",  w:1.0, dash:[1,3], nm:"걸어 달라 청한 자리"},
   };
+/* 🔊 자 켜고 끄기 (2026-12-11). 일곱 자는 **이미 색이 달랐는데** 바닥 알파가
+   .13~.45 라 눈에는 `ink`(43) 하나만 보였다 — 범례는 일곱, 그림은 하나였다.
+   고른 자만 남기면 알파를 끌어올려 그제야 그 자가 읽힌다. 자를 하나 더 만든 게
+   아니라, 있던 자를 **볼 수 있게** 한 것이다. */
+const onK={}; Object.keys(KIND).forEach(k=>onK[k]=true);
+const kAll=()=>Object.keys(KIND).every(k=>onK[k]);
+const LOUD=c=>c.replace(/,\s*(\.[0-9]+)\)/,(m,a)=>","+Math.min(.95,parseFloat(a)*2.6)+")");
+
 const TOP=16;
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1, view={x:0,y:0,k:1}, N=[], E=[], byId={}, EDGEOF={}, hot=null, hotE=null, sel=null, on={}, q="";
@@ -517,6 +531,7 @@ function draw(){
   // 111 개를 전부 같은 세기로 그리면 털뭉치가 되고, 털뭉치는 답을 안 준다.
   E.forEach(e=>{
     if(!vis(e.a)&&!vis(e.b)) return;
+    if(e.k&&!onK[e.k]) return;
     const lit=(f&&(e.a.id===f.id||e.b.id===f.id))||(hotE&&hotE.a.id===e.a.id&&hotE.b.id===e.b.id);
     const p=T(e.a),r=T(e.b);
     const cover=(e.a.layer==="first_hand"&&e.b.layer==="knowledge")||(e.b.layer==="first_hand"&&e.a.layer==="knowledge");
@@ -531,9 +546,9 @@ function draw(){
                    : f  ? "rgba(150,160,190,.05)"
                    : pair ? (e.a.pc||"rgba(150,160,190,.5)")
                    : sym  ? "rgba(150,160,190,.05)"
-                   : kd   ? kd.c
+                   : kd   ? (kAll()?kd.c:LOUD(kd.c))
                    : cover? "rgba(255,178,89,.20)" : "rgba(150,160,190,.07)";
-    ctx.lineWidth= lit?1.9: pair?1.5 : kd?kd.w : .9;
+    ctx.lineWidth= lit?1.9: pair?1.5 : kd?(kAll()?kd.w:kd.w*1.7) : .9;
     ctx.beginPath(); ctx.moveTo(p.x,p.y);
     ctx.bezierCurveTo(p.x,(p.y+r.y)/2, r.x,(p.y+r.y)/2, r.x,r.y); ctx.stroke();
   });
@@ -641,6 +656,7 @@ function bandAt(mx,my){
 // 선 짚기 — 베지에를 열두 점으로 훑는다. 정확할 필요가 없다, 7px 안이면 그 선이다.
 function edgeAt(mx,my){ let best=null,bd=7;
   E.forEach(e=>{ if(!vis(e.a)&&!vis(e.b)) return;
+    if(e.k&&!onK[e.k]) return;
     const p=T(e.a), r=T(e.b), m=(p.y+r.y)/2;
     for(let i=0;i<=12;i++){ const s=i/12, u=1-s;
       const x=u*u*u*p.x+3*u*u*s*p.x+3*u*s*s*r.x+s*s*s*r.x;
@@ -673,7 +689,8 @@ cv.addEventListener('dblclick',e=>{ e.preventDefault();
   //   다섯은 그 하나가 *어디를 보는지*다. 셈을 머리글에 박아 꼴과 수가 안 갈리게 한다.
   const kk=document.getElementById('kinds');
   if(kk){ const c={}; DATA.edges.forEach(e=>{ if(e.kind) c[e.kind]=(c[e.kind]||0)+1; });
-    const row=k=>`<b style="color:${KIND[k].c.replace(/,\s*\.[0-9]+\)/,",.95)")}">${KIND[k].nm}</b> ${c[k]||0}`;
+    const row=k=>`<button class="kchip" data-k="${k}" aria-pressed="true" title="이 자만 보기 · 다시 누르면 전부">`
+      +`<b style="color:${KIND[k].c.replace(/,\s*\.[0-9]+\)/,",.95)")}">${KIND[k].nm}</b> ${c[k]||0}</button>`;
     const named=Object.values(c).reduce((a,b)=>a+b,0);
     // 🪞 거울짝 — 번호 차가 5 인 장↔장 선. 끊긴 짝이 생기면 그림이 스스로 말하게 센다.
     //   5↔10 이 넉 줄 원고에 서 있는데 지도엔 없던 적이 있다(2026-12-07). 수가 없으면 안 보인다.
@@ -687,7 +704,15 @@ cv.addEventListener('dblclick',e=>{ e.preventDefault();
       +["seat","ink","ref","lean","pass","told","ask"].map(row).join(" · ")
       +` · <b style="color:${miss.length?"var(--epi)":"var(--l2)"}">거울짝 ${pr.size}/5</b>`
       +(miss.length?` <span style="color:var(--epi)">끊긴 짝 ${miss.map(p=>p+"↔"+(p+5)).join(" · ")}</span>`:``)
-      +`<br><b>민 선 = 책에 실린 것 · 점선 = 책 밖 메모.</b> <b>5·10장 지식·사례 빈칸은 결손이 아니라 산출물</b> — 마디면이라 안 쓴다.`; }
+      +`<br><b>자 이름을 누르면 그 자로 그은 선만 남는다.</b> <b>민 선 = 책에 실린 것 · 점선 = 책 밖 메모.</b> <b>5·10장 지식·사례 빈칸은 결손이 아니라 산출물</b> — 마디면이라 안 쓴다.`;
+    /* 한 번 누르면 그 자만, 그 자가 이미 혼자면 다시 전부로. 일곱 개 체크박스를
+       새로 깔지 않는다 — 범례가 곧 손잡이라야 범례를 읽은 손이 바로 쓴다. */
+    kk.addEventListener('click',ev=>{ const bt=ev.target.closest('.kchip'); if(!bt) return;
+      const k=bt.dataset.k, solo=onK[k]&&Object.keys(KIND).filter(x=>onK[x]).length===1;
+      Object.keys(KIND).forEach(x=>onK[x]= solo ? true : (x===k));
+      kk.querySelectorAll('.kchip').forEach(el=>
+        el.setAttribute('aria-pressed', onK[el.dataset.k]?'true':'false'));
+      draw(); }); }
 })();
 const card=document.getElementById('card');
 function closeCard(){ sel=null; selB=null; card.classList.remove('on'); draw(); }
