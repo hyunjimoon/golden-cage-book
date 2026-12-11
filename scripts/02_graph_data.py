@@ -336,7 +336,11 @@ for gf in god_files:
     for c in (_cs or {0}): edges.append({"s": gid, "t": f"ch{c}", "kind": "told"})
 
 # 4. Layer 2: 생각원소 (Algorithmic / 154 Concept Nodes)
-elem_files = [f for f in os.listdir(ELEMENTS_DIR) if f.endswith(".md") and not _private(f)] if os.path.exists(ELEMENTS_DIR) else []
+# 🚫 README·INDEX 는 원소가 아니라 **문**이다 — 세면 없는 개념 둘이 지식 층에 선다.
+#    (2026-12-09: README 가 여태 원소로 섞여 있었고, INDEX 가 새로 생겨 둘이 됐다)
+_NOT_ELEM = {"README.md", "INDEX.md"}
+elem_files = [f for f in os.listdir(ELEMENTS_DIR)
+              if f.endswith(".md") and f not in _NOT_ELEM and not _private(f)] if os.path.exists(ELEMENTS_DIR) else []
 _WIRE_N = _episode_wired()
 _WIRED = set(_WIRE_N)
 for ef in elem_files:
@@ -924,7 +928,10 @@ if not CORNER:
 #  ⚠️ **닻도 안 단다.** 구절이 원고에 아직 없으니 선은 **장 머리까지만** 간다.
 #    아래 `_anchor` 가 이름을 못 찾아 저절로 그렇게 된다 — 여기서 손대지 않는다.
 #  화면은 `named=False` 를 이미 점선 고리로 그린다(reference_graph.html). 새 그림말 없음.
-ASK_TSV = os.path.join(MANUSCRIPT_DIR, "사람현지피드백3차", "3차_청구선.tsv")
+# ⚠️ 2026-12-11 — 폴더가 `사람현지피드백3차` → `사람현지피드백3-1차` 로 **이름만 바뀌었다**.
+#    지워진 게 아니라 옮겨진 것인데 이 주소가 옛 이름을 봐서 생성기가 sys.exit 했다(지도가 열흘 늙었다).
+#    `3-2차` 는 사진뿐이고 청구선 명부가 없다 — 판독되면 그때 더한다.
+ASK_TSV = os.path.join(MANUSCRIPT_DIR, "사람현지피드백3-1차", "3차_청구선.tsv")
 if not os.path.exists(ASK_TSV):
     sys.exit("🚨 3차 청구선 명부가 없다 — %s" % ASK_TSV)
 _ask_rows = []
@@ -1114,6 +1121,11 @@ def _anchor(node, chap, pg):
     if lay in ("example", "knowledge", "symbol"):
         cand = node.get("label", "")
         if cand and cand in pg: return cand
+        # ⚠️ 2026-12-11 — 원고는 「Quibi」라 쓰는데 점 이름은 「퀴비」다. 딴이름 표는
+        #   위에 이미 있었는데(_ALIAS) **닻만 그걸 안 읽어** 사례 다섯이 파일까지만 갔다.
+        #   자가 틀린 게 아니라 아는 것을 안 쓴 것이다.
+        for _al in _ALIAS.get(cand, []):
+            if _al and _al in pg: return _al
         if cand and lay == "knowledge":
             tok = [w for w in re.split(r"\s+", cand)
                    if len(w) > 2 and w in pg
@@ -1125,6 +1137,19 @@ def _anchor(node, chap, pg):
         c2 = [p for p in _name_probes(f2, node["id"]) if p in pg]
         if c2: return min(c2, key=lambda p: (pg.count(p), -len(p)))
     elif lay == "first_hand":
+        # 🖋️ 원고가 **제 손으로** 가리킨 자리가 가장 센 증거다 (2026-12-11).
+        #   §1 에서 그 일화를 쥔 마지막 줄 끝에 `<!--일화:NN-->` 이 붙는다(주춧돌 표 규약).
+        #   글자 겹침으로 더듬기 전에 이것부터 본다 — 음화(「되물음이 **없었다**」)는
+        #   겹치는 글자가 없어 더듬기로는 영영 안 잡히는데, 표식은 바로 가리킨다.
+        _epn = re.sub(r"\D", "", str(node.get("ep") or ""))
+        if _epn:
+            _mk = "<!--일화:%02d-->" % int(_epn)
+            for _ln in pg.splitlines():
+                if _mk not in _ln: continue
+                _s = re.sub(r"<!--.*?-->", " ", _ln)
+                _s = re.sub(r"\[\[[^\]]*\]\]|[*`>#|]", " ", _s)
+                _s = re.sub(r"\s+", " ", _s).strip(" .,·\"'\u201c\u201d\u300c\u300d-")
+                if len(_s) > 8: return _s[:60]
         epf = None
         for f3 in os.listdir(EPISODES_DIR):
             if unicodedata.normalize("NFC", f3).startswith(node.get("ep", "\0") + "_"):
@@ -1305,14 +1330,37 @@ bands.append({"id": "📕", "label": "붉은 일기장", "color": "#B4443A",
               #   세가 쓰고(1~4) → 다가 품고 나가고(5) → 세다의 몸이 되고(6~9) → 10 에서 갈린다.
               #   세·다·세다 옆에 나란한 레인으로 깔면 「넷째 입」으로 읽힌다. 실은 층을 **건너간다**.
               #   그래서 띠가 아니라 레인을 옮겨 다니는 한 줄로 그린다(그리기는 reference_graph.html).
+              # ⚠️ 2026-12-08 — 10 칸을 「찢」에서 **「당김」**으로 갈았다. 원고가 이긴다.
+              #   원고 10장 §結 은 「당긴다」를 다섯 번 쓰고(193·215·219·225·229행), 세다는
+              #   찢기지 않고 **스스로 손을 거둔다**. CLAUDE.md 인물 표도 10 장을
+              #   「다가 세다를 당긴다 · 세다가 스스로 손을 거둔다(거둠=교환 ○ · 찢김=이동 ✗)」로
+              #   못 박았다. 「찢」은 문체 설계도 상변화 표에만 남은 쪽이고 원고와 어긋나 있다
+              #   (원고가 그 어긋남을 238·243행에 열어 적어 두었다).
               "thread": {**{c: "세" for c in (1, 2, 3, 4)}, 5: "다",
-                         **{c: "세다" for c in (6, 7, 8, 9)}, 10: "찢"},
+                         **{c: "세다" for c in (6, 7, 8, 9)}, 10: "당김"},
               # 「제본선」은 열다섯째 상징이 아니라 📕 의 **마지막 몸**이다 (gcb #81 열넷 유지).
               #   종이(1~4) → 품은 것(5) → 살(6~9) → 갈린 제본선(10). 그 낱말이 띠에 없어
               #   공개면에서 찾는 사람이 「아직 안 들어갔다」고 읽었다 (2026-11-26).
               "note": "5·10 은 물건으로 선다 — 실로 묶인 채 품고 나가고, 거기서 제본선이 갈린다"})
-SILENT = {"5": "대사 없음 — 이 장의 감정은 임자가 안 적힌 1인칭 문장에 있다",
-          "10": "대사 없음 — 이 장의 감정은 임자가 안 적힌 1인칭 문장에 있다"}
+# ⚠️ 2026-12-08 — **손으로 박지 않는다. 센 값이 0 인 장만 「대사 없음」이다.**
+#   전에는 {"5","10"} 을 상수로 박아, 같은 파일의 `say` 가 10 장에 다 6 · 세다 3 을
+#   이미 세어 두고도 그림은 「대사 없음」이라 적고 있었다 — 한 입으로 둘을 말한 자리다.
+#   원고 10장 §1 에 대사 블록 9 개가 섰다(2026-12-07, 자장 룰링 대기).
+# ── 🤚 넘겨받음을 띠가 **직접** 말한다 (2026-12-08) ────────────────────────────
+#  문제 — 세의 띠는 4장에서 멎고 세다의 띠는 6장에서 돋는다. 레인이 달라서 눈은
+#  이것을 「끝남 + 시작」, 곧 남남으로 읽는다. **이어짐은 지금 📕 혼자 지고 있고**
+#  빨간 실을 눈으로 따라간 사람만 「세가 세다로 넘어갔다」를 본다(2026-12-08 자장 관측).
+#  고침 — 레인은 셋 그대로 두고, **비는 칸에 원고가 쓴 손짓을 낱말로 박는다.**
+#  ⚠️ 낱말을 새로 짓지 않는다. 자가 원고보다 앞서 가면 다음 사람이 자를 보고 원고를
+#     고친다. 그래서 CLAUDE.md 인물 표의 문장에서 **그대로** 떼 온다 —
+#       5 장 「다가 세를 쏜다 — 세다가 생긴다」      → 쏘임 → 생김
+#       10장 「세다가 스스로 손을 거둔다(거둠=교환 ○)」 → 거둠
+#  ⚠️ 한 줄에 합치지 않는다 — 합치면 「세다는 세의 다음 모습」이라는, 원고에 없는
+#     주장을 그림이 대신 하게 된다(세다는 품이되 임시고 끝에는 다·세가 직접 센다).
+HANDOFF = {"5": "쏘임 → 생김", "10": "거둠"}
+
+SILENT = {str(c): "대사 없음 — 이 장의 감정은 임자가 안 적힌 1인칭 문장에 있다"
+          for c in _CHF if not sum(_say.get(c, {}).values())}
 _other = {c: {k: v for k, v in _say[c].items() if k not in _BAND3} for c in _CHF}
 for _n in nodes:
     if _n["layer"] == "chapter" and _n.get("chap") in _other and _other[_n["chap"]]:
@@ -1327,6 +1375,7 @@ print("   🎭 인물 띠 — " + " · ".join(
     for b in bands))
 
 data_json = json.dumps({"nodes": nodes, "edges": edges, "bands": bands, "silent": SILENT,
+                        "handoff": HANDOFF,
                         "asof": datetime.date.today().isoformat()}, ensure_ascii=False)
 
 if os.path.exists(GRAPH_HTML):
