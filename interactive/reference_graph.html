@@ -743,13 +743,19 @@ function openCard(){
    +(()=>{   // 재료는 장이 여럿일 수 있다 — **선마다** 한 줄로 낸다. 점에 문 하나를 달면 거짓말이 된다.
       const outs=(sel.layer==="chapter"? (sel.rd?[{rd:sel.rd,lab:"이 장"}]:[])
         : (EDGEOF[sel.id]||[]).filter(e=>e.rd).map(e=>{const c=edgeChap(e);
-            return {rd:e.rd, lab:c?c.label:"원고"};}));
+            return {rd:e.rd, lab:c?c.label:"원고"};})
+            // 🔗 2026-12-11 — 구절을 쥔 선을 **위로** 올린다. 자장이 「4 시계」를 눌렀더니 장 머리로만
+            //   갔는데, 그건 버그가 아니라 그 선이 원고에 이름이 없는 **신고 선**이라서다.
+            //   고칠 것은 자리가 아니라 **버튼의 생김새**다 — 누르기 전에 어디로 가는지 보이게 한다.
+            .sort((x,y)=>(y.rd.indexOf("|")>=0&&y.rd.split("|")[1]?1:0)-(x.rd.indexOf("|")>=0&&x.rd.split("|")[1]?1:0)));
       if(!outs.length) return `<div class="m" style="margin-top:11px">원고로 가는 선이 없다</div>`;
       return `<div class="m" style="margin-top:11px">원고에서 보기 — 선 ${outs.length}</div>`
         + outs.map(o=>{const i=o.rd.indexOf("|"), qq=i<0?"":o.rd.slice(i+1), f=i<0?o.rd:o.rd.slice(0,i);
           return `<p style="margin:6px 0 0"><a href="reader.html?file=${encodeURIComponent(f)}${qq?"&q="+encodeURIComponent(qq):""}"
-            target="_blank" rel="noopener" style="display:inline-block;padding:4px 10px;border:1px solid var(--ink3);
-            border-radius:7px;color:var(--dyn);text-decoration:none;font-weight:600">${o.lab} →</a>`
+            target="_blank" rel="noopener" title="${qq?'원고의 그 줄로 간다':'원고가 이 이름을 안 부른다 — 장 머리로 간다'}"
+            style="display:inline-block;padding:4px 10px;border:1px ${qq?'solid var(--ink3)':'dashed var(--ink3)'};
+            border-radius:7px;color:${qq?'var(--dyn)':'var(--dim,#8a8a94)'};text-decoration:none;font-weight:${qq?600:400};
+            opacity:${qq?1:.72}">${o.lab} ${qq?'→':'· 장 머리'}</a>`
           +`<span class="m" style="display:block;margin-top:3px">${qq?'잰 선 · 「'+qq.slice(0,32)+'」'
              :(sel.layer==="chapter"?'장 머리로 간다'
              :'<b style="color:#e8b84b">신고 선</b> — 원고가 이 이름을 안 부른다. '
