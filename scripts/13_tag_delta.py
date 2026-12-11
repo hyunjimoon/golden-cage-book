@@ -200,6 +200,15 @@ for i, ch in enumerate(CH):
     if eb["dens"] is None:
         o.append(t(X0 + 10, y + 6, "임자가 적힌 대사가 없는 장 — 빈칸이지 0이 아니다", 14.5, DIM))
         continue
+    # 🐛 2026-12-12 — 문지기가 **새 판만** 봤다. 옛 판이 빈칸이고 새 판에 수가 서면
+    #   bx(None) 로 죽는다. 실측: 10장이 12-10 에 임자 적힌 대사를 처음 얻어 이 자리에서
+    #   스크립트가 멈췄다. **빈칸에서 수로 건너온 장은 선이 없다** — 이을 두 점이 없으니
+    #   점 하나와 「이 판에 처음 선다」로 적는다. 0 에서 자란 것이 아니기 때문이다.
+    if ea["dens"] is None:
+        o.append(dot(bx(eb["dens"]), y, 7.5, col, col))
+        o.append(t(X1 + 56, y + 6, f'—  →  {eb["dens"]:.1f}', 17, INK, op=.85))
+        o.append(t(X1 + 196, y + 6, "이 판에 처음 선다", 15, HI, op=.9))
+        continue
     o.append(f'<line x1="{bx(ea["dens"]):.1f}" y1="{y}" x2="{bx(eb["dens"]):.1f}" y2="{y}" '
              f'stroke="{col}" stroke-width="3.6" opacity=".45"/>')
     o.append(dot(bx(ea["dens"]), y, 7.5, BG, col, 2.0))
@@ -222,10 +231,15 @@ subprocess.run(["rsvg-convert", "-w", str(W), OUT_SVG, "-o", OUT_PNG], check=Tru
 rows = "\n".join(
     f"| {NAME[a]} ↔ {NAME[b]} | {gaps[i][1]:.2f} | {gaps[i][0]:.2f} | "
     f"{'좁아졌다' if gaps[i][0] < gaps[i][1] else '벌어졌다'} |" for i, (a, b) in enumerate(PAIRS))
-erows = "\n".join(
-    (f"| {NAME[int(c)]} | {EA[c]['dens']:.1f} | {EB[c]['dens']:.1f} | ×{EB[c]['body']/EA[c]['body']:.1f} |"
-     if EB[c]["dens"] is not None else
-     f"| {NAME[int(c)]} | — | — | 임자 적힌 대사 없음 |") for c in CH)
+def _erow(c):
+    """감정 한 줄. 빈칸은 세 꼴이다 — 둘 다 없다 · 새로 선다 · 있던 것이 는다."""
+    a, b = EA[c]["dens"], EB[c]["dens"]
+    if b is None:
+        return f"| {NAME[int(c)]} | — | — | 임자 적힌 대사 없음 |"
+    if a is None:   # 빈칸 ➔ 수. 이을 두 점이 없으니 배수도 없다(0 에서 자란 것이 아니다)
+        return f"| {NAME[int(c)]} | — | {b:.1f} | **이 판에 처음 선다** |"
+    return f"| {NAME[int(c)]} | {a:.1f} | {b:.1f} | ×{EB[c]['body']/EA[c]['body']:.1f} |"
+erows = "\n".join(_erow(c) for c in CH)
 open(OUT_MD, "w", encoding="utf-8").write(f"""## 두 판을 한 자 위에 놓았다
 
 ![{OLD_TAG} ↔ {NEW_TAG}]({IMG_URL})
@@ -273,4 +287,5 @@ print(f"\n감정 — 대사 1,000자마다 몇 개   전체 {da:.1f} → {db_:.1
 for c in CH:
     d = EB[c]["dens"]
     print(f"  {NAME[int(c)]:>12s}  " + ("대사 없음" if d is None
+          else f'— → {d:.1f}   (이 판에 처음 선다)' if EA[c]["dens"] is None
           else f'{EA[c]["dens"]:.1f} → {d:.1f}   (대사 ×{EB[c]["body"]/EA[c]["body"]:.1f})'))
