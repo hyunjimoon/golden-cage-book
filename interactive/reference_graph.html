@@ -75,13 +75,35 @@ canvas.drag{cursor:grabbing}
 #tip b{font-weight:500;color:var(--ink)}
 #tip .m{font-family:var(--sans);font-size:10.5px;color:var(--ink3);display:block;margin-top:3px}
 /* 카드는 **고를 때만** 들어온다 */
-#card{position:absolute;right:0;top:0;bottom:0;width:300px;background:rgba(11,14,23,.96);
+/* 🔡 2026-12-11 — 카드가 **한 덩이 회색 글**이라 눈이 미끄러졌다. 읽는 자리를 셋으로 가른다:
+   ① 이름 ② 한 줄(카드에서 가장 큰 글) ③ **이름표 붙은 칸들**(왼쪽 이름표 · 오른쪽 값 격자).
+   그리고 「·」로 이어 붙은 사실 꾸러미는 줄로 내린다 — 한 줄에 다섯 사실이 서면 아무것도 안 읽힌다. */
+#card{position:absolute;right:0;top:0;bottom:0;width:372px;background:rgba(11,14,23,.97);
  backdrop-filter:blur(10px);border-left:1px solid var(--line);
- padding:15px 16px;font-size:12.5px;line-height:1.6;color:var(--ink2);overflow:auto;
+ padding:16px 18px 30px;font-size:13px;line-height:1.62;color:var(--ink2);overflow:auto;
  transform:translateX(102%);transition:transform .18s ease;font-family:var(--emoji)}
 #card.on{transform:none}
-#card h3{font-family:var(--serif);font-size:16px;margin:0 0 5px;color:var(--ink);font-weight:700;line-height:1.35}
-#card .m{font-family:var(--sans);font-size:10.5px;color:var(--ink3)}
+#card h3{font-family:var(--serif);font-size:19px;margin:0 32px 4px 0;color:var(--ink);font-weight:700;line-height:1.3}
+#card .m{font-family:var(--sans);font-size:11px;color:var(--ink3)}
+#card .lead{margin:10px 0 0;color:var(--ink);font-size:14.5px;line-height:1.58;
+ font-family:var(--serif);letter-spacing:-.005em}
+#card .kv{display:grid;grid-template-columns:4.6em 1fr;gap:4px 11px;margin:11px 0 0}
+#card .kv>dt{font-family:var(--sans);font-size:10.5px;color:var(--ink3);letter-spacing:.04em;
+ padding-top:3px;white-space:nowrap}
+#card .kv>dd{margin:0;color:var(--ink);font-size:12.5px;line-height:1.55}
+#card .kv>dd .why{display:block;font-family:var(--sans);font-size:10.5px;color:var(--ink3);margin-top:1px}
+#card .sec{font-family:var(--sans);font-size:10.5px;color:var(--ink3);letter-spacing:.06em;
+ margin:16px 0 7px;padding-top:10px;border-top:1px solid var(--line)}
+#card .facts{margin:0;padding:0;list-style:none}
+#card .facts>li{margin:0;padding:3px 0 3px 12px;position:relative;color:var(--ink2);
+ font-size:12px;line-height:1.5}
+#card .facts>li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;
+ border-radius:50%;background:var(--ink3)}
+#card .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:1px}
+#card .tags>span{border:1px solid var(--line);border-radius:999px;padding:2px 9px;
+ font-size:11.5px;color:var(--ink2);background:rgba(255,255,255,.03);white-space:nowrap}
+#card .foot{margin-top:18px;padding-top:9px;border-top:1px solid var(--line);
+ font-family:var(--sans);font-size:10px;color:var(--ink3);line-height:1.65}
 #card ul{margin:6px 0 0;padding-left:16px}#card li{margin:2px 0}
 #card .x{position:absolute;right:11px;top:11px;background:none;border:1px solid var(--line);
  border-radius:6px;color:var(--ink2);width:25px;height:25px;cursor:pointer;font-size:13px;line-height:1}
@@ -147,7 +169,7 @@ font-family:var(--emoji);margin-top:2px}
 .rrow.fresh .rval{color:var(--l1)}
 .rrow.pivot .rlab b{color:var(--l1)}
 @media (max-width:980px){#dock{grid-template-columns:1fr;gap:14px}}
-@media (max-width:760px){#card{width:100%}}
+@media (max-width:760px){#card{width:100%;font-size:13.5px}#card .kv{grid-template-columns:4.2em 1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="app">
@@ -702,67 +724,78 @@ function openCast(bd){
          color:var(--dyn);text-decoration:none;font-weight:600">인물소개 →</a></p>`;})():'');
   card.classList.add('on');
 }
+/* 🔡 카드 글 짓는 손 셋 (2026-12-11) — 읽히게 하는 일이지 새 사실을 짓는 일이 아니다.
+   `md` 는 **굵게**·*기울임*만 받는다. 카드에 별표가 글자로 보이던 자리를 막는다.
+   `kv` 는 이름표 붙은 칸, `facts` 는 「·」로 이어 붙은 꾸러미를 줄로 내린다. */
+const md = s => String(s)
+  .replace(/\*\*([^*]+)\*\*/g,'<b style="color:var(--ink)">$1</b>')
+  .replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>');
+const kvRows = rows => { const r = rows.filter(x => x && x[1]); return r.length
+  ? '<dl class="kv">' + r.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('') + '</dl>' : ''; };
+const secHd = t => `<div class="sec">${t}</div>`;
+const factList = v => '<ul class="facts">' + String(v).split(/\s+·\s+/).filter(Boolean)
+  .map(x => `<li>${md(x)}</li>`).join('') + '</ul>';
+const tagList = a => '<div class="tags">' + a.map(x => `<span>${x}</span>`).join('') + '</div>';
+
 function openCard(){
   const ins=[...(LINK[sel.id]||[])].map(id=>byId[id]).filter(Boolean);
   const g=k=>ins.filter(n=>n.layer===k);
+  /* ⚠️ `conf` 는 집마다 다른 것을 쥔다 — 일화는 **맞서는 두 값**, 사례는 **들어온 말(대사)**.
+     한 이름표로 덮으면 지도가 거짓말한다(2026-12-11 발송본 「일관성 없다」의 정체 그것). */
+  const confNm = sel.layer==="example" ? "들어온 말" : "핵심갈등";
   card.innerHTML=`<button class="x" aria-label="닫기">×</button>
     <h3>${sel.label}</h3>
     <div class="m">${sel.band.nm} · ${sel.chap?sel.chap+'장':'전반·부록'} · 잇는 선 ${ins.length}</div>`
-   /* 🏭 사례는 회사가 아니라 **사람이 겪은 일**로 연다 (2026-12-07).
-      `gist` 는 원고가 그 사례를 말한 대목에서 길어 올린 한 줄이고, `who` 는 그 사람이다.
-      ⚠️ 카드만 아는 이름을 원고가 부른 것처럼 보이면 안 된다 — `whoIn` 이 그 문지기다. */
-   +(sel.who?`<div class="m" style="margin-top:11px">주인공 — <b style="color:var(--ink)">${sel.who}</b>`
-       +(sel.whoIn?' <span style="color:var(--dyn)">원고가 부른다</span>'
-                  :' <span style="color:#e8b84b">카드만 안다</span> — 원고는 이 이름을 안 부른다')+`</div>`:'')
-   +(sel.gist?`<p style="margin:7px 0 0;color:var(--ink)">${sel.gist}</p>`:'')
-   +((sel.feel||sel.out||sel.metric)?`<div class="m" style="margin-top:7px">`
-       +[sel.feel?`감정 <b style="color:var(--epi)">${sel.feel}</b>`:'',
-         sel.out?`결말 ${sel.out}`:'', sel.metric?sel.metric:''].filter(Boolean).join(' · ')+`</div>`:'')
-   +(sel.friction?`<p style="margin:9px 0 0">마찰 — ${sel.friction}</p>`:'')
-   /* 🫀 겪은 일의 속 — **핵심갈등 하나 · 양가감정 둘.** 장의 세 원소(경험·지식·사례)를
-      꿰는 실이 감정이고, 그 실이 다음 장 행동을 자연스럽게 만든다(gcb #186).
-      ⚠️ 글자는 일화 frontmatter `마찰:`·`양가감정:` 이 쥔다 — 여기서 짓지 않는다.
-      갈등은 얹힘 앞 토막으로 보이고, 날짜 붙은 얹힘은 그 아래에 그대로 펼친다. */
-   +(sel.conf?`<div class="m" style="margin-top:11px">핵심갈등 — 둘 다 맞다</div>
-       <p style="margin:2px 0 0;color:var(--ink)">${sel.conf}</p>`
-       +(sel.more?`<div class="m" style="margin-top:4px">그 뒤 얹힌 것 — ${sel.more}</div>`:''):'')
-   +(sel.amb?`<div class="m" style="margin-top:9px">양가감정 — 한 사건에 선 두 입</div>
-       <ul>`+sel.amb.map(a=>`<li><b style="color:var(--epi)">${a[0]}</b> — ${a[1]}</li>`).join('')
-       +`</ul>`:'')
-   /* 📎 그 이름을 세운 글 — 지식 점 열셋이 전부 이름뿐이라 읽는 이가 갈 데가 없었다.
-      주소는 명부 칸의 `(에세이 NN)` 이 집은 공개면 파일이다 — 여기서 짓지 않는다. */
-   +(sel.essay?`<div class="m" style="margin-top:11px">이 이름을 세운 글 — 에세이 ${sel.essayNo}</div>
-       <p style="margin:2px 0 0"><a href="${sel.essayUrl}" target="_blank" rel="noopener"
-         style="color:var(--dyn)">${sel.essay}</a></p>`:'')
-   +`<div class="m" style="margin-top:7px">자리 — ${POSNM[sel.pos]||"—"}</div>`
-   /* 🗣️ 띠 밖 입 — 띠는 다·세·세다 셋뿐인데 원고가 입을 준 화자는 **열**이다.
-      안 적으면 지도가 「이 장의 입은 둘뿐」이라 말하는 꼴이 된다(2026-12-07 실측 62블록). */
-   +(sel.voice?`<div class="m" style="margin-top:9px">띠 밖 입 — 이 장에서만 말한다</div>
-       <p style="margin:2px 0 0;color:var(--ink)">`
-       +Object.entries(sel.voice).map(([k,v])=>`${k} <b>${v}</b>`).join(' · ')+`</p>`:'')
+   /* 🏭 사례는 회사가 아니라 **사람이 겪은 일**로 연다 (2026-12-07). */
+   +(sel.gist?`<p class="lead">${md(sel.gist)}</p>`:'')
+   + kvRows([
+       ["주인공", sel.who ? `<b style="color:var(--ink)">${sel.who}</b>`
+           + (sel.whoIn ? ' <span style="color:var(--dyn)">원고가 부른다</span>'
+                        : '<span class="why"><span style="color:#e8b84b">카드만 안다</span> — 원고는 이 이름을 안 부른다</span>') : ''],
+       [confNm, sel.conf ? md(sel.conf)
+           + (sel.more ? `<span class="why">그 뒤 얹힌 것 — ${sel.more}</span>` : '')
+           + (sel.layer!=="example" ? '<span class="why">둘 다 맞다</span>' : '') : ''],
+       ["마찰",   sel.friction ? md(sel.friction) : ''],
+       ["감정",   sel.feel ? `<b style="color:var(--epi)">${sel.feel}</b>` : ''],
+       ["결말",   sel.out || ''],
+     ])
+   /* 📏 잰 값은 거의 늘 다섯 사실이 「·」로 묶여 온다 — 그대로 두면 한 덩이 회색이다. */
+   +(sel.metric? secHd("잰 값") + factList(sel.metric) : '')
+   /* 🫀 겪은 일의 속 — **핵심갈등 하나 · 양가감정 둘.**
+      ⚠️ 글자는 일화 frontmatter `마찰:`·`양가감정:` 이 쥔다 — 여기서 짓지 않는다. */
+   +(sel.amb? secHd("양가감정 — 한 사건에 선 두 입")
+       +'<ul class="facts">'+sel.amb.map(a=>`<li><b style="color:var(--epi)">${a[0]}</b> — ${md(a[1])}</li>`).join('')+'</ul>' : '')
+   /* 📎 그 이름을 세운 글 — 주소는 명부 칸의 `(에세이 NN)` 이 집은 공개면 파일이다. */
+   +(sel.essay? secHd(`이 이름을 세운 글 — 에세이 ${sel.essayNo}`)
+       +`<p style="margin:0"><a href="${sel.essayUrl}" target="_blank" rel="noopener"
+          style="color:var(--dyn)">${sel.essay}</a></p>` : '')
+   /* 🗣️ 띠 밖 입 — 띠는 다·세·세다 셋뿐인데 원고가 입을 준 화자는 **열**이다. */
+   +(sel.voice? secHd("띠 밖 입 — 이 장에서만 말한다")
+       + tagList(Object.entries(sel.voice).map(([k,v])=>`${k} <b style="color:var(--ink)">${v}</b>`)) : '')
    +(()=>{   // 재료는 장이 여럿일 수 있다 — **선마다** 한 줄로 낸다. 점에 문 하나를 달면 거짓말이 된다.
       const outs=(sel.layer==="chapter"? (sel.rd?[{rd:sel.rd,lab:"이 장"}]:[])
         : (EDGEOF[sel.id]||[]).filter(e=>e.rd).map(e=>{const c=edgeChap(e);
             return {rd:e.rd, lab:c?c.label:"원고"};})
-            // 🔗 2026-12-11 — 구절을 쥔 선을 **위로** 올린다. 자장이 「4 시계」를 눌렀더니 장 머리로만
-            //   갔는데, 그건 버그가 아니라 그 선이 원고에 이름이 없는 **신고 선**이라서다.
-            //   고칠 것은 자리가 아니라 **버튼의 생김새**다 — 누르기 전에 어디로 가는지 보이게 한다.
+            // 🔗 2026-12-11 — 구절을 쥔 선을 **위로** 올린다. 「4 시계」가 장 머리로만 갔던 것은
+            //   버그가 아니라 그 선이 원고에 이름이 없는 **신고 선**이라서다 — 생김새로 가른다.
             .sort((x,y)=>(y.rd.indexOf("|")>=0&&y.rd.split("|")[1]?1:0)-(x.rd.indexOf("|")>=0&&x.rd.split("|")[1]?1:0)));
-      if(!outs.length) return `<div class="m" style="margin-top:11px">원고로 가는 선이 없다</div>`;
-      return `<div class="m" style="margin-top:11px">원고에서 보기 — 선 ${outs.length}</div>`
+      if(!outs.length) return secHd("원고로 가는 선이 없다");
+      return secHd(`원고에서 보기 — 선 ${outs.length}`)
         + outs.map(o=>{const i=o.rd.indexOf("|"), qq=i<0?"":o.rd.slice(i+1), f=i<0?o.rd:o.rd.slice(0,i);
-          return `<p style="margin:6px 0 0"><a href="reader.html?file=${encodeURIComponent(f)}${qq?"&q="+encodeURIComponent(qq):""}"
+          return `<p style="margin:0 0 9px"><a href="reader.html?file=${encodeURIComponent(f)}${qq?"&q="+encodeURIComponent(qq):""}"
             target="_blank" rel="noopener" title="${qq?'원고의 그 줄로 간다':'원고가 이 이름을 안 부른다 — 장 머리로 간다'}"
-            style="display:inline-block;padding:4px 10px;border:1px ${qq?'solid var(--ink3)':'dashed var(--ink3)'};
+            style="display:inline-block;padding:5px 12px;border:1px ${qq?'solid var(--ink3)':'dashed var(--ink3)'};
             border-radius:7px;color:${qq?'var(--dyn)':'var(--dim,#8a8a94)'};text-decoration:none;font-weight:${qq?600:400};
             opacity:${qq?1:.72}">${o.lab} ${qq?'→':'· 장 머리'}</a>`
-          +`<span class="m" style="display:block;margin-top:3px">${qq?'잰 선 · 「'+qq.slice(0,32)+'」'
+          +`<span class="m" style="display:block;margin-top:4px">${qq?'잰 선 · 「'+qq.slice(0,32)+'」'
              :(sel.layer==="chapter"?'장 머리로 간다'
              :'<b style="color:#e8b84b">신고 선</b> — 원고가 이 이름을 안 부른다. '
               +(sel.why?'이 책이 적어 둔 것은 이 한 줄뿐이다 — 「'+sel.why.slice(0,46)+'」':'까닭이 안 적혀 있다.'))}</span></p>`;}).join('');
     })()
    + BAND.map(b=>{const a=g(b.k); return a.length
-       ?`<div class="m" style="margin-top:9px">${b.nm} ${a.length}</div><ul>${a.map(x=>`<li>${SHORT(x).slice(0,28)}</li>`).join('')}</ul>`:''}).join('');
+       ? secHd(`${b.nm} ${a.length}`) + tagList(a.map(x=>SHORT(x).slice(0,28))) : ''}).join('')
+   /* 「자리」는 읽는 이에게 주는 뜻이 아니라 **내가 어떻게 앉혔나**의 기록이라 맨 아래로 내린다. */
+   +`<div class="foot">자리 — ${POSNM[sel.pos]||"—"}</div>`;
   card.classList.add('on');
 }
 card.addEventListener('click',e=>{ if(e.target.closest('.x')) closeCard(); });
