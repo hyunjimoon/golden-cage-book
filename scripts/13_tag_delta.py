@@ -124,11 +124,27 @@ ca, cb, na, nb = half(EA, CAGE), half(EB, CAGE), half(EA, NEST), half(EB, NEST)
 
 # ══ 머리
 o.append(t(LX, 52, "두 판을 한 자 위에 놓았다", 34, INK, bold=True))
-o.append(t(LX, 82, f"{OLD_TAG[-5:]}  →  {NEW_TAG[-5:]}   ·   열하루 사이", 17, HI))
-o.append(t(LX, 116, f"대사가 {ta/1e4:.0f}만 자에서 {tb/1e4:.0f}만 자로 두 배 늘었는데, "
-                    f"감정 밀도는 {da:.1f} → {db_:.1f}, 조금 내려갔을 뿐이다.", 17, INK, op=.8))
-o.append(t(LX, 142, f"그 사이 앞 넷(1–4장)과 뒤 넷(6–9장)이 자리를 바꿨다 — "
-                    f"앞 {ca:.1f}→{cb:.1f} 묽어지고, 뒤 {na:.1f}→{nb:.1f} 진해졌다.", 17, HI, op=.95))
+# ── 머리 석 줄도 **세어서 짓는다** (2026-12-12) ───────────────────────────
+#   「열하루 사이」·「두 배 늘었는데」·「앞은 묽어지고 뒤는 진해졌다」가 글자로 박혀 있었다.
+#   셋 다 11-22↔12-03 의 이야기다. 12-03↔12-12 은 **아흐레**고 대사는 **×1.0** 이고
+#   앞뒤가 **둘 다 안 움직였다** — 박아 두면 판이 바뀔 때마다 거짓이 된다.
+_dd = re.findall(r"(\d{4})-(\d{2})-(\d{2})", OLD_TAG + " " + NEW_TAG)
+_span = ((datetime.date(*map(int, _dd[1])) - datetime.date(*map(int, _dd[0]))).days
+         if len(_dd) == 2 else None)
+_KO = {1:"하루",2:"이틀",3:"사흘",4:"나흘",5:"닷새",6:"엿새",7:"이레",8:"여드레",
+       9:"아흐레",10:"열흘",11:"열하루",12:"열이틀",13:"열사흘",14:"보름"}
+o.append(t(LX, 82, f"{OLD_TAG[-5:]}  →  {NEW_TAG[-5:]}   ·   "
+                   f"{_KO.get(_span, f'{_span}일') if _span else '두 판'} 사이", 17, HI))
+_bl = sum(EB[c]["body"] for c in CH if EB[c]["body"]) / max(
+      1, sum(EA[c]["body"] for c in CH if EA[c]["body"]))
+o.append(t(LX, 116, f"대사가 {ta/1e4:.1f}만 자에서 {tb/1e4:.1f}만 자로 ×{_bl:.1f}, "
+                    f"감정 밀도는 {da:.1f} → {db_:.1f}"
+                    f"{' 올랐다' if db_ > da + .05 else ' 내렸다' if db_ < da - .05 else ' 그대로다'}.",
+           17, INK, op=.8))
+_mv = lambda x, y, u, d, f: f if abs(y - x) < .05 else (u if y > x else d)
+o.append(t(LX, 142, f"앞 넷(1–4장) {ca:.1f}→{cb:.1f} {_mv(ca,cb,'진해지고','묽어지고','그대로고')}, "
+                    f"뒤 넷(6–9장) {na:.1f}→{nb:.1f} {_mv(na,nb,'진해졌다','묽어졌다','그대로다')}.",
+           17, HI, op=.95))
 o.append(dot(W - 196, 110, 7, BG, INK, 2));  o.append(t(W - 182, 115, OD, 15, INK, op=.6))
 o.append(dot(W - 142, 110, 7.5, INK, INK));  o.append(t(W - 128, 115, ND, 15, INK, op=.6))
 
@@ -240,13 +256,27 @@ def _erow(c):
         return f"| {NAME[int(c)]} | — | {b:.1f} | **이 판에 처음 선다** |"
     return f"| {NAME[int(c)]} | {a:.1f} | {b:.1f} | ×{EB[c]['body']/EA[c]['body']:.1f} |"
 erows = "\n".join(_erow(c) for c in CH)
+
+# ── 머리 문장은 **세어서 짓는다** (2026-12-12) ─────────────────────────────
+# 🐛 전에는 「대사가 두 배로 늘었는데 … 조금 내려갔을 뿐입니다 · 앞은 묽어지고 뒤는 진해졌다」가
+#    f-string 에 **글자로 박혀** 있었다. 그 셋은 11-22↔12-03 의 이야기였고, 12-03↔12-12 에는
+#    셋 다 거짓이다 — 대사는 ×1.0 이고(안 늘었다) 밀도는 2.0➔2.1 로 **올랐고** 앞뒤가 둘 다
+#    안 움직였다. 수는 자가 내는데 **뜻은 사람이 박아 둔** 꼴이라, 판이 바뀌어도 같은 말을 했다.
+#    자가 못 세는 것을 적으면 그 줄은 다음 판에서 반드시 거짓이 된다.
+def _move(x, y, up, down, flat="그대로입니다", eps=0.05):
+    return flat if abs(y - x) < eps else (up if y > x else down)
+_blen = sum(EB[c]["body"] for c in CH if EB[c]["body"]) / max(
+         1, sum(EA[c]["body"] for c in CH if EA[c]["body"]))
+_lede = (
+    f"**대사 길이는 ×{_blen:.1f}, 감정 밀도는 {da:.1f} → {db_:.1f}"
+    f"{'로 올랐습니다' if db_ > da + .05 else '로 내렸습니다' if db_ < da - .05 else ', 그대로입니다'}.** "
+    f"앞 넷(1\\~4장)은 {ca:.1f} → {cb:.1f}로 {_move(ca, cb, '진해졌고', '묽어졌고', '그대로고')}, "
+    f"뒤 넷(6\\~9장)은 {na:.1f} → {nb:.1f}로 {_move(na, nb, '진해졌습니다', '묽어졌습니다')}.")
 open(OUT_MD, "w", encoding="utf-8").write(f"""## 두 판을 한 자 위에 놓았다
 
 ![{OLD_TAG} ↔ {NEW_TAG}]({IMG_URL})
 
-**대사가 두 배로 늘었는데 감정 밀도는 {da:.1f} → {db_:.1f}, 조금 내려갔을 뿐입니다.** \
-그 사이 앞 넷과 뒤 넷이 자리를 바꿨습니다 — 앞(1\\~4장) {ca:.1f} → {cb:.1f}로 묽어지고, \
-뒤(6\\~9장) {na:.1f} → {nb:.1f}로 진해졌습니다.
+{_lede}
 그리고 **거울짝 다섯 중 {SET[narrowed]} 좁아졌습니다** — 짝지은 두 장이 서로 닮아 가는 중입니다.
 
 ### 거울짝 — 짝지은 두 장이 서로 얼마나 먼가
@@ -271,7 +301,8 @@ open(OUT_MD, "w", encoding="utf-8").write(f"""## 두 판을 한 자 위에 놓�
 자 위에 있어야 하므로, **스무 장을 한 번에 통째로** 넣어 쟀습니다.
 
 **감정 자는 씨앗이 고정이라 그 함정이 없습니다.** 대신 분모가 필요합니다. 적중 수만 보면
-{ha}건에서 {th}건으로 늘었지만 대사도 두 배로 늘었으므로, 1,000자당으로 봐야 뜻이 섭니다.
+{ha}건에서 {th}건입니다. 같은 사이 대사 길이가 ×{_blen:.1f} 이므로, 적중 수가 아니라
+1,000자당으로 봐야 뜻이 섭니다.
 
 {DREW} 잰 것 · 두 태그의 공개 `chapters/` · 자 = `scripts/yaseong_core.py` ·
 `scripts/09_rotor_stator.py` · 그린 것 = `scripts/13_tag_delta.py`
