@@ -9,6 +9,12 @@
  --l1:#D9B25C; --spine:#EDE7DA; --l2:#A78BF0; --god:#6FA8DC; --epi:#E8776B; --dyn:#FFB259;
   --case:#5FBFA0;
  --p16:#5B8CFF; --p27:#A277E8; --p38:#FF6252; --p49:#35C46A; --p510:#FFD53A;
+ /* 🎨 층 사다리 — **중립**이다 (2026-12-11). 전엔 층도 색, 짝도 색이라 둘이 싸웠다:
+    짝색과 층색의 ΔE 가 2↔7↔지식 10.5 · 1↔6↔간접경험 20.3 · 3↔8↔직접경험 21.3 ·
+    4↔9↔사례 34.8 — 넷이 **대각으로 정확히 맞부딪혔다**(10 아래면 같은 색으로 읽힌다).
+    층은 이미 **자리**가 말한다(가로줄 넷). 그래서 색에서 내리고 짝에게 색을 몰아준다.
+    밝기만 남긴 사다리라 이웃끼리 ΔE 11~12 로 갈리고, 가장 가까운 짝색과는 62 이상이다. */
+ --ly1:#D9D2C1; --ly2:#BAB3A1; --ly3:#9A9381; --ly4:#847D6A;
  --scene:#D9B25C; --summary:#4d7f92; --fail:#E8776B;
  --serif:"Gowun Batang",'Apple SD Gothic Neo',serif;
  --sans:"IBM Plex Sans KR",'Apple SD Gothic Neo',system-ui,sans-serif;
@@ -259,13 +265,13 @@ const CSS=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim
    가로로 포개면 라벨이 서로를 덮어서 결국 범례로 밀려난다. */
 const BAND=[
  {k:"chapter",nm:"장",      sub:"열 방",     y:.22, c:"--spine", rowh:0},
- {k:"knowledge",nm:"지식",     sub:"🍇 궁리한 것", y:.46, c:"--l2",    rowh:20},
- {k:"second_hand",    nm:"간접경험", sub:"📜 읽은 책",  y:.72, c:"--god",   rowh:20},
- {k:"first_hand",nm:"직접경험", sub:"🎞️ 겪은 일",  y:.78, c:"--epi",   rowh:19},
+ {k:"knowledge",nm:"지식",     sub:"🍇 궁리한 것", y:.46, c:"--ly1",   rowh:20},
+ {k:"second_hand",    nm:"간접경험", sub:"📜 읽은 책",  y:.72, c:"--ly2",   rowh:20},
+ {k:"first_hand",nm:"직접경험", sub:"🎞️ 겪은 일",  y:.78, c:"--ly3",   rowh:19},
  /* 🏭 사례 — 원고의 §3 이 쥔 이름. 층이 없어 지도에 안 보이던 자리다(2026-11-27).
     열일곱 **전부 원고에 글자째 있다** — 신고가 아니라 실측이라 전부 꽉 찬 점이다.
     5·10 장은 마디면이라 0 이고, 그 빈칸은 결손이 아니라 산출물이다. */
- {k:"example",   nm:"사례",    sub:"🏭 원고가 쥔 이름", y:.93, c:"--case", rowh:17}];
+ {k:"example",   nm:"사례",    sub:"🏭 원고가 쥔 이름", y:.93, c:"--ly4",  rowh:17}];
 const BY={}; BAND.forEach((b,i)=>BY[b.k]={...b,i});
 /* 📏 원고가 이름을 부르나 — 이 지도의 덮개는 frontmatter 의 `chapter` 로 장을 덮으므로,
    「3·5·7장」이라 적어 두기만 하면 원고가 한 번도 안 불러도 점이 산다. 그래서 따로 잰다.
