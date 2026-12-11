@@ -11,6 +11,7 @@
     <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6a6355"/></marker>
   </defs>
   <rect x="953" y="0" width="7" height="440" fill="#491786"/>
+  <rect x="953" y="0" width="7" height="440" fill="#491786"/>
   <path d="M 108 176 C 118 196, 192 196, 202 176" stroke="#491786" fill="none" stroke-width="1.6"/>
   <path d="M 108 176 C 104 168, 108 162, 114 164" stroke-width="1.2" stroke="#491786" fill="none"/>
   <path d="M 202 176 C 206 168, 202 162, 196 164" stroke-width="1.2" stroke="#491786" fill="none"/>
@@ -27,6 +28,7 @@
   <circle cx="576" cy="150" r="4.5" fill="#491786"/>
   <path d="M 488 192 L 566 155" fill="none" stroke="#491786" stroke-width="2.4" marker-end="url(#ag)"/>
   <circle cx="640" cy="119" r="4.5" fill="none" stroke="#491786" stroke-width="1.4"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <g transform="translate(2,-2)">
     <circle cx="516" cy="302" r="12" fill="none" stroke="#491786" stroke-width="1.2" transform="translate(2,-2)"/>
@@ -61,5 +63,5 @@
   <text x="432" y="180" font-size="14" fill="#491786" font-weight="700">간격 = 빚</text>
   <text x="500" y="212" font-size="14" fill="#2b2620">Tesla — 벌어서 잘게</text>
   <text x="652" y="132" font-size="14" fill="#2b2620">ASML — 20년</text>
-  <text x="930" y="220" font-size="14" fill="#491786" text-anchor="middle" font-weight="700" transform="rotate(90,930,220)" letter-spacing="1">2 ↔ 7 · 한 점 ↔ 분포 · 데모는 돌았다</text>
+  <text x="930" y="220" font-size="14" fill="#491786" text-anchor="middle" font-weight="700" transform="rotate(90,930,220)" letter-spacing="1">2 ↔ 7 · 한 점 ↔ 세 점 · 데모는 돌았다</text>
 </svg>
