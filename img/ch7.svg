@@ -3,12 +3,14 @@
     text { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; }
   </style>
   <rect width="960" height="440" fill="#FBF8F0"/>
+  <rect x="5" y="5" width="950" height="430" fill="none" stroke="#491786" stroke-width="2.5"/>
   <!-- 척추 — 짝색. 새장은 왼쪽, 둥지는 오른쪽 (중심을 지나 뒤집은 자리) -->
   <rect x="953" y="0" width="7" height="440" fill="#491786"/>
   <defs>
     <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#491786"/></marker>
     <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6a6355"/></marker>
   </defs>
+  <rect x="953" y="0" width="7" height="440" fill="#491786"/>
   <path d="M 108 176 C 118 196, 192 196, 202 176" stroke="#491786" fill="none" stroke-width="1.6"/>
   <path d="M 108 176 C 104 168, 108 162, 114 164" stroke-width="1.2" stroke="#491786" fill="none"/>
   <path d="M 202 176 C 206 168, 202 162, 196 164" stroke-width="1.2" stroke="#491786" fill="none"/>
@@ -25,10 +27,11 @@
   <circle cx="576" cy="150" r="4.5" fill="#491786"/>
   <path d="M 488 192 L 566 155" fill="none" stroke="#491786" stroke-width="2.4" marker-end="url(#ag)"/>
   <circle cx="640" cy="119" r="4.5" fill="none" stroke="#491786" stroke-width="1.4"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <g transform="translate(2,-2)">
-    <circle cx="516" cy="302" r="12" fill="none" stroke="#491786" stroke-width="1.2"/>
-    <path d="M 503 306 C 466 312, 442 316, 432 322" fill="none" stroke="#6a6355" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#agy)"/>
-    <path d="M 529 306 C 566 312, 590 316, 600 322" fill="none" stroke="#491786" stroke-width="2.2" marker-end="url(#ag)"/>
+    <circle cx="516" cy="302" r="12" fill="none" stroke="#491786" stroke-width="1.2" transform="translate(2,-2)"/>
+    <path d="M 503 306 C 466 312, 442 316, 432 322" fill="none" stroke="#6a6355" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#agy)" transform="translate(2,-2)"/>
+    <path d="M 529 306 C 566 312, 590 316, 600 322" fill="none" stroke="#491786" stroke-width="2.2" marker-end="url(#ag)" transform="translate(2,-2)"/>
   </g>
   <!-- 왼 기둥 받침 — 창살 위에 글자가 뜨지 않게. 열 판 같은 자리 -->
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
