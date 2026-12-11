@@ -717,6 +717,27 @@
         right: -100%;
       }
     }
+
+    /* 🔗 줄 주소 — 깃헙 코드의 줄번호와 같은 자리, 같은 손놀림 */
+    #content [data-line] { position: relative; }
+    #content .ln {
+      position: absolute; left: -2.9em; top: .15em; width: 2.4em;
+      text-align: right; font-size: .72em; line-height: 1.7;
+      color: var(--dim, #7c7c86); opacity: 0; text-decoration: none;
+      font-variant-numeric: tabular-nums; user-select: none; transition: opacity .12s;
+    }
+    #content [data-line]:hover > .ln { opacity: .55; }
+    #content .ln:hover { opacity: 1 !important; color: var(--accent, #c5a55a); }
+    #content .lnhit { background: color-mix(in srgb, var(--accent, #c5a55a) 13%, transparent); border-radius: 3px; }
+    #content .lnhit > .ln { opacity: 1; color: var(--accent, #c5a55a); }
+    @media (max-width: 760px) { #content .ln { display: none; } }
+    #lntoast {
+      position: fixed; left: 50%; bottom: 2.2em; transform: translateX(-50%) translateY(.6em);
+      background: #1b1b20; color: #eaeaf0; border: 1px solid #33333c; border-radius: 6px;
+      padding: .5em .9em; font-size: .82em; opacity: 0; pointer-events: none;
+      transition: opacity .18s, transform .18s; z-index: 99;
+    }
+    #lntoast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
@@ -826,11 +847,63 @@
             const mk = document.createElement('mark'); mk.className = 'qhit';
             range.surroundContents(mk);
             mk.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            // 🔗 구절로 찾아왔어도 **줄 주소**를 남긴다 — 링크는 구절로 걸고(안 늙는다) 주소는 줄로 보인다
+            const _blk = mk.closest('[data-line]');
+            if (_blk) { try { history.replaceState(null, '', location.pathname + location.search + '#L' + _blk.dataset.line); } catch (e) {} }
           } catch (e) { if (node.parentElement) node.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
           return;   // 첫 일치만
         }
       }
       // 일치 구절 없음 → 장 맨 위 유지(이미 scrollTo(0,0))
+    }
+
+    // 🔗 2026-12-11 — 줄마다 주소 (깃헙 코드처럼)
+    //   왜 이 꼴인가 — 「맨 줄번호는 한 숨 안에서만 산다」. 그래서 **링크는 구절(q=)로 걸고**
+    //   줄 번호는 **보여 주기와 되돌아오기**에만 쓴다. 원고가 바뀌어도 q= 는 살아 있고,
+    //   #L 은 그 순간의 자리를 가리킬 뿐이다. 둘을 같이 주는 것이 핵심이다.
+    function wireLines() {
+      const content = document.getElementById('content');
+      if (!content) return;
+      content.querySelectorAll('[data-line]').forEach(el => {
+        const n = el.dataset.line;
+        if (!n || el.querySelector(':scope > .ln')) return;
+        el.id = 'L' + n;
+        const a = document.createElement('a');
+        a.className = 'ln'; a.href = '#L' + n; a.textContent = n;
+        a.title = '이 줄의 주소를 복사한다';
+        a.addEventListener('click', ev => {
+          ev.preventDefault();
+          const url = location.origin + location.pathname + location.search + '#L' + n;
+          try { history.replaceState(null, '', '#L' + n); } catch (e) {}
+          markLine(el);
+          if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('주소를 복사했다 — ' + n + '줄'), () => toast('주소 — ' + n + '줄'));
+          else toast('주소 — ' + n + '줄');
+        });
+        el.prepend(a);
+      });
+      gotoHashLine();
+    }
+    function markLine(el) {
+      document.querySelectorAll('.lnhit').forEach(x => x.classList.remove('lnhit'));
+      el.classList.add('lnhit');
+    }
+    function gotoHashLine() {
+      const m = (location.hash || '').match(/^#L(\d+)(?:-L?(\d+))?$/);
+      if (!m) return;
+      const a = parseInt(m[1]), b = m[2] ? parseInt(m[2]) : a;
+      let first = null;
+      document.querySelectorAll('#content [data-line]').forEach(el => {
+        const n = parseInt(el.dataset.line);
+        if (n >= a && n <= b) { el.classList.add('lnhit'); if (!first) first = el; }
+      });
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    window.addEventListener('hashchange', gotoHashLine);
+    function toast(msg) {
+      let el = document.getElementById('lntoast');
+      if (!el) { el = document.createElement('div'); el.id = 'lntoast'; document.body.appendChild(el); }
+      el.textContent = msg; el.classList.add('on');
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1800);
     }
 
     // apply chapter color as accent
@@ -1026,6 +1099,8 @@
       md = md.split(DOLLAR_MASK).join('$');
 
       let lines = md.split('\n'), html = '', inCode = false, inTable = false, inBQ = false, tRows = [], codeLines = [];
+      // 🔗 2026-12-11 — 깃헙처럼 줄마다 주소를 준다. 표·코드·인용은 여러 줄이라 **여는 줄**을 적어 둔다.
+      let bStart = 1;
       let lastWho = null;  // 같은 입이 이어지는지
       let currentLevel = 3;
       for (let i = 0; i < lines.length; i++) {
@@ -1045,26 +1120,27 @@
           if (inCode) {
             let codeContent = codeLines.join('\n').replace(/</g, '&lt;');
             let codeLevel = hasLevelComments ? currentLevel : 1;
-            html += `<div class="flesh-item" data-level="${codeLevel}"><pre><code>${codeContent}</code></pre></div>`;
+            html += `<div class="flesh-item" data-level="${codeLevel}" data-line="${bStart}"><pre><code>${codeContent}</code></pre></div>`;
             inCode = false;
           } else {
-            codeLines = [];
+            codeLines = []; bStart = i + 1;
             inCode = true;
           }
           continue;
         }
         if (inCode) { codeLines.push(L); continue; }
-        if (L.trim().startsWith('|')) { if (!inTable) { inTable = true; tRows = []; } if (L.trim().replace(/[|:\-\s]/g, '').length > 0) tRows.push(L); continue; }
+        if (L.trim().startsWith('|')) { if (!inTable) { inTable = true; bStart = i + 1; tRows = []; } if (L.trim().replace(/[|:\-\s]/g, '').length > 0) tRows.push(L); continue; }
         else if (inTable) {
           let tableLevel = hasLevelComments ? currentLevel : 1;
-          html += `<div class="flesh-item" data-level="${tableLevel}">${tbl(tRows)}</div>`;
+          html += `<div class="flesh-item" data-level="${tableLevel}" data-line="${bStart}">${tbl(tRows)}</div>`;
           inTable = false; tRows = [];
         }
         if (L.trim().startsWith('>')) {
           let q = L.replace(/^>\s*/, '');
           if (!inBQ) {
+            bStart = i + 1;
             let bqLevel = hasLevelComments ? currentLevel : 2;
-            html += `<div class="flesh-item" data-level="${bqLevel}"><blockquote class="${bqKind(q)}">`;
+            html += `<div class="flesh-item" data-level="${bqLevel}" data-line="${bStart}"><blockquote class="${bqKind(q)}">`;
             inBQ = true;
           }
           html += inl(q) + '<br>';
@@ -1128,17 +1204,17 @@
             }
           }
         }
-        html += `<div class="flesh-item" data-level="${itemLevel}">${blockHtml}</div>`;
+        html += `<div class="flesh-item" data-level="${itemLevel}" data-line="${i + 1}">${blockHtml}</div>`;
       }
       if (inTable) {
         let tableLevel = hasLevelComments ? currentLevel : 1;
-        html += `<div class="flesh-item" data-level="${tableLevel}">${tbl(tRows)}</div>`;
+        html += `<div class="flesh-item" data-level="${tableLevel}" data-line="${bStart}">${tbl(tRows)}</div>`;
       }
       if (inBQ) html += '</blockquote></div>';
       if (inCode) {
         let codeContent = codeLines.join('\n').replace(/</g, '&lt;');
         let codeLevel = hasLevelComments ? currentLevel : 1;
-        html += `<div class="flesh-item" data-level="${codeLevel}"><pre><code>${codeContent}</code></pre></div>`;
+        html += `<div class="flesh-item" data-level="${codeLevel}" data-line="${bStart}"><pre><code>${codeContent}</code></pre></div>`;
       }
       return html;
     }
@@ -1280,6 +1356,7 @@
         renderKaTeXMath();
         inlineDiagrams();
         buildToc();
+        wireLines();
         jumpToQuery();
       })
       .catch((e) => {
@@ -1289,7 +1366,7 @@
         if (alt) {
           fetch(`${alt}?_=${Date.now()}`)
             .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-            .then(md => { document.getElementById('content').innerHTML = md2html(md); window.scrollTo(0, 0); renderKaTeXMath(); inlineDiagrams(); buildToc(); jumpToQuery(); })
+            .then(md => { document.getElementById('content').innerHTML = md2html(md); window.scrollTo(0, 0); renderKaTeXMath(); inlineDiagrams(); buildToc(); wireLines(); jumpToQuery(); })
             .catch(() => { document.getElementById('content').innerHTML = '<div class="loading">파일을 찾을 수 없습니다.</div>'; });
         } else {
           document.getElementById('content').innerHTML = '<div class="loading">파일을 찾을 수 없습니다.</div>';
