@@ -11,6 +11,7 @@
     <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6a6355"/></marker>
   </defs>
   <rect x="0" y="0" width="7" height="440" fill="#006610"/>
+  <rect x="0" y="0" width="7" height="440" fill="#006610"/>
   <circle cx="155" cy="152" r="46" stroke-width="2" stroke="#006610" fill="none"/>
   <circle cx="155" cy="152" r="2.5" stroke-width="2" stroke="#006610" fill="none"/>
   <line x1="155" y1="152" x2="155" y2="120" stroke-width="2" stroke="#006610" fill="none"/>
@@ -28,6 +29,7 @@
   <line x1="446" y1="222" x2="478" y2="222" stroke="#006610" stroke-width="1"/>
   <line x1="496" y1="216" x2="528" y2="216" stroke="#006610" stroke-width="1"/>
   <line x1="546" y1="210" x2="578" y2="210" stroke="#006610" stroke-width="1"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <g transform="translate(6,8)">
     <circle cx="512" cy="292" r="12" fill="none" stroke="#006610" stroke-width="1.2" transform="translate(6,8)"/>
@@ -64,5 +66,5 @@
   <text x="660" y="152" font-size="14" fill="#6a6355" text-anchor="middle">변이를 죽인다</text>
   <text x="460" y="250" font-size="14" fill="#006610" text-anchor="middle">↑ 가장 단단한 창살</text>
   <text x="502" y="352" font-size="14" fill="#6a6355" text-anchor="middle" font-weight="700">냉소 = 2장</text>
-  <text x="30" y="220" font-size="14" fill="#006610" text-anchor="middle" font-weight="700" transform="rotate(-90,30,220)" letter-spacing="1">4 ↔ 9 · 질서 ↔ 명명 · 눈금이 다르다</text>
+  <text x="30" y="220" font-size="14" fill="#006610" text-anchor="middle" font-weight="700" transform="rotate(-90,30,220)" letter-spacing="1">4 ↔ 9 · 폭파 ↔ 명명 · 눈금이 다르다</text>
 </svg>
