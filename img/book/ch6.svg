@@ -11,6 +11,7 @@
     <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6a6355"/></marker>
   </defs>
   <rect x="953" y="0" width="7" height="440" fill="#0026FB"/>
+  <rect x="953" y="0" width="7" height="440" fill="#0026FB"/>
   <path d="M 155 118 C 118 88, 96 122, 122 146 C 136 158, 150 152, 155 142 Z" stroke="#0026FB" fill="none" stroke-width="1.6"/>
   <path d="M 155 118 C 192 88, 214 122, 188 146 C 174 158, 160 152, 155 142 Z" stroke="#0026FB" fill="none" stroke-width="1.6"/>
   <path d="M 155 142 C 132 166, 128 190, 146 198 C 154 201, 155 190, 155 178 Z" stroke="#0026FB" fill="none" stroke-width="1.6"/>
@@ -23,6 +24,7 @@
   <line x1="500" y1="160" x2="456" y2="139" stroke="#0026FB" stroke-width="1.3"/>
   <line x1="532" y1="160" x2="586" y2="132" stroke="#0026FB" stroke-width="1.3"/>
   <line x1="516" y1="188" x2="516" y2="222" stroke="#0026FB" stroke-width="1.3"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <g transform="translate(2,0)">
     <circle cx="516" cy="300" r="12" fill="none" stroke="#0026FB" stroke-width="1.2" transform="translate(2,0)"/>
@@ -53,7 +55,7 @@
   <text x="496" y="206" font-size="14" fill="#0026FB" text-anchor="end" font-weight="700">★멈춤 = 자를 다시 건다</text>
   <text x="424" y="122" font-size="14" fill="#6a6355" text-anchor="middle">과거 · 성찰</text>
   <text x="612" y="122" font-size="14" fill="#6a6355" text-anchor="middle">미래 · 시뮬레이션</text>
-  <text x="612" y="158" font-size="14" fill="#0026FB" text-anchor="middle">비틂 · 믿음 → 실험</text>
+  <text x="612" y="158" font-size="14" fill="#0026FB" text-anchor="middle">믿음 → 실험</text>
   <text x="516" y="240" font-size="14" fill="#6a6355" text-anchor="middle">현재 · 반복</text>
-  <text x="930" y="220" font-size="14" fill="#0026FB" text-anchor="middle" font-weight="700" transform="rotate(90,930,220)" letter-spacing="1">1 ↔ 6 · 욕망 ↔ 실험 · 내가 1호 고객입니다</text>
+  <text x="930" y="220" font-size="14" fill="#0026FB" text-anchor="middle" font-weight="700" transform="rotate(90,930,220)" letter-spacing="1">1 ↔ 6 · 살인 줄 ↔ 옷인 줄 · 내가 1호 고객입니다</text>
 </svg>

@@ -11,6 +11,7 @@
     <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6a6355"/></marker>
   </defs>
   <rect x="0" y="0" width="7" height="440" fill="#0026FB"/>
+  <rect x="0" y="0" width="7" height="440" fill="#0026FB"/>
   <line x1="76"  y1="74" x2="76"  y2="359" stroke="#0026FB" stroke-width="6" opacity="0.16"/>
   <line x1="100" y1="74" x2="100" y2="359" stroke="#0026FB" stroke-width="6" opacity="0.16"/>
   <line x1="124" y1="74" x2="124" y2="359" stroke="#0026FB" stroke-width="6" opacity="0.16"/>
@@ -25,6 +26,7 @@
   <line x1="497" y1="114" x2="443" y2="209" stroke="#0026FB" stroke-width="1.2" marker-start="url(#ag)"/>
   <line x1="543" y1="114" x2="597" y2="209" stroke="#0026FB" stroke-width="1.2" marker-end="url(#ag)"/>
   <line x1="450" y1="235" x2="590" y2="235" stroke="#6a6355" stroke-width="1" stroke-dasharray="5,4"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <g transform="translate(-2,14)">
     <circle cx="520" cy="286" r="13" fill="none" stroke="#0026FB" stroke-width="1.2" transform="translate(-2,14)"/>
@@ -57,5 +59,5 @@
   <text x="440" y="166" font-size="14" fill="#2b2620" text-anchor="end">모방</text>
   <text x="600" y="166" font-size="14" fill="#2b2620">욕망 투사</text>
   <text x="520" y="230" font-size="14" fill="#6a6355" text-anchor="middle">"내가 원한다"</text>
-  <text x="30" y="220" font-size="14" fill="#0026FB" text-anchor="middle" font-weight="700" transform="rotate(-90,30,220)" letter-spacing="1">1 ↔ 6 · 욕망 ↔ 실험 · 내가 1호 고객입니다</text>
+  <text x="30" y="220" font-size="14" fill="#0026FB" text-anchor="middle" font-weight="700" transform="rotate(-90,30,220)" letter-spacing="1">1 ↔ 6 · 살인 줄 ↔ 옷인 줄 · 내가 1호 고객입니다</text>
 </svg>
