@@ -8,38 +8,44 @@ purpose: 창업가가 자기 삶을 소설로 짓는 법 — 한글의 세 자�
 
 # 부록 3 — 한글같은 삶소설: 내 삶을 소설로 짓는 법
 
-## 조각천 모음
+## 고치실천 모음
 
-아래 세 절은 **어떻게 조각내나**를 적는다. 그 법으로 실제로 잘라 둔 조각이 아래 표에 있다— 한 조각이 한 글이고, 「깔린 자리」가 그 조각이 본문에 닿은 모서리다.
+아래 세 절은 **어떻게 조각내나**를 적는다. 그 법으로 실제로 짜 둔 천이 아래 표에 있다— 한 편이 한 천이고, 「깔린 자리」가 그 천이 본문에 닿은 모서리다.
 
-<!-- 조각천:시작 -->
+살의 단위는 셋이다 — **고치**(쓴 글 한 편) · **실**(그 글이 끊긴 토막) · **천**(실을 짜 만든 한 편). 걸음마다 단위가 하나고, 이 부록은 셋째 걸음의 장부다.
 
-![고치 935편 → 실 462올 → 천 23조각 → 받침 10조각, 그리고 그 10조각이 열 장에 닿은 15자리](../img/book/patchwork_spine.png)
+<!-- 고치실천:시작 -->
 
-**고치 → 실 → 천.** 걸음마다 단위가 하나고, 이 부록은 셋째 걸음(천)의 장부다. 고치·실 두 수는 저장소 밖에서 센 것이다 — [2026-12-03 실측 →](https://github.com/hyunjimoon/golden-cage-book/issues/155#issuecomment-7371803432).
+![고치 990편 → 실 2074 → 천 24편 → 받침 10편, 그리고 그 10편이 열 장에 닿은 15자리](../img/book/patchwork_spine.png)
 
-**받친 것 10 / 23 · 닿은 자리 15.** 이 표는 「좋은 글인가」를 안 묻는다 — **「이 책을 받치는가」만 묻는다.** 열 장 전부에 하나씩은 닿았으나 **5/10 장이 아직 한 조각뿐이다.**
-<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;margin:.5rem 0 1rem;border:1px solid currentColor"><div style="width:43%;background:currentColor;opacity:.75"></div><div style="width:57%;background:transparent"></div></div>
+**고치 → 실 → 천.** 걸음마다 단위가 하나고, 이 부록은 셋째 걸음(천)의 장부다. 고치·실 두 수는 저장소 밖에서 센 것이다 — [2026-12-11 실측 →](https://github.com/hyunjimoon/golden-cage-book/issues/155#issuecomment-7371803432).
+
+**받친 것 10 / 24 · 닿은 자리 15.** 이 표는 「좋은 글인가」를 안 묻는다 — **「이 책을 받치는가」만 묻는다.** 열 장 전부에 하나씩은 닿았으나 **6/10 장이 아직 한 편뿐이다.**
+<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;margin:.5rem 0 1rem;border:1px solid currentColor"><div style="width:42%;background:currentColor;opacity:.75"></div><div style="width:58%;background:transparent"></div></div>
+⚠️ **원고가 가리키는 자리와 글이 선언한 자리가 어긋난다** — 깔렸는데 글이 제 자리를 모르는 것 **4편**(50 · 52 · 55 · 63) · 글만 가리키고 원고엔 없는 것 **2편**(53 · 64) · 서로 **다른 장**을 가리키는 것 **1편**(39). 받침 수는 **원고 쪽만** 센다 — 글의 선언은 받침이 아니라 **빚**이다.
+
 #### 받쳤다 — 10편
 
-| 조각 | 글 | 깔린 자리 |
+<b>찬 점</b>은 원고가 가리키는 자리, <b>빈 점</b>은 글이 제 머리에 적은 자리다.
+
+| 천 | 글 | 깔린 자리 |
 |:--:|:--|:--|
 | **32** | [기억나는 변화는 실패한 변화였다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/32_remembered_change) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>4 시계</span> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>9 까마귀</span> |
-| **33** | [편향 0은 위선이다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/33_zero_bias) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#FF6F63"></i>3 스테인굴레스</span> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#FF6F63"></i>8 안개</span> |
-| **39** | [왜 세 명이어야 하나](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/39_why_three) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>5 101₂호</span> |
+| **33** | [편향 0은 위선이다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/33_zero_bias) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#FF6F63"></i>3 색유리</span> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#FF6F63"></i>8 안개</span> |
+| **39** | [왜 세 명이어야 하나](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/39_why_three) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>5 101₂호</span> <b>⚠ 글은 <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;border:1.5px solid #B9C2CE;background:transparent"></i>5 101₂호</span> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;border:1.5px solid #B9C2CE;background:transparent"></i>10 101₃호</span> 라 적었다</b> |
 | **45** | [안 하는 것도 하는 것](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/45_inaction_is_action) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#A882E8"></i>2 망원경</span> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#A882E8"></i>7 튤립구근</span> |
 | **49** | [꿈꾸는 자만이 믿게 된다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/49_dreamer_believes) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#6A86FF"></i>1 거울</span> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#6A86FF"></i>6 나비</span> |
-| **52** | [코비치는 스타인벡에게 일곱이었다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/52_covici_was_seven) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>9 까마귀</span> |
+| **50** | [리어왕은 별을 모른다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/50_lear_knows_no_star) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>9 까마귀</span> <b>⚠ 글이 제 자리를 안 적었다</b> |
+| **52** | [코비치는 스타인벡에게 일곱이었다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/52_covici_was_seven) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>9 까마귀</span> <b>⚠ 글이 제 자리를 안 적었다</b> |
 | **54** | [약속의 크기는 부품 수가 정한다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/54_promise_size) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#A882E8"></i>2 망원경</span> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#A882E8"></i>7 튤립구근</span> |
-| **55** | [외치는 혁신 — 과거 고통을 미래 연료로](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/55_pain_as_fuel) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>10 101₃호</span> |
-| **56** | [사랑해야 유연해진다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/56_loving_makes_flexible) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>10 101₃호</span> |
-| **63** | [돌아오는 손](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/63_returning_hand) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#6A86FF"></i>6 나비</span> |
+| **55** | [외치는 혁신 — 과거 고통을 미래 연료로](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/55_pain_as_fuel) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>10 101₃호</span> <b>⚠ 글이 제 자리를 안 적었다</b> |
+| **63** | [돌아오는 손](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/63_returning_hand) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#6A86FF"></i>6 나비</span> <b>⚠ 글이 제 자리를 안 적었다</b> |
 
-#### 아직 못 받쳤다 — 13편
+#### 아직 못 받쳤다 — 14편
 
 받칠 대사를 아직 못 찾은 것이다. 품질로 떨어진 글이 하나도 없다.
 
-| 조각 | 글 | 찾는 중 |
+| 천 | 글 | 찾는 중 |
 |:--:|:--|:--|
 | **31** | [옆 물고기가 물을 비춘다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/31_side_fish) | — |
 | **34** | [내 힘이 커지면 약속도 갱신한다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/34_renew_promise) | — |
@@ -51,13 +57,14 @@ purpose: 창업가가 자기 삶을 소설로 짓는 법 — 한글의 세 자�
 | **43** | [직렬이냐 병렬이냐](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/43_series_parallel) | — |
 | **44** | [끈끈이 트랩](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/44_sticky_trap) | — |
 | **48** | [양식은 그림자다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/48_form_is_shadow) | — |
-| **50** | [리어왕은 별을 모른다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/50_lear_knows_no_star) | — |
 | **51** | [우연히 되는 일은 없다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/51_no_coincidence) | — |
-| **53** | [아니오를 받아 적으면 조건이 된다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/53_no_becomes_condition) | — |
+| **53** | [아니오를 받아 적으면 조건이 된다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/53_no_becomes_condition) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;border:1.5px solid #B9C2CE;background:transparent"></i>5 101₂호</span> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;border:1.5px solid #B9C2CE;background:transparent"></i>10 101₃호</span> <i>— 글만 가리킨다</i> |
+| **56** | [사랑해야 유연해진다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/56_loving_makes_flexible) | — |
+| **64** | [갚을 것으로 세면 끝이 없다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/64_counted_as_owed) | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;border:1.5px solid #3FB45C;background:transparent"></i>4 시계</span> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;border:1.5px solid #3FB45C;background:transparent"></i>9 까마귀</span> <i>— 글만 가리킨다</i> |
 
-<!-- 조각천:끝 -->
+<!-- 고치실천:끝 -->
 
-> 표는 `scripts/gen_patchwork.py` 가 편다. 손으로 고치면 다음에 덮인다— 조각이 늘거나 깔린 자리가 바뀌면 다시 돌린다.
+> 표는 `scripts/gen_patchwork.py` 가 편다. 손으로 고치면 다음에 덮인다— 천이 늘거나 깔린 자리가 바뀌면 다시 돌린다.
 
 ---
 

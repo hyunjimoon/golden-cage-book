@@ -1,51 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="932" viewBox="0 0 1180 932" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Noto Sans KR, sans-serif">
-<rect width="1180" height="932" fill="#090c15"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="960" viewBox="0 0 1180 960" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Noto Sans KR, sans-serif">
+<rect width="1180" height="960" fill="#090c15"/>
 <text x="44.0" y="50.0" font-size="30" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">고치 → 실 → 천, 그리고 척추에 닿은 자리</text>
-<text x="44.0" y="82.0" font-size="16.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">쓴 글 935편 가운데 10편이 원고를 받친다 — 1.1%. 닿은 자리는 15곳이다.</text>
+<text x="44.0" y="82.0" font-size="16.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">고치 990편이 실 2074 로 갈리고, 그 실로 짠 천 24편 가운데 10편이 원고를 받친다 — 닿은 자리는 15곳이다.</text>
 <text x="44.0" y="132.0" font-size="19" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">① 네 걸음 — 띠의 길이가 곧 편수다</text>
 <text x="44.0" y="183.0" font-size="17" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">고치</text>
-<rect x="130" y="168" width="520.0" height="19" rx="3" fill="#E8BC5C" opacity="1.00"/>
-<text x="662.0" y="183.0" font-size="17" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">935편</text>
+<rect x="130" y="168" width="248.2" height="19" rx="3" fill="#E8BC5C" opacity="1.00"/>
+<text x="390.2" y="183.0" font-size="17" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">990편</text>
 <text x="780.0" y="183.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.6">쓴 글이 쌓인다</text>
 <text x="44.0" y="235.0" font-size="17" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">실</text>
-<rect x="130" y="220" width="256.9" height="19" rx="3" fill="#E8BC5C" opacity="0.83"/>
-<text x="398.9" y="235.0" font-size="17" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">462올</text>
-<text x="780.0" y="235.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.6">글을 올로 가른다</text>
-<text x="44.0" y="211.0" font-size="12.5" fill="#6E7585" text-anchor="start" opacity="1.0">×0.49</text>
+<rect x="130" y="220" width="520.0" height="19" rx="3" fill="#E8BC5C" opacity="0.83"/>
+<text x="662.0" y="235.0" font-size="17" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">2074</text>
+<text x="780.0" y="235.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.6">고치를 토막으로 가른다</text>
+<text x="44.0" y="211.0" font-size="12.5" fill="#6E7585" text-anchor="start" opacity="1.0">×2.09</text>
 <text x="44.0" y="287.0" font-size="17" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">천</text>
-<rect x="130" y="272" width="12.8" height="19" rx="3" fill="#E8BC5C" opacity="0.66"/>
-<text x="154.8" y="287.0" font-size="17" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">23조각</text>
-<text x="780.0" y="287.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.6">올을 글로 다듬는다</text>
-<text x="44.0" y="263.0" font-size="12.5" fill="#6E7585" text-anchor="start" opacity="1.0">×0.05</text>
+<rect x="130" y="272" width="6.0" height="19" rx="3" fill="#E8BC5C" opacity="0.66"/>
+<text x="148.0" y="287.0" font-size="17" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">24편</text>
+<text x="780.0" y="287.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.6">실을 글로 짠다</text>
+<text x="44.0" y="263.0" font-size="12.5" fill="#6E7585" text-anchor="start" opacity="1.0">×0.01</text>
 <text x="44.0" y="339.0" font-size="17" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">받침</text>
-<rect x="130" y="324" width="5.6" height="19" rx="3" fill="#E8BC5C" opacity="0.49"/>
-<text x="147.6" y="339.0" font-size="17" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">10조각</text>
-<text x="780.0" y="339.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.6">조각이 본문을 받친다</text>
-<text x="44.0" y="315.0" font-size="12.5" fill="#6E7585" text-anchor="start" opacity="1.0">×0.43</text>
+<rect x="130" y="324" width="5.0" height="19" rx="3" fill="#E8BC5C" opacity="0.49"/>
+<text x="147.0" y="339.0" font-size="17" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">10편</text>
+<text x="780.0" y="339.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.6">천이 본문을 받친다</text>
+<text x="44.0" y="315.0" font-size="12.5" fill="#6E7585" text-anchor="start" opacity="1.0">×0.42</text>
 <text x="44.0" y="382.0" font-size="15" fill="#E9E4D8" text-anchor="start" opacity="0.7">가장 좁아지는 목은 실 → 천이다. 거기가 병목이다.</text>
-<text x="44.0" y="428.0" font-size="19" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">② 척추 열 장 — 어느 조각이 어디를 받치나</text>
-<text x="44.0" y="451.0" font-size="13.5" fill="#E9E4D8" text-anchor="start" opacity="0.55">열 장 전부 하나씩은 닿았고, 5장이 아직 하나뿐이다.</text>
+<text x="44.0" y="428.0" font-size="19" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">② 척추 열 장 — 어느 천이 어디를 받치나</text>
+<text x="44.0" y="451.0" font-size="13.5" fill="#E9E4D8" text-anchor="start" opacity="0.55">열 장 전부 하나씩은 닿았고, 6장이 아직 하나뿐이다.</text>
 <text x="44.0" y="487.0" font-size="16.5" fill="#6A86FF" text-anchor="start" opacity="1.0" font-weight="700">1 거울</text>
 <circle cx="230" cy="482" r="7" fill="#6A86FF"/>
 <text x="243.0" y="487.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">49</text>
-<text x="316.0" y="487.0" font-size="13.5" fill="#E8BC5C" text-anchor="start" opacity="0.75">한 조각뿐</text>
+<text x="316.0" y="487.0" font-size="13.5" fill="#E8BC5C" text-anchor="start" opacity="0.75">한 편뿐</text>
 <text x="44.0" y="521.0" font-size="16.5" fill="#A882E8" text-anchor="start" opacity="1.0" font-weight="700">2 망원경</text>
 <circle cx="230" cy="516" r="7" fill="#A882E8"/>
 <text x="243.0" y="521.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">45</text>
 <circle cx="304" cy="516" r="7" fill="#A882E8"/>
 <text x="317.0" y="521.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">54</text>
-<text x="44.0" y="555.0" font-size="16.5" fill="#FF6F63" text-anchor="start" opacity="1.0" font-weight="700">3 스테인굴레스</text>
+<text x="44.0" y="555.0" font-size="16.5" fill="#FF6F63" text-anchor="start" opacity="1.0" font-weight="700">3 색유리</text>
 <circle cx="230" cy="550" r="7" fill="#FF6F63"/>
 <text x="243.0" y="555.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">33</text>
-<text x="316.0" y="555.0" font-size="13.5" fill="#E8BC5C" text-anchor="start" opacity="0.75">한 조각뿐</text>
+<text x="316.0" y="555.0" font-size="13.5" fill="#E8BC5C" text-anchor="start" opacity="0.75">한 편뿐</text>
 <text x="44.0" y="589.0" font-size="16.5" fill="#3FB45C" text-anchor="start" opacity="1.0" font-weight="700">4 시계</text>
 <circle cx="230" cy="584" r="7" fill="#3FB45C"/>
 <text x="243.0" y="589.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">32</text>
-<text x="316.0" y="589.0" font-size="13.5" fill="#E8BC5C" text-anchor="start" opacity="0.75">한 조각뿐</text>
+<text x="316.0" y="589.0" font-size="13.5" fill="#E8BC5C" text-anchor="start" opacity="0.75">한 편뿐</text>
 <text x="44.0" y="623.0" font-size="16.5" fill="#B9C2CE" text-anchor="start" opacity="1.0" font-weight="700">5 101₂호</text>
 <circle cx="230" cy="618" r="7" fill="#B9C2CE"/>
 <text x="243.0" y="623.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">39</text>
-<text x="316.0" y="623.0" font-size="13.5" fill="#E8BC5C" text-anchor="start" opacity="0.75">한 조각뿐</text>
+<text x="316.0" y="623.0" font-size="13.5" fill="#E8BC5C" text-anchor="start" opacity="0.75">한 편뿐</text>
 <text x="44.0" y="657.0" font-size="16.5" fill="#6A86FF" text-anchor="start" opacity="1.0" font-weight="700">6 나비</text>
 <circle cx="230" cy="652" r="7" fill="#6A86FF"/>
 <text x="243.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">49</text>
@@ -59,19 +59,21 @@
 <text x="44.0" y="725.0" font-size="16.5" fill="#FF6F63" text-anchor="start" opacity="1.0" font-weight="700">8 안개</text>
 <circle cx="230" cy="720" r="7" fill="#FF6F63"/>
 <text x="243.0" y="725.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">33</text>
-<text x="316.0" y="725.0" font-size="13.5" fill="#E8BC5C" text-anchor="start" opacity="0.75">한 조각뿐</text>
+<text x="316.0" y="725.0" font-size="13.5" fill="#E8BC5C" text-anchor="start" opacity="0.75">한 편뿐</text>
 <text x="44.0" y="759.0" font-size="16.5" fill="#3FB45C" text-anchor="start" opacity="1.0" font-weight="700">9 까마귀</text>
 <circle cx="230" cy="754" r="7" fill="#3FB45C"/>
 <text x="243.0" y="759.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">32</text>
 <circle cx="304" cy="754" r="7" fill="#3FB45C"/>
-<text x="317.0" y="759.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">52</text>
+<text x="317.0" y="759.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">50</text>
+<circle cx="378" cy="754" r="7" fill="#3FB45C"/>
+<text x="391.0" y="759.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">52</text>
 <text x="44.0" y="793.0" font-size="16.5" fill="#B9C2CE" text-anchor="start" opacity="1.0" font-weight="700">10 101₃호</text>
 <circle cx="230" cy="788" r="7" fill="#B9C2CE"/>
 <text x="243.0" y="793.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">55</text>
-<circle cx="304" cy="788" r="7" fill="#B9C2CE"/>
-<text x="317.0" y="793.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">56</text>
-<text x="44.0" y="846.0" font-size="14.5" fill="#6E7585" text-anchor="start" opacity="1.0">아직 자리를 못 찾은 13조각 — 품질로 떨어진 것은 하나도 없다</text>
-<text x="44.0" y="870.0" font-size="15" fill="#6E7585" text-anchor="start" opacity="0.85">31  34  35  36  37  38  40  43  44  48  50  51  53</text>
-<line x1="44" y1="884" x2="1136" y2="884" stroke="#232A3A" stroke-width="1.5"/>
-<text x="44.0" y="904.0" font-size="13" fill="#E9E4D8" text-anchor="start" opacity="0.45">고치·실 두 수는 2026-12-03 이슈 실측(#155) · 천·받침은 이 저장소에서 센다 · 그린 것 = scripts/gen_patchwork.py</text>
+<text x="316.0" y="793.0" font-size="13.5" fill="#E8BC5C" text-anchor="start" opacity="0.75">한 편뿐</text>
+<text x="44.0" y="846.0" font-size="14.5" fill="#6E7585" text-anchor="start" opacity="1.0">아직 자리를 못 찾은 14편 — 품질로 떨어진 것은 하나도 없다</text>
+<text x="44.0" y="870.0" font-size="15" fill="#6E7585" text-anchor="start" opacity="0.85">31  34  35  36  37  38  40  43  44  48  51  53  56  64</text>
+<text x="44.0" y="898.0" font-size="14.5" fill="#E8BC5C" text-anchor="start" opacity="0.8">원고가 가리키는 자리와 글이 선언한 자리가 7편에서 어긋난다 — 받침은 원고 쪽만 센다</text>
+<line x1="44" y1="912" x2="1136" y2="912" stroke="#232A3A" stroke-width="1.5"/>
+<text x="44.0" y="932.0" font-size="13" fill="#E9E4D8" text-anchor="start" opacity="0.45">고치·실 두 수는 2026-12-11 자로 다시 잰 것(#155) · 천·받침은 이 저장소에서 센다 · 그린 것 = scripts/gen_patchwork.py</text>
 </svg>

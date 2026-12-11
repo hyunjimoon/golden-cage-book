@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""조각천 모음 — docs/essays/ 를 부록 2(한글같은 삶소설) 머리에 한 눈으로 편다.
+"""고치실천 모음 — docs/essays/ 를 부록 3(한글같은 삶소설) 머리에 한 눈으로 편다.
 
-왜 생성기인가: 조각은 늘고 깔리는 자리는 바뀐다. 손으로 적은 표는 쓴 날에만 참이다.
-읽는 것 둘뿐 — docs/essays/*.md(조각) · chapters/ch*.md(깔린 자리).
-쓰는 것 하나 — appendices/app3_craft_of_startup_novel.md 의 조각천 블록.
+왜 생성기인가: 천은 늘고 깔리는 자리는 바뀐다. 손으로 적은 표는 쓴 날에만 참이다.
+읽는 것 셋 — docs/essays/*.md(천) · chapters/ch*.md(깔린 자리) · 천 머리의 선언.
+쓰는 것 하나 — appendices/app3_craft_of_startup_novel.md 의 고치실천 블록.
+
+⚠️ 「올·조각」은 2026-12-03 이 파일이 지어 쓴 별명이고 **은퇴했다**. 살의 단위는
+   고치·실·천 셋뿐이다(#166 12.04). 되살리지 마라.
 
 쓰기: python3 scripts/gen_patchwork.py
 """
@@ -12,11 +15,14 @@ import glob, os, re, sys, io
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGET = os.path.join(ROOT, "appendices", "app3_craft_of_startup_novel.md")
 BASE = "https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file="
-OPEN, CLOSE = "<!-- 조각천:시작 -->", "<!-- 조각천:끝 -->"
+OPEN, CLOSE = "<!-- 고치실천:시작 -->", "<!-- 고치실천:끝 -->"
 
 # 고치·실 두 수는 **이 저장소 밖**(이슈)에서 센 것이라 여기서 못 센다. 그래서 잰 날을 같이 박는다.
 #   늙으면 #155 에서 다시 세어 이 두 줄만 고친다. 천 한 줄은 아래 build() 가 매번 직접 센다.
-COCOON, YARN, ASOF = 935, 462, "2026-12-03"
+# ⚠️ 2026-12-11 — 실이 462 에서 2074 로 **4.5배** 뛴 것은 글이 는 게 아니다.
+#   12-03 판은 고치에 「200자 이상」 바닥을 두고 셌는데 그 바닥은 임자가 고른 수라 뺐다.
+#   그래서 **실이 고치보다 많다** — 고치 하나에서 실이 여러 올 나오기 때문이고, 이게 참이다.
+COCOON, YARN, ASOF = 990, 2074, "2026-12-11"
 C155 = "https://github.com/hyunjimoon/golden-cage-book/issues/155#issuecomment-7371803432"
 
 CH = {"ch1_mirror_cage": "1 거울", "ch2_telescope_cage": "2 망원경",
@@ -47,6 +53,23 @@ def laid():
     return out
 
 
+def declared():
+    """선언한 자리 = 천이 **제 머리에** 적은 장. 원고가 가리키는 곳과 다를 수 있고,
+    그 어긋남이 곧 작업지시다 — laid() 와 짝이지 대체가 아니다.
+
+    ⚠️ 이 둘을 한 수로 합치지 마라(2026-12-11). 합치면 「글이 그렇다고 했다」가
+       「원고가 그렇다」로 올라선다. 받침 수를 세는 자는 laid() 하나뿐이다.
+    """
+    out = {}
+    for p in glob.glob(os.path.join(ROOT, "docs", "essays", "*.md")):
+        nm = os.path.basename(p).split("_")[0]
+        s = io.open(p, encoding="utf-8").read()
+        for m in re.finditer(r"\*\*(?:빚 쓴 자리|빚 갚으러 가는 자리)\s*→\s*(\d{1,2})장\*\*", s):
+            c = ORDER[int(m.group(1)) - 1]
+            out.setdefault(nm, set()).add(c)
+    return out
+
+
 def patches():
     rows = []
     for p in sorted(glob.glob(os.path.join(ROOT, "docs", "essays", "*.md")),
@@ -58,7 +81,7 @@ def patches():
     return rows
 
 
-def figure(L, rows):
+def figure(L, D, rows):
     """고치→실→천 네 걸음과, 그 끝이 척추 열 장에 닿은 자리를 한 장에 그린다.
 
     ⚠️ 입체 금지 · 값은 공통 눈금 위 길이로만 (CLAUDE.md).
@@ -78,20 +101,25 @@ def figure(L, rows):
     full = sum(1 for n, _s, _t in rows if n in L)
     seats = sum(len(v) for v in L.values())
     STEP = [("고치", COCOON, "편", "쓴 글이 쌓인다"),
-            ("실", YARN, "올", "글을 올로 가른다"),
-            ("천", len(rows), "조각", "올을 글로 다듬는다"),
-            ("받침", full, "조각", "조각이 본문을 받친다")]
+            ("실", YARN, "", "고치를 토막으로 가른다"),
+            ("천", len(rows), "편", "실을 글로 짠다"),
+            ("받침", full, "편", "천이 본문을 받친다")]
+    MX = max(s[1] for s in STEP)   # ⚠️ 고치가 아니라 **가장 큰 수**로 잰다 —
+    #   실이 고치보다 많아서(2074 > 990) 고치 기준으로 재면 띠가 2.1배 밖으로 나간다.
     o = []
     o.append(tx(LX, 50, "고치 → 실 → 천, 그리고 척추에 닿은 자리", 30, INK, bold=True))
-    o.append(tx(LX, 82, f"쓴 글 {COCOON}편 가운데 {full}편이 원고를 받친다 — "
-                        f"{100*full/COCOON:.1f}%. 닿은 자리는 {seats}곳이다.", 16.5, INK, op=.8))
+    # ⚠️ 「990편 가운데 10편」이라 적지 마라 — 그 10 은 고치가 아니라 **천**이라 부분집합이 아니다.
+    #   한 천은 여러 고치의 실로 짠다. 단위가 갈리는 자리마다 「가운데」를 쓰면 거짓이 된다.
+    o.append(tx(LX, 82, f"고치 {COCOON}편이 실 {YARN} 로 갈리고, 그 실로 짠 천 {len(rows)}편 가운데 "
+                        f"{full}편이 원고를 받친다 — 닿은 자리는 {seats}곳이다.", 16.5, INK, op=.8))
 
-    # ══ 깔때기 — 너비가 편수에 그대로 비례한다(눈에 띄게 최소 5px)
+    # ══ 띠 — 너비가 수에 그대로 비례한다(눈에 띄게 최소 5px).
+    #   깔때기가 아니다: 고치→실에서 **늘고** 실→천에서 줄어든다. 고치 하나가 실 여럿을 낸다.
     BW, AY, BX = 520, 132, LX + 86
     o.append(tx(LX, AY, "① 네 걸음 — 띠의 길이가 곧 편수다", 19, INK, bold=True))
     for i, (nm, n, unit, does) in enumerate(STEP):
         y = AY + 36 + i * 52
-        w = max(5.0, n / STEP[0][1] * BW)
+        w = max(5.0, n / MX * BW)
         o.append(tx(LX, y + 15, nm, 17, INK, bold=True))
         o.append(f'<rect x="{BX}" y="{y}" width="{w:.1f}" height="19" rx="3" '
                  f'fill="{HI}" opacity="{1.0 - i * .17:.2f}"/>')
@@ -104,7 +132,7 @@ def figure(L, rows):
 
     # ══ 척추 — 장마다 몇 조각이 닿았나, 어느 조각인가
     BY = AY + 36 + 4 * 52 + 52
-    o.append(tx(LX, BY, "② 척추 열 장 — 어느 조각이 어디를 받치나", 19, INK, bold=True))
+    o.append(tx(LX, BY, "② 척추 열 장 — 어느 천이 어디를 받치나", 19, INK, bold=True))
     thin = [c for c in ORDER if sum(1 for v in L.values() if c in v) <= 1]
     o.append(tx(LX, BY + 23, f"열 장 전부 하나씩은 닿았고, {len(thin)}장이 아직 하나뿐이다.", 13.5, INK, op=.55))
     for i, c in enumerate(ORDER):
@@ -116,16 +144,20 @@ def figure(L, rows):
             o.append(f'<circle cx="{cx}" cy="{y}" r="7" fill="{DOT[c]}"/>')
             o.append(tx(cx + 13, y + 5, n, 14.5, INK, op=.8))
         if len(got) <= 1:
-            o.append(tx(316, y + 5, "한 조각뿐", 13.5, HI, op=.75))
+            o.append(tx(316, y + 5, "한 편뿐", 13.5, HI, op=.75))
     LY = BY + 54 + 10 * 34 + 24
     todo = sorted((n for n, _s, _t in rows if n not in L), key=int)
-    o.append(tx(LX, LY, f"아직 자리를 못 찾은 {len(todo)}조각 — 품질로 떨어진 것은 하나도 없다",
+    o.append(tx(LX, LY, f"아직 자리를 못 찾은 {len(todo)}편 — 품질로 떨어진 것은 하나도 없다",
                 14.5, DIM))
     o.append(tx(LX, LY + 24, "  ".join(todo), 15, DIM, op=.85))
+    mis = (len([k for k in L if k not in D]) + len([k for k in D if k not in L])
+           + len([k for k in L if k in D and L[k] != D[k]]))
+    o.append(tx(LX, LY + 52, f"원고가 가리키는 자리와 글이 선언한 자리가 {mis}편에서 어긋난다 "
+                             f"— 받침은 원고 쪽만 센다", 14.5, HI, op=.8))
 
-    FY = LY + 58
+    FY = LY + 86
     o.append(f'<line x1="{LX}" y1="{FY-20}" x2="{W-LX}" y2="{FY-20}" stroke="{GRID}" stroke-width="1.5"/>')
-    o.append(tx(LX, FY, f"고치·실 두 수는 {ASOF} 이슈 실측(#155) · 천·받침은 이 저장소에서 센다 "
+    o.append(tx(LX, FY, f"고치·실 두 수는 {ASOF} 자로 다시 잰 것(#155) · 천·받침은 이 저장소에서 센다 "
                         f"· 그린 것 = scripts/gen_patchwork.py", 13, INK, op=.45))
 
     H = FY + 28
@@ -144,8 +176,8 @@ def figure(L, rows):
                     "-o", os.path.join(d, "patchwork_spine.png")], check=True)
     # `../img/` 상대주소 — reader.html(기준 interactive/) 과 GitHub(기준 appendices/)
     # 양쪽에서 같은 한 장을 가리킨다. 부록의 다른 그림 둘이 쓰는 꼴 그대로다.
-    return (f"![고치 {COCOON}편 → 실 {YARN}올 → 천 {len(rows)}조각 → 받침 {full}조각, "
-            f"그리고 그 {full}조각이 열 장에 닿은 {seats}자리]"
+    return (f"![고치 {COCOON}편 → 실 {YARN} → 천 {len(rows)}편 → 받침 {full}편, "
+            f"그리고 그 {full}편이 열 장에 닿은 {seats}자리]"
             f"(../img/book/patchwork_spine.png)\n\n"
             f"**고치 → 실 → 천.** 걸음마다 단위가 하나고, 이 부록은 셋째 걸음(천)의 장부다. "
             f"고치·실 두 수는 저장소 밖에서 센 것이다 — [{ASOF} 실측 →]({C155}).\n")
@@ -160,19 +192,28 @@ def build():
        안 뒤집었다. 뒤집으면 「열셋 실패」로 읽히고, 그건 docs/README 가 버린 읽기다.
        순서는 한 줄이면 바뀐다 — `for seg in (DONE, TODO)` 를 뒤집으면 된다.
     """
-    L, rows = laid(), patches()
+    L, D, rows = laid(), declared(), patches()
     full = sum(1 for n, _, _ in rows if n in L)
     seats = sum(len(v) for v in L.values())
     thin = sum(1 for c in ORDER if sum(1 for v in L.values() if c in v) <= 1)
     pct = round(full / max(len(rows), 1) * 100)
+    # 어긋남 셋 — 깔렸는데 글이 모름 · 글만 가리킴 · 서로 다른 장
+    mute = sorted((k for k in L if k not in D), key=int)          # 돌아오는 길이 없다
+    claim = sorted((k for k in D if k not in L), key=int)          # 아직 빈 주장이다
+    clash = sorted((k for k in L if k in D and L[k] != D[k]), key=int)
     bar = ('<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;'
            'margin:.5rem 0 1rem;border:1px solid currentColor">'
            f'<div style="width:{pct}%;background:currentColor;opacity:.75"></div>'
            f'<div style="width:{100-pct}%;background:transparent"></div></div>')
     head = (f"**받친 것 {full} / {len(rows)} · 닿은 자리 {seats}.** "
             "이 표는 「좋은 글인가」를 안 묻는다 — **「이 책을 받치는가」만 묻는다.** "
-            f"열 장 전부에 하나씩은 닿았으나 **{thin}/10 장이 아직 한 조각뿐이다.**\n"
-            + bar)
+            f"열 장 전부에 하나씩은 닿았으나 **{thin}/10 장이 아직 한 편뿐이다.**\n"
+            + bar
+            + f"\n⚠️ **원고가 가리키는 자리와 글이 선언한 자리가 어긋난다** — "
+              f"깔렸는데 글이 제 자리를 모르는 것 **{len(mute)}편**({' · '.join(mute)}) · "
+              f"글만 가리키고 원고엔 없는 것 **{len(claim)}편**({' · '.join(claim)}) · "
+              f"서로 **다른 장**을 가리키는 것 **{len(clash)}편**({' · '.join(clash)}). "
+              f"받침 수는 **원고 쪽만** 센다 — 글의 선언은 받침이 아니라 **빚**이다.\n")
 
     def seat_html(n):
         where = sorted(L.get(n, ()), key=ORDER.index)
@@ -181,23 +222,44 @@ def build():
             f'height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;'
             f'background:{DOT[c]}"></i>{CH[c]}</span>' for c in where)
 
-    def table(items, cols, empty):
+    def decl_html(n):
+        """선언은 **빈 점**으로 그린다 — 찬 점(깔림)과 눈으로 갈려야 한 표에 같이 설 수 있다."""
+        where = sorted(D.get(n, ()), key=ORDER.index)
+        return " ".join(
+            f'<span style="white-space:nowrap"><i style="display:inline-block;width:7px;'
+            f'height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;'
+            f'border:1.5px solid {DOT[c]};background:transparent"></i>{CH[c]}</span>'
+            for c in where)
+
+    def table(items, cols, empty, cell):
         if not items:
             return f"_{empty}_\n"
-        out = [f"| 조각 | 글 | {cols} |", "|:--:|:--|:--|"]
+        out = [f"| 천 | 글 | {cols} |", "|:--:|:--|:--|"]
         for n, slug, title in items:
-            out.append(f"| **{n}** | [{title}]({BASE}docs/essays/{slug}) "
-                       f"| {seat_html(n) if n in L else '—'} |")
+            out.append(f"| **{n}** | [{title}]({BASE}docs/essays/{slug}) | {cell(n)} |")
         return "\n".join(out) + "\n"
+
+    def done_cell(n):
+        s = seat_html(n)
+        if n in clash:
+            s += f' <b>⚠ 글은 {decl_html(n)} 라 적었다</b>'
+        elif n in mute:
+            s += ' <b>⚠ 글이 제 자리를 안 적었다</b>'
+        return s
+
+    def todo_cell(n):
+        return decl_html(n) + " <i>— 글만 가리킨다</i>" if n in D else "—"
 
     DONE = [r for r in rows if r[0] in L]
     TODO = [r for r in rows if r[0] not in L]
     # ⚠️ 수를 한글로 박지 마라 — 조각이 늘면 「열셋」이 거짓이 된다(2026-12-04 고침).
-    body = (f"#### 받쳤다 — {len(DONE)}편\n\n{table(DONE, '깔린 자리', '아직 없다')}\n"
+    body = (f"#### 받쳤다 — {len(DONE)}편\n\n"
+            "<b>찬 점</b>은 원고가 가리키는 자리, <b>빈 점</b>은 글이 제 머리에 적은 자리다.\n\n"
+            f"{table(DONE, '깔린 자리', '아직 없다', done_cell)}\n"
             f"#### 아직 못 받쳤다 — {len(TODO)}편\n\n"
             "받칠 대사를 아직 못 찾은 것이다. 품질로 떨어진 글이 하나도 없다.\n\n"
-            f"{table(TODO, '찾는 중', '전부 받쳤다')}")
-    return OPEN + "\n\n" + figure(L, rows) + "\n" + head + "\n" + body + "\n" + CLOSE
+            f"{table(TODO, '찾는 중', '전부 받쳤다', todo_cell)}")
+    return OPEN + "\n\n" + figure(L, D, rows) + "\n" + head + "\n" + body + "\n" + CLOSE
 
 
 def main():
@@ -206,12 +268,12 @@ def main():
     #   예시가 먼저 맞아 생성물이 안내문 속에 들어앉는다. 🗺️ 세션이 reference_graph 에서 실측한 사고다.
     #   그래서 울타리가 **정확히 한 쌍**일 것까지 센다 — 둘이면 .*? 가 엉뚱한 구간을 먹는다.
     if s.count(OPEN) != 1 or s.count(CLOSE) != 1:
-        sys.exit(f"🚫 {os.path.basename(TARGET)} 의 조각천 울타리가 한 쌍이 아니다 "
+        sys.exit(f"🚫 {os.path.basename(TARGET)} 의 고치실천 울타리가 한 쌍이 아니다 "
                  f"(시작 {s.count(OPEN)} · 끝 {s.count(CLOSE)}) — 본문에 울타리 글자를 적지 마라")
     new = re.sub(re.escape(OPEN) + r".*?" + re.escape(CLOSE), lambda m: build(), s, flags=re.S)
     if new != s:
         io.open(TARGET, "w", encoding="utf-8").write(new)
-        print("🧵 조각천 모음을 다시 폈다")
+        print("🧵 고치실천 모음을 다시 폈다")
     else:
         print("🧵 바뀐 것 없음")
 
