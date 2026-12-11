@@ -1350,7 +1350,13 @@
         const banners = { ch1_mirror_cage: '../img/book/ch1.svg', ch2_telescope_cage: '../img/book/ch2.svg', ch3_glass_cage: '../img/book/ch3.svg', ch4_clock_cage: '../img/book/ch4.svg',
                           ch5_mirror_nest: '../img/book/ch5.svg', ch6_butterfly_nest: '../img/book/ch6.svg', ch6_play_nest: '../img/book/ch6.svg', ch7_tulip_nest: '../img/book/ch7.svg',
                           ch8_mist_nest: '../img/book/ch8.svg', ch9_raven_nest: '../img/book/ch9.svg', ch10_mirror_close: '../img/book/ch10.svg' };
-        const banner = banners[file] ? `<img class="ch-banner${banners[file].endsWith('.svg') ? ' panel' : ''}" src="${banners[file]}" alt="">` : '';
+        // ⚠️ 2026-12-11 — 열 장이 **다 제 판을 원고 안에** 들게 된 뒤로 배너가 같은 그림을 한 번 더
+        //   띄웠다(원고 `_원판/09_panel_…png` + 배너 `img/book/ch9.svg` = 두 겹). #174 때는 원고에
+        //   그림이 1~4장만 있어서 배너가 메웠는데, 이제는 메울 구멍이 없다.
+        //   그래서 **원고가 제 판을 들고 있으면 배너를 안 깐다** — 지우지 않고 조건을 단 것은,
+        //   원고에서 판을 뺀 장이 생기면 배너가 다시 그 자리를 메워야 하기 때문이다.
+        const hasOwnPanel = /!\[[^\]]*\]\([^)]*_원판\//.test(md);
+        const banner = (banners[file] && !hasOwnPanel) ? `<img class="ch-banner${banners[file].endsWith('.svg') ? ' panel' : ''}" src="${banners[file]}" alt="">` : '';
         document.getElementById('content').innerHTML = banner + md2html(md);
         window.scrollTo(0, 0);
         renderKaTeXMath();
