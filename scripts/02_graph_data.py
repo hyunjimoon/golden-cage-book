@@ -205,9 +205,22 @@ node_ids = set()
 #     6·7·9 는 그림이 제 손으로 이어 그린 점이었다. 3/10 은 궤적이 아니다.
 #     배정 자체는 살아 있다 — SSOT 는 🧠LEXICON §12감정×6연이고, 여기 싣지 않을 뿐이다.
 CHAP_POLE = {6:"🦋", 7:"🧅", 8:"🌫️", 9:"🐦‍⬛"}   # 둥지 네 장 = 네 극
+
+# 🔡 장 한 줄 — 카드에서 「이 단추를 누르면 무엇이 나오나」를 한 구절로 답한다 (2026-12-11).
+#   SSOT 는 **장 대문 판의 맺음**(gen_panel_text.py 글[c]["맺음"])이고 거기서 읽어 온다.
+#   ⚠️ 여기에 베껴 적지 마라 — 베끼면 판과 지도가 따로 늙는다.
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from gen_panel_text import 글 as _PANEL
+    CHAP_ONE = {c: _PANEL[c]["맺음"] for c in _PANEL}
+except Exception as _e:                      # 판 생성기가 없으면 빈칸으로 둔다 — 지어내지 않는다
+    print("   ⚠️ 장 한 줄을 못 읽었다(%s) — 카드 단추에 구절이 안 붙는다" % _e)
+    CHAP_ONE = {}
+
 for c,lab in CHAP.items():
     nodes.append({"id":f"ch{c}","label":lab,"pc":PAIR_COLOR.get(c,PAIR_COLOR[0]),
                   "layer":"chapter","chap":c,
+                  "one":CHAP_ONE.get(c,""),
                   "pole":CHAP_POLE.get(c,""), "pos":"spine",
                   "vpath":_vp(os.path.join(MANUSCRIPT_DIR, _CH_FILE[c]+".md"))})
     node_ids.add(f"ch{c}")

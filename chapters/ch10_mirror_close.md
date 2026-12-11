@@ -129,6 +129,8 @@ Dec'25 ██ 2
 
 ★멈춤이 5장의 방을 열었듯, 받아 적은 42일이 이 방의 문을 열었다. 같은 자로 재면 **101₂호와 101₃호는 날수가 아니라 셈으로 갈린다.**
 
+> 인용: Antonio Mastrogiorgio · Teppo Felin · Stuart Kauffman · Mariano Mastrogiorgio, "More Thumbs Than Rules: Is Rationality an Exaptation?," *Frontiers in Psychology* 13:805743, 2022. 굴절적응(exaptation)은 **다른 일을 하려고 생긴 것이 뒤에 다른 일로 쓰이는 것**이다— 새의 깃털은 체온을 지키려 났다가 날기로 넘어갔고, 판다의 엄지는 손목뼈 하나가 넘어간 것이다. 저자들은 「엄지」를 세 뜻으로 겹쳐 쓴다: 어림짐작(*rules of thumb*) · 굴절적응의 산물 · 할 수 있게 하는 제약. **이 방이 빌린 것은 그 겹침 하나다**— 같은 뼈가 셈이 바뀌어 다른 일을 한다. 합리가 굴절적응이라는 주장 자체는 논문의 것이고, 그것을 빚과 재명명으로 옮긴 것은 이 책이다. (2026-12-11 보탬 · 3차 115번)
+
 
 ## §結
 

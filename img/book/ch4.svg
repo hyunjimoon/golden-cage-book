@@ -3,12 +3,14 @@
     text { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; }
   </style>
   <rect width="960" height="440" fill="#FBF8F0"/>
+  <rect x="5" y="5" width="950" height="430" fill="none" stroke="#006610" stroke-width="2.5"/>
   <!-- 척추 — 짝색. 새장은 왼쪽, 둥지는 오른쪽 (중심을 지나 뒤집은 자리) -->
   <rect x="0" y="0" width="7" height="440" fill="#006610"/>
   <defs>
     <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#006610"/></marker>
     <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6a6355"/></marker>
   </defs>
+  <rect x="0" y="0" width="7" height="440" fill="#006610"/>
   <circle cx="155" cy="152" r="46" stroke-width="2" stroke="#006610" fill="none"/>
   <circle cx="155" cy="152" r="2.5" stroke-width="2" stroke="#006610" fill="none"/>
   <line x1="155" y1="152" x2="155" y2="120" stroke-width="2" stroke="#006610" fill="none"/>
@@ -26,11 +28,12 @@
   <line x1="446" y1="222" x2="478" y2="222" stroke="#006610" stroke-width="1"/>
   <line x1="496" y1="216" x2="528" y2="216" stroke="#006610" stroke-width="1"/>
   <line x1="546" y1="210" x2="578" y2="210" stroke="#006610" stroke-width="1"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <g transform="translate(6,8)">
-    <circle cx="512" cy="292" r="12" fill="none" stroke="#006610" stroke-width="1.2"/>
-    <path d="M 500 296 C 452 306, 400 312, 384 324" fill="none" stroke="#6a6355" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#agy)"/>
-    <path d="M 510 305 L 502 325" fill="none" stroke="#6a6355" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#agy)"/>
-    <path d="M 524 296 C 570 306, 604 312, 618 324" fill="none" stroke="#006610" stroke-width="2.2" marker-end="url(#ag)"/>
+    <circle cx="512" cy="292" r="12" fill="none" stroke="#006610" stroke-width="1.2" transform="translate(6,8)"/>
+    <path d="M 500 296 C 452 306, 400 312, 384 324" fill="none" stroke="#6a6355" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#agy)" transform="translate(6,8)"/>
+    <path d="M 510 305 L 502 325" fill="none" stroke="#6a6355" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#agy)" transform="translate(6,8)"/>
+    <path d="M 524 296 C 570 306, 604 312, 618 324" fill="none" stroke="#006610" stroke-width="2.2" marker-end="url(#ag)" transform="translate(6,8)"/>
   </g>
   <!-- 왼 기둥 받침 — 창살 위에 글자가 뜨지 않게. 열 판 같은 자리 -->
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
