@@ -11,6 +11,7 @@
     <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6a6355"/></marker>
   </defs>
   <rect x="953" y="0" width="7" height="440" fill="#006610"/>
+  <rect x="953" y="0" width="7" height="440" fill="#006610"/>
   <path d="M 110 176 C 114 154, 138 143, 158 148 C 174 152, 178 168, 166 176 C 148 187, 122 188, 110 176 Z" stroke="#006610" fill="none" stroke-width="1.8"/>
   <circle cx="164" cy="146" r="12" stroke="#006610" fill="none" stroke-width="1.8"/>
   <path d="M 128 168 C 140 158, 154 158, 164 165" stroke-width="1.1" stroke="#006610" fill="none"/>
@@ -27,6 +28,7 @@
   <path d="M 404 175 C 434 172, 452 160, 472 152" fill="none" stroke="#006610" stroke-width="1.2" marker-end="url(#ag)"/>
   <line x1="560" y1="150" x2="606" y2="150" stroke="#006610" stroke-width="1.6" marker-end="url(#ag)"/>
   <path d="M 660 174 C 664 216, 520 226, 416 202" fill="none" stroke="#006610" stroke-width="1.4" stroke-dasharray="6,3" marker-end="url(#ag)"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <g transform="translate(2,2)">
     <circle cx="516" cy="298" r="12" fill="none" stroke="#006610" stroke-width="1.2" transform="translate(2,2)"/>
@@ -62,5 +64,5 @@
   <text x="586" y="136" font-size="14" fill="#6a6355" text-anchor="middle">던진다</text>
   <text x="656" y="156" font-size="14" fill="#006610" text-anchor="middle">해·달·별</text>
   <text x="520" y="202" font-size="14" fill="#6a6355" text-anchor="middle">하나라도 0이면 합은 공허하다</text>
-  <text x="930" y="220" font-size="14" fill="#006610" text-anchor="middle" font-weight="700" transform="rotate(90,930,220)" letter-spacing="1">4 ↔ 9 · 질서 ↔ 명명 · 눈금이 다르다</text>
+  <text x="930" y="220" font-size="14" fill="#006610" text-anchor="middle" font-weight="700" transform="rotate(90,930,220)" letter-spacing="1">4 ↔ 9 · 폭파 ↔ 명명 · 눈금이 다르다</text>
 </svg>
