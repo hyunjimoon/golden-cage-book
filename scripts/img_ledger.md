@@ -2,7 +2,7 @@
 
 > 생성기 `scripts/06_img_ledger.py` · 2026-12-11 · **손으로 고치지 않는다.**
 
-**164장 중 이 저장소 안에 생성기가 있는 것 8장.** 나머지는 밖의 한 사람이 다시 못 그린다.
+**164장 중 이 저장소 안에 생성기가 있는 것 12장.** 나머지는 밖의 한 사람이 다시 못 그린다.
 
 `✅` 생성기 있음 · `🖐️` 손그림이라 원리상 없음 · `🚨` 그릴 수 있는데 방법이 없음
 
@@ -140,10 +140,10 @@
 | 🚨 | 이슈 | `issue/howto_graph_2_hover.png` | 127 | **아무도 안 씀** | 0 | 0 | **없다** |
 | 🚨 | 이슈 | `issue/howto_graph_3_card.png` | 104 | **아무도 안 씀** | 0 | 0 | **없다** |
 | 🚨 | 이슈 | `issue/howto_graph_4_reader.jpg` | 81 | **아무도 안 씀** | 0 | 0 | **없다** |
-| 🚨 | 이슈 | `issue/issue158_fold_test.png` | 78 | **아무도 안 씀** | 0 | 0 | **없다** |
-| 🚨 | 이슈 | `issue/issue158_fold_test_dark.png` | 79 | **아무도 안 씀** | 0 | 0 | **없다** |
-| 🚨 | 이슈 | `issue/issue158_rank_shapes.png` | 120 | **아무도 안 씀** | 0 | 0 | **없다** |
-| 🚨 | 이슈 | `issue/issue158_rank_shapes_dark.png` | 122 | **아무도 안 씀** | 0 | 0 | **없다** |
+| ✅ | 이슈 | `issue/issue158_fold_test.png` | 78 | **아무도 안 씀** | 0 | 0 | 06_img_ledger.py·11_fold_ranks.py |
+| ✅ | 이슈 | `issue/issue158_fold_test_dark.png` | 79 | **아무도 안 씀** | 0 | 0 | 06_img_ledger.py·11_fold_ranks.py |
+| ✅ | 이슈 | `issue/issue158_rank_shapes.png` | 120 | **아무도 안 씀** | 0 | 0 | 06_img_ledger.py·11_fold_ranks.py |
+| ✅ | 이슈 | `issue/issue158_rank_shapes_dark.png` | 122 | **아무도 안 씀** | 0 | 0 | 06_img_ledger.py·11_fold_ranks.py |
 | 🖐️ | 이슈 | `issue/issue9_exchangeable.png` | 29 | **아무도 안 씀** | 0 | 0 | 손그림 — 원리상 없다 |
 | 🖐️ | 이슈 | `issue/issue9_exchangeable_dark.png` | 28 | **아무도 안 씀** | 0 | 0 | 손그림 — 원리상 없다 |
 | 🖐️ | 이슈 | `issue/issue9_screen_1_3.png` | 65 | **아무도 안 씀** | 0 | 0 | 손그림 — 원리상 없다 |

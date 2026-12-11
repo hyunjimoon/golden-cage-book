@@ -57,7 +57,12 @@ def gens():
         stem = f[:-3]
         for e in (".png", ".svg"):
             if os.path.exists(os.path.join(sd, stem + e)): g[stem + e].add(f)
+        # 이름을 만들어 쓰는 생성기 — "issue158_" + name 꼴. 글자로만 찾으면 못 본다.
+        for pre in re.findall(r'"([A-Za-z0-9가-힣]+_)"\s*\+', b):
+            PRE[pre].add(f)
     return g
+
+PRE = collections.defaultdict(set)
 
 SCANLIKE = re.compile(r"^(ar2?_|scan_|p\d|issue9_|howiwrite_)")
 # 용도 넷 — 폴더가 곧 용도다.
@@ -77,7 +82,9 @@ def main_():
         used = sorted(rep.get(f, []))
         s = "못 셈" if sha is None else str(sha[f])
         m = "못 셈" if mn  is None else str(mn[f])
+        pre = [k for k in PRE if f.startswith(k)]
         if f in G:            how, mark = "·".join(sorted(G[f])), "✅"
+        elif pre:             how, mark = "·".join(sorted(set().union(*(PRE[k] for k in pre)))), "✅"
         elif SCANLIKE.match(f): how, mark = "손그림 — 원리상 없다", "🖐️"
         else:                 how, mark = "**없다**", "🚨"
         n_ok += mark == "✅"
