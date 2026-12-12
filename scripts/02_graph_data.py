@@ -1391,6 +1391,14 @@ data_json = json.dumps({"nodes": nodes, "edges": edges, "bands": bands, "silent"
                         "handoff": HANDOFF,
                         "asof": datetime.date.today().isoformat()}, ensure_ascii=False)
 
+# 🪞 동형 SSOT — 행렬면(references.html)이 같은 점·선을 읽게 곁에 둔다.
+#    두 면이 「지식 형식 (Isomorphism)」으로 묶여 있는데(reader.html 사이드바)
+#    여태 서로 다른 자료를 읽어 점이 83 대 31 로 갈려 있었다. 2026-12-13.
+#    ⚠️ 이 파일을 손으로 고치지 마라 — 고칠 것은 이 생성기다.
+GRAPH_JSON = os.path.join(os.path.dirname(GRAPH_HTML), "graph_data.json")
+with open(GRAPH_JSON, "w", encoding="utf-8") as f:
+    f.write(data_json)
+
 if os.path.exists(GRAPH_HTML):
     html_txt = open(GRAPH_HTML, encoding="utf-8").read()
     # Replace const DATA = {...};
