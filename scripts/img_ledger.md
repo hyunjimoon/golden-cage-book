@@ -167,7 +167,7 @@
 | 🚨 | 이슈 | `issue/sc_4_shuffle.png` | 426 | **아무도 안 씀** | 1 | 0 | **없다** |
 | 🚨 | 이슈 | `issue/sweep_mechanism_2026-11-15.png` | 104 | **아무도 안 씀** | 1 | 0 | **없다** |
 | 🚨 | 자 산출 | `meter/00_yoso_map.png` | 110 | **아무도 안 씀** | 2 | 0 | **없다** |
-| 🚨 | 자 산출 | `meter/anchor_comb.png` | 323 | **아무도 안 씀** | 0 | 0 | **없다** |
+| 🚨 | 자 산출 | `meter/anchor_pace.png` | 366 | **아무도 안 씀** | 0 | 0 | **없다** |
 | 🚨 | 자 산출 | `meter/dase_botero.svg` | 14 | **아무도 안 씀** | 0 | 0 | **없다** |
 | ✅ | 자 산출 | `meter/emotion_assigned.png` | 119 | **아무도 안 씀** | 1 | 0 | 09_rotor_stator_배정.py |
 | ✅ | 자 산출 | `meter/emotion_assigned.svg` | 10 | **아무도 안 씀** | 0 | 0 | 09_rotor_stator_배정.py |
