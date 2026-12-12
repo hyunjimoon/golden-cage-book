@@ -241,41 +241,59 @@ for i, ch in enumerate(CH):
     o.append(t(X1 + 56, y + 6, f'{ea["dens"]:.1f}  →  {eb["dens"]:.1f}', 17, INK, op=.85))
     o.append(t(X1 + 196, y + 6, f'대사 ×{eb["body"]/ea["body"]:.1f}', 15, INK, op=.5))
 
-# ══ 판 ③ 제사 빚 — 연이 연 감각을 본문이 갚았나
+# ══ 판 ③ 제사 빚 — 칸 격자 ──────────────────────────────────────────
+#   🐛 2026-12-12 — 처음엔 ①②와 같은 「점 둘을 잇는 선」으로 그렸다. 안 읽혔다.
+#      까닭 둘 — ⑴ **갚은 장과 빚진 장이 똑같이 생긴다.** 8장(2➔0)과 10장(1➔2)이
+#      둘 다 「두 점 사이 선」이라 붉은 글자를 읽어야만 갈렸다. 선은 방향을 안 지닌다.
+#      ⑵ 세는 것이 0~2 인 작은 정수라 **위치 축이 과했다** — 눈금 셋짜리 축이다.
+#   그래서 수가 아니라 **칸 자체**를 그린다. 이 자의 내용은 「몇 칸」이 아니라
+#   **「어느 감각 칸이 비었나」**이기 때문이다. 한 칸 = 한 감각, 색이 곧 상태다.
+SENSES = [n for n, _ in EPD.SENSE]
 CY = BY + 84 + 10 * 42 + 56
 o.append(t(LX, CY, "③ 제사 빚 — 연이 연 감각을 본문이 갚았나", 21, INK, bold=True))
-o.append(t(LX, CY + 26, "5∼10장은 시 〈세는 세 다로 싹튼다〉의 한 연으로 연다. "
-                        "그 연이 연 감각 칸을 본문이 한 번도 안 쓰면 빚이다.", 13.5, INK, op=.55))
-o.append(t(LX, CY + 46, "가로 눈금 = 그 장이 안 갚은 칸 수. 왼쪽이 좋다.", 13.5, INK, op=.55))
-_pmax = max([len(PA[c]["debt"]) for c in PCH] + [len(PB[c]["debt"]) for c in PCH] + [1])
-px = lambda v: X0 + v / (_pmax * 1.12) * (X1 - X0)
-for k in range(_pmax + 1):
-    gx = px(k)
-    o.append(f'<line x1="{gx:.1f}" y1="{CY+78}" x2="{gx:.1f}" y2="{CY+78+len(PCH)*42}" '
-             f'stroke="{GRID}" stroke-width="1"/>')
-    o.append(t(gx, CY + 72, f"{k}칸", 12.5, INK, anc="middle", op=.45))
+o.append(t(LX, CY + 26, "5\u223c10장은 시 〈세는 세 다로 싹튼다〉의 한 연으로 연다. "
+                        "연이 연 감각 칸을 본문이 한 번도 안 쓰면 그 칸이 빚이다.", 13.5, INK, op=.55))
+# 범례 — 네 상태를 글자로 먼저 박는다(색만으로는 안 읽힌다)
+_LEG = [("계속 갚음", DIM, DIM, 0), ("이번에 갚았다", "#53B86A", "#53B86A", 1),
+        ("계속 빚", BG, "#F0605A", 2), ("이번에 생긴 빚", "#F0605A", "#F0605A", 3)]
+_lx = LX
+for _nm, _f, _st, _k in _LEG:
+    o.append(dot(_lx + 7, CY + 50, 6.5, _f, _st, 2.0))
+    o.append(t(_lx + 20, CY + 55, _nm, 13, INK, op=.62))
+    _lx += 20 + len(_nm) * 13.2 + 26
+o.append(t(_lx + 6, CY + 55, "빈 곳 = 연이 그 칸을 안 열었다", 13, INK, op=.38))
+
+GX0 = LX + 150                      # 칸 격자 왼쪽 끝
+GW  = 64                            # 한 칸 너비
+for k, nm in enumerate(SENSES):      # 칸 이름 머리
+    o.append(t(GX0 + k * GW + GW / 2, CY + 88, nm.replace("·", "·\n"), 11.5, INK,
+               anc="middle", op=.5))
 for i, ch in enumerate(PCH):
-    y = CY + 108 + i * 42
+    y = CY + 116 + i * 38
     n = int(ch); col = PAIR[n if n <= 5 else n - 5]
+    o.append(t(LX, y + 5, NAME[n], 16, col, bold=True))
     a_, b_ = len(PA[ch]["debt"]), len(PB[ch]["debt"])
-    o.append(t(LX, y + 6, NAME[n], 17, col, bold=True))
-    if a_ != b_:
-        o.append(f'<line x1="{px(a_):.1f}" y1="{y}" x2="{px(b_):.1f}" y2="{y}" '
-                 f'stroke="{col}" stroke-width="3.6" opacity=".45"/>')
-    o.append(dot(px(a_), y, 7.5, BG, col, 2.0))
-    o.append(dot(px(b_), y, 7.5, col, col))
-    # 빚이 **는** 장은 붉게 — 이 판에서 유일하게 빚이 생긴 자리를 눈이 먼저 찾아야 한다
-    _c = "#F0605A" if b_ > a_ else INK
-    o.append(t(X1 + 56, y + 6, f"{a_}  →  {b_}", 17, _c, op=.95 if b_ > a_ else .85,
-               bold=b_ > a_))
-    o.append(t(X1 + 150, y + 6, (" · ".join(PB[ch]["debt"]) if PB[ch]["debt"] else "다 갚았다"),
-               14.5, _c if b_ > a_ else DIM, op=.9))
-_pfy = CY + 108 + len(PCH) * 42
-o.append(t(LX, _pfy + 4, f"안 갚은 칸 모두 {pa_t} → {pb_t}."
-                         f"  1∼4장은 산문 제사라 이 자가 못 센다 — 빈칸이지 0이 아니다.",
+    for k, nm in enumerate(SENSES):
+        ea_, ba_ = PA[ch]["cells"][nm]
+        eb_, bb_ = PB[ch]["cells"][nm]
+        if not eb_:                 # 연이 안 연 칸 — 빈칸이지 0이 아니다
+            continue
+        was = bool(ea_) and not ba_   # 전에 빚이었나
+        now = not bb_                 # 지금 빚인가
+        if now and was:       f_, st_ = BG, "#F0605A"          # 계속 빚
+        elif now:             f_, st_ = "#F0605A", "#F0605A"    # 이번에 생긴 빚
+        elif was:             f_, st_ = "#53B86A", "#53B86A"    # 이번에 갚았다
+        else:                 f_, st_ = DIM, DIM                # 계속 갚음
+        o.append(dot(GX0 + k * GW + GW / 2, y, 7.5, f_, st_, 2.0))
+    _c = "#F0605A" if b_ > a_ else ("#53B86A" if b_ < a_ else INK)
+    o.append(t(X1 + 56, y + 5, f"{a_}  →  {b_}", 16, _c, op=.95 if b_ != a_ else .6,
+               bold=b_ != a_))
+_pfy = CY + 116 + len(PCH) * 38
+o.append(t(LX, _pfy + 6, f"안 갚은 칸 모두 {pa_t} → {pb_t}."
+                         f"  1\u223c4장은 산문 제사(모방/위안/붕괴)라 이 자가 못 센다 — 빈칸이지 0이 아니다.",
            16, INK, op=.72))
 
-FY = _pfy + 56
+FY = _pfy + 58
 o.append(f'<line x1="{LX}" y1="{FY-20}" x2="{W-LX}" y2="{FY-20}" stroke="{GRID}" stroke-width="1.5"/>')
 o.append(t(LX, FY, f"{DREW} 잰 것 · 두 태그의 공개 chapters/ · scripts/13_tag_delta.py", 13.5, INK, op=.45))
 
@@ -302,9 +320,11 @@ erows = "\n".join(_erow(c) for c in CH)
 
 def _prow(c):
     a_, b_ = len(PA[c]["debt"]), len(PB[c]["debt"])
-    cells = " · ".join(PB[c]["debt"]) if PB[c]["debt"] else "다 갚았다"
-    mark = " **늘었다**" if b_ > a_ else ""
-    return f"| {NAME[int(c)]} | {a_} | {b_} | {cells}{mark} |"
+    pa_, pb_ = set(PA[c]["debt"]), set(PB[c]["debt"])
+    paid = " · ".join(sorted(pa_ - pb_)) or "—"          # 이번에 갚은 칸
+    new = sorted(pb_ - pa_)                               # 이번에 생긴 빚
+    left = " · ".join(f"**{n}**" if n in new else n for n in sorted(pb_)) or "다 갚았다"
+    return f"| {NAME[int(c)]} | {a_} | {b_} | {paid} | {left} |"
 prows = "\n".join(_prow(c) for c in PCH)
 
 # ── 머리 문장은 **세어서 짓는다** (2026-12-12) ─────────────────────────────
@@ -347,9 +367,11 @@ open(OUT_MD, "w", encoding="utf-8").write(f"""## 두 판을 한 자 위에 놓�
 
 5\\~10장은 시 〈세는 세 다로 싹튼다〉의 한 연으로 엽니다. **그 연이 연 감각 칸을 본문이 한 번도 안 쓰면 빚입니다.** 작을수록 좋습니다.
 
-| 장 | 전 | 후 | 아직 안 갚은 칸 |
-|:--|--:|--:|:--|
+| 장 | 전 | 후 | 이번에 갚은 칸 | 아직 안 갚은 칸 |
+|:--|--:|--:|:--|:--|
 {prows}
+
+**굵은 칸이 이번에 새로 생긴 빚입니다.**
 
 **안 갚은 칸 모두 {pa_t} → {pb_t}.** 1\\~4장은 산문 제사(모방/위안/붕괴)라 이 자가 못 셉니다 — 빈칸이지 0이 아닙니다.
 
