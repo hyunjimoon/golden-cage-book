@@ -5,9 +5,10 @@
 쓰는 법:  python3 13_tag_delta.py [옛태그] [새태그]
           python3 13_tag_delta.py 원고-2026-11-22 원고-2026-12-03
 
-재는 자 둘 — 둘 다 이 저장소 안에 있다(SSOT, 여기선 부를 뿐 다시 안 짓는다):
+재는 자 셋 — 셋 다 이 저장소 안에 있다(SSOT, 여기선 부를 뿐 다시 안 짓는다):
   ① 거울짝 = yaseong_core.py        장 하나가 미는 힘(길이·어휘 희귀도·표기 전환·화행)
   ② 감정   = 09_rotor_stator.py     대사에서 감정 낱말 열다섯 칸
+  ③ 제사 빚 = 14_epigraph_debt.py    연이 연 감각을 본문이 갚았나 (5~10장)
 
 ── 왜 「한 자 위에」인가 (2026-12-04 실측) ───────────────────────────
   yaseong_core 의 자(GM·GS·음절 bigram 말뭉치)는 **넘긴 열 장으로 매번 다시 맞춰진다.**
@@ -84,6 +85,10 @@ shutil.rmtree(WD, ignore_errors=True)
 
 # ── ② 감정 — 씨앗이 고정이라 두 판을 그냥 재도 같은 자다. 분모를 같이 받는다 ──
 R = importlib.import_module("09_rotor_stator")
+# ── ③ 제사 빚 — 씨앗 고정이라 두 판을 그냥 재도 같은 자다 (2026-12-12 들임) ──
+#   왜 들였나 — 12-03↔12-12 에 ①은 다섯 중 넷이 제 잡음 안이었고 ②는 대사가 ×1.0 이라
+#   물을 것이 없었다. 그 아흐레에 **혼자 크게 움직인 자**가 이것이다(공개면 6 ➔ 3).
+EPD = importlib.import_module("14_epigraph_debt")
 def emo(d):
     R.SRC = d
     per, _prof, _ev, _vec, body = R.measure()
@@ -94,6 +99,10 @@ def emo(d):
         out[ch] = {"hit": h, "body": b, "dens": (1000.0 * h / b) if b else None}
     return out
 EA, EB = emo(A_DIR), emo(B_DIR)
+PA, PB = EPD.measure(A_DIR), EPD.measure(B_DIR)
+PCH = [c for c in EPD.CH if c in PA and c in PB]      # 시 연으로 여는 장만 (5~10)
+pa_t, pb_t = (sum(len(PA[c]["debt"]) for c in PCH),
+              sum(len(PB[c]["debt"]) for c in PCH))
 
 # ── 그리기 ───────────────────────────────────────────────────────────
 # 해상도 규칙 — 자릿수는 **그 자리를 벌 때만** 쓴다.
@@ -232,7 +241,41 @@ for i, ch in enumerate(CH):
     o.append(t(X1 + 56, y + 6, f'{ea["dens"]:.1f}  →  {eb["dens"]:.1f}', 17, INK, op=.85))
     o.append(t(X1 + 196, y + 6, f'대사 ×{eb["body"]/ea["body"]:.1f}', 15, INK, op=.5))
 
-FY = BY + 84 + 10 * 42 + 30
+# ══ 판 ③ 제사 빚 — 연이 연 감각을 본문이 갚았나
+CY = BY + 84 + 10 * 42 + 56
+o.append(t(LX, CY, "③ 제사 빚 — 연이 연 감각을 본문이 갚았나", 21, INK, bold=True))
+o.append(t(LX, CY + 26, "5∼10장은 시 〈세는 세 다로 싹튼다〉의 한 연으로 연다. "
+                        "그 연이 연 감각 칸을 본문이 한 번도 안 쓰면 빚이다.", 13.5, INK, op=.55))
+o.append(t(LX, CY + 46, "가로 눈금 = 그 장이 안 갚은 칸 수. 왼쪽이 좋다.", 13.5, INK, op=.55))
+_pmax = max([len(PA[c]["debt"]) for c in PCH] + [len(PB[c]["debt"]) for c in PCH] + [1])
+px = lambda v: X0 + v / (_pmax * 1.12) * (X1 - X0)
+for k in range(_pmax + 1):
+    gx = px(k)
+    o.append(f'<line x1="{gx:.1f}" y1="{CY+78}" x2="{gx:.1f}" y2="{CY+78+len(PCH)*42}" '
+             f'stroke="{GRID}" stroke-width="1"/>')
+    o.append(t(gx, CY + 72, f"{k}칸", 12.5, INK, anc="middle", op=.45))
+for i, ch in enumerate(PCH):
+    y = CY + 108 + i * 42
+    n = int(ch); col = PAIR[n if n <= 5 else n - 5]
+    a_, b_ = len(PA[ch]["debt"]), len(PB[ch]["debt"])
+    o.append(t(LX, y + 6, NAME[n], 17, col, bold=True))
+    if a_ != b_:
+        o.append(f'<line x1="{px(a_):.1f}" y1="{y}" x2="{px(b_):.1f}" y2="{y}" '
+                 f'stroke="{col}" stroke-width="3.6" opacity=".45"/>')
+    o.append(dot(px(a_), y, 7.5, BG, col, 2.0))
+    o.append(dot(px(b_), y, 7.5, col, col))
+    # 빚이 **는** 장은 붉게 — 이 판에서 유일하게 빚이 생긴 자리를 눈이 먼저 찾아야 한다
+    _c = "#F0605A" if b_ > a_ else INK
+    o.append(t(X1 + 56, y + 6, f"{a_}  →  {b_}", 17, _c, op=.95 if b_ > a_ else .85,
+               bold=b_ > a_))
+    o.append(t(X1 + 150, y + 6, (" · ".join(PB[ch]["debt"]) if PB[ch]["debt"] else "다 갚았다"),
+               14.5, _c if b_ > a_ else DIM, op=.9))
+_pfy = CY + 108 + len(PCH) * 42
+o.append(t(LX, _pfy + 4, f"안 갚은 칸 모두 {pa_t} → {pb_t}."
+                         f"  1∼4장은 산문 제사라 이 자가 못 센다 — 빈칸이지 0이 아니다.",
+           16, INK, op=.72))
+
+FY = _pfy + 56
 o.append(f'<line x1="{LX}" y1="{FY-20}" x2="{W-LX}" y2="{FY-20}" stroke="{GRID}" stroke-width="1.5"/>')
 o.append(t(LX, FY, f"{DREW} 잰 것 · 두 태그의 공개 chapters/ · scripts/13_tag_delta.py", 13.5, INK, op=.45))
 
@@ -256,6 +299,13 @@ def _erow(c):
         return f"| {NAME[int(c)]} | — | {b:.1f} | **이 판에 처음 선다** |"
     return f"| {NAME[int(c)]} | {a:.1f} | {b:.1f} | ×{EB[c]['body']/EA[c]['body']:.1f} |"
 erows = "\n".join(_erow(c) for c in CH)
+
+def _prow(c):
+    a_, b_ = len(PA[c]["debt"]), len(PB[c]["debt"])
+    cells = " · ".join(PB[c]["debt"]) if PB[c]["debt"] else "다 갚았다"
+    mark = " **늘었다**" if b_ > a_ else ""
+    return f"| {NAME[int(c)]} | {a_} | {b_} | {cells}{mark} |"
+prows = "\n".join(_prow(c) for c in PCH)
 
 # ── 머리 문장은 **세어서 짓는다** (2026-12-12) ─────────────────────────────
 # 🐛 전에는 「대사가 두 배로 늘었는데 … 조금 내려갔을 뿐입니다 · 앞은 묽어지고 뒤는 진해졌다」가
@@ -293,7 +343,17 @@ open(OUT_MD, "w", encoding="utf-8").write(f"""## 두 판을 한 자 위에 놓�
 |:--|--:|--:|--:|
 {erows}
 
-<details><summary>두 자를 어떻게 맞췄나</summary>
+### 제사 빚 — 연이 연 감각을 본문이 갚았나
+
+5\\~10장은 시 〈세는 세 다로 싹튼다〉의 한 연으로 엽니다. **그 연이 연 감각 칸을 본문이 한 번도 안 쓰면 빚입니다.** 작을수록 좋습니다.
+
+| 장 | 전 | 후 | 아직 안 갚은 칸 |
+|:--|--:|--:|:--|
+{prows}
+
+**안 갚은 칸 모두 {pa_t} → {pb_t}.** 1\\~4장은 산문 제사(모방/위안/붕괴)라 이 자가 못 셉니다 — 빈칸이지 0이 아닙니다.
+
+<details><summary>세 자를 어떻게 맞췄나</summary>
 
 **야성 자는 넘긴 장들로 매번 다시 맞춰집니다.** 옛 판을 따로 돌리고 새 판을 따로 돌려 빼면
 원고가 민 몫과 자가 민 몫이 한 수에 섞입니다 — 같은 글을 자만 바꿔 재 보니 장 하나가 최대
@@ -304,8 +364,13 @@ open(OUT_MD, "w", encoding="utf-8").write(f"""## 두 판을 한 자 위에 놓�
 {ha}건에서 {th}건입니다. 같은 사이 대사 길이가 ×{_blen:.1f} 이므로, 적중 수가 아니라
 1,000자당으로 봐야 뜻이 섭니다.
 
+**제사 빚 자도 씨앗이 고정이고, 분모도 필요 없습니다** — 세는 것이 밀도가 아니라 **칸의 수**라
+0과 1 사이에 해석이 안 들어갑니다. 그래서 셋 중 **잡음이 가장 작은 자**입니다. 다만 못 보는
+것이 둘 있습니다 — ⑴ **1\\~4장은 산문 제사라 아예 안 세어집니다**(빈칸이지 0이 아닙니다)
+⑵ 칸이 **열렸나 닫혔나만** 보고 얼마나 갚았는지는 안 봅니다. 한 번 쓰면 갚은 것입니다.
+
 {DREW} 잰 것 · 두 태그의 공개 `chapters/` · 자 = `scripts/yaseong_core.py` ·
-`scripts/09_rotor_stator.py` · 그린 것 = `scripts/13_tag_delta.py`
+`scripts/09_rotor_stator.py` · `scripts/14_epigraph_debt.py` · 그린 것 = `scripts/13_tag_delta.py`
 </details>
 """)
 
@@ -320,3 +385,9 @@ for c in CH:
     print(f"  {NAME[int(c)]:>12s}  " + ("대사 없음" if d is None
           else f'— → {d:.1f}   (이 판에 처음 선다)' if EA[c]["dens"] is None
           else f'{EA[c]["dens"]:.1f} → {d:.1f}   (대사 ×{EB[c]["body"]/EA[c]["body"]:.1f})'))
+print(f"\n제사 빚 — 안 갚은 감각 칸 (전 → 후)   모두 {pa_t} → {pb_t}")
+for c in PCH:
+    a_, b_ = len(PA[c]["debt"]), len(PB[c]["debt"])
+    print(f"  {NAME[int(c)]:>12s}  {a_} → {b_}"
+          + (f"   {' · '.join(PB[c]['debt'])}" if PB[c]["debt"] else "   다 갚았다")
+          + ("   ← 늘었다" if b_ > a_ else ""))
