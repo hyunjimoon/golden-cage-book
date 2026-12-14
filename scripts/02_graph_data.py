@@ -63,6 +63,17 @@ def _vp(abspath):
 GRAPH_HTML   = os.environ.get("GRAPH_OUT",
                "/Users/hyunjimoon/golden-cage-book/interactive/reference_graph.html")
 
+# ── 출력은 옮겨도 입력은 안 옮긴다 (2026-12-14) ─────────────────────────────
+#   GRAPH_OUT 으로 임시 폴더에 돌려 지면과 맞대는 것이 이 자의 검산법인데,
+#   감정 자 둘(09_rotor_stator_배정.py · 장부.tsv)의 주소가 **출력 경로에서**
+#   파생돼 있었다 — 임시로 돌리면 둘 다 못 찾고, 잡힌 예외가 「감정 없이 간다」로
+#   조용히 지나간다. **검산하려고 돌린 판이 검산 대상과 다른 판**이 된다.
+#   12-14 에 실제로 났다: 임시 실행이 FileNotFoundError 를 냈는데 원인이 원고가
+#   아니라 내가 옮긴 출력 경로였다. 점·선은 감정을 안 쓰므로 그 비교는 성립했지만,
+#   감정이 점수에 들어가는 자였으면 **거짓 어긋남**이 났다.
+#   ➔ 입력은 공개면 뿌리에 못 박는다. GRAPH_JSON 만 출력을 따라간다.
+GCB_SCRIPTS  = "/Users/hyunjimoon/golden-cage-book/scripts"
+
 # ── 자는 하나다 (2026-11-29) ───────────────────────────────────────────────
 # 전에는 자가 아홉이었다 — 문턱 셋(MIN_USAGE·MIN_WIRE·RESCUE_WIRE) · DROP_LEAVES ·
 #   PRUNE 손잡이 · 최소비용최대흐름(baesun_mcmf) · 탐욕 최소덮개(jisik_cover) ·
@@ -1258,7 +1269,7 @@ for _c, _f in _CHF.items():
 
 # 장부에서 장별 1위 화자를 읽는다 (없으면 빈칸)
 _lead = {}
-_ledger = os.path.join(os.path.dirname(GRAPH_HTML), "..", "scripts", "09_rotor_stator_장부.tsv")
+_ledger = os.path.join(GCB_SCRIPTS, "09_rotor_stator_장부.tsv")   # 입력 — 출력을 안 따라간다
 if os.path.exists(_ledger):
     for _ln in open(_ledger, encoding="utf-8"):
         _p = _ln.rstrip("\n").split("\t")
@@ -1313,7 +1324,7 @@ _CAST = _cast()
 _EMO = {}
 try:
     import importlib.util as _ilu
-    _SCR = os.path.join(os.path.dirname(os.path.dirname(GRAPH_HTML)), "scripts")
+    _SCR = GCB_SCRIPTS                                   # 입력 — 출력을 안 따라간다
     _sp = _ilu.spec_from_file_location("rs_bj", os.path.join(_SCR, "09_rotor_stator_배정.py"))
     _bj = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_bj)
     _cs = _bj.cells()
