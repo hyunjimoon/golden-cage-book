@@ -25,6 +25,10 @@
   .hero{padding:30px 0 6px;}
   .hero .eyebrow{font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;}
   .hero h1{font-size:2.05em;font-weight:700;line-height:1.3;margin:9px 0 0;letter-spacing:-0.015em;}
+  .agebar{margin-top:14px;padding:11px 14px;border-radius:10px;font-size:.84em;line-height:1.75;
+    border:1px solid rgba(224,83,63,.35);background:rgba(224,83,63,.07);color:var(--ink2);}
+  .agebar b{color:var(--alert);}
+  .agebar i{font-style:normal;color:var(--ink);}
   .hero .say{font-size:.95em;color:var(--ink2);line-height:1.8;margin-top:20px;max-width:64ch;}
   .hero .say b{color:var(--ink);}
   .kpi{display:grid;margin-bottom:2px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
@@ -148,6 +152,7 @@
   <div class="hero">
     <div class="eyebrow">투향 · 대사 최적화</div>
     <h1>다음에 고칠 대사 — <span id="hn">–</span></h1>
+    <div id="agebar" class="agebar"></div>
     <div class="say">
       이 판은 그림이 아니라 <b>다음에 손댈 한 줄</b>을 낸다.
       열여섯 자리(열 방 × 선 화자)를 <b>빚</b>—설계한 감정이 대사에 안 나온 양—으로 줄 세우고,
@@ -717,6 +722,12 @@ const RETRO = {
      quote:'이 책의 이름은 내가 지은 게 아니라 받은 것이다.', insight:'안도 52·기쁨 42로 일곱 칸 중 유일하게 따뜻하다 — 이름을 받은 사건이라 회고가 감사로 켜진다. 현장의 평온 72가 회고에선 65로 거의 그대로다.', by:'opus5'},
 };
 
+/* 잰 날 — 숫자 절이 어느 날 원고를 보고 있나. 03_sbc_analyze.py 가 성공할 때 같이 고쳐 쓴다.
+   손으로 고치지 마라 — 자가 덮는 다섯째 블록이다. */
+const MEASURED = {
+  date:'2026-10-29',
+};
+
 /* 표본을 숨기면 자가 아니다 — 6·7·10장은 문턱(3줄) 미달로 기각 */
 const RETRO_SRC = {
   1:{n:23, src:'2장 · 4장 · 6장 · 9장 · 10장 · 에필로그'},
@@ -1185,6 +1196,18 @@ const WORK = SLOTS.map(([c,s])=>{
   else              { act='둔다';       col='var(--dim)'; why=`빚 ${d} — 작다`; }
   return {c, s, d, act, why, col, w, gw:g[w], q:(DATA[c].quotes||{})[s] || ''};
 }).sort((a,b) => b.d - a.d || a.c - b.c);
+
+(function(){
+  /* 이 띠가 없을 때, 「10월 29일에 잰 숫자」라는 사실이 코드 주석에만 있었다 —
+     파일에 있다는 것과 읽는 이가 본다는 것은 다른 수다. 날수는 매번 다시 센다. */
+  const d0 = new Date(MEASURED.date + 'T00:00:00+09:00');
+  const days = Math.floor((Date.now() - d0.getTime()) / 86400000);
+  document.getElementById('agebar').innerHTML =
+    `이 판의 <i>숫자</i>는 <b>${MEASURED.date}</b> 원고에서 잰 것이다 — 오늘로 <b>${days}일 전</b>. `
+    + `그 뒤로 원고가 움직인 장은 숫자 절이 못 따라간다(자동 갱신이 멈춰 있다). `
+    + `<i>빚 · 순위 · 거리</i>는 <b>그날 원고</b>에 대한 말이고, 날짜와 무관하게 서 있는 것은 `
+    + `<i>처분 규칙 · 레드라인 · 기각 이력</i> 셋이다.`;
+})();
 
 (function(){
   const fix = WORK.filter(r=>r.act==='고친다');

@@ -17,7 +17,7 @@ SBC Emotion Analysis — 다·세·세다 감정 벡터 추출 (12 probe × 中�
 한 시점만 재면 그 무뎌짐을 「축이 죽었다」로 오판한다 — 5장 무감 55(설계 20) 옆의 분노 28이 그 자리였다.
 회고 재료는 거울짝 구조에 이미 있다(6장→1장 7회 · 7장→2장 4회 · 8장→3장 3회 · 9장→4장 4회 · 10장→5장 10회).
 
-이 스크립트가 쓰는 블록은 `const DATA`·`const FIELD_DATA`·`const RETRO`·`const RETRO_SRC` 넷이다.
+이 스크립트가 쓰는 블록은 `const DATA`·`const FIELD_DATA`·`const RETRO`·`const RETRO_SRC`·`const MEASURED` 다섯이다.
 PRIOR·PRIOR_V1·V1_WHY·FIELD_PRIOR·CRIT·WITNESS 는 사람이 쓴다 — 건드리지 않는다.
 
 GitHub Actions에서 자동 실행. chapters/ch*.md 변경 시 트리거.
@@ -441,8 +441,15 @@ def update_html(results: dict, retro: dict):
         slines.append(f"  {ch}:{{n:{d['n_lines']}, src:'{esc(srcs)}'}},")
     slines.append("};")
 
+    # ── const MEASURED — 잰 날. 판 꼭대기 띠가 이걸 읽어 「오늘로 며칠 전」을 센다.
+    #    2026-12-15 신설. 그전까지 「숫자가 10-29 것」이라는 사실은 **코드 주석에만** 있었고,
+    #    판을 여는 사람은 두 달 묵은 순위를 오늘 것으로 읽었다 — 파일에 있다는 것과
+    #    읽는 이가 본다는 것은 다른 수다. 성공한 실행만 이 날을 옮긴다(아래 전량 성공 문턱).
+    mlines = ["const MEASURED = {", f"  date:'{datetime.date.today().isoformat()}',", "};"]
+
     for name, block in (("DATA", "\n".join(lines)), ("FIELD_DATA", "\n".join(flines)),
-                        ("RETRO", "\n".join(rlines)), ("RETRO_SRC", "\n".join(slines))):
+                        ("RETRO", "\n".join(rlines)), ("RETRO_SRC", "\n".join(slines)),
+                        ("MEASURED", "\n".join(mlines))):
         pattern = r"const %s = \{[\s\S]*?\n\};" % name
         if not re.search(pattern, html):
             print(f"ERROR: const {name} 블록을 찾지 못했다 — HTML 구조 변경 여부 확인")
