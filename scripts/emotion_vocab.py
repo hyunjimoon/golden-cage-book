@@ -87,5 +87,23 @@ def unknown(names):
     return sorted({n for n in names if n and resolve(n) is None})
 
 
+def name_not_in_own_seeds():
+    """제 이름이 **제 씨앗에 안 걸리는** 묶음. 지금은 「놀람」 하나다.
+
+    왜 세나 — 씨앗을 **어간**으로 적고 이름을 **명사**로 적으면 그 묶음은 제 이름에
+    안 걸린다(놀람의 씨앗은 놀랐·놀라·놀란…이다). `resolve()` 가 이름을 먼저 보니
+    지금은 안 터지지만, 씨앗만 돌리는 자를 누가 새로 지으면 그 묶음부터 떨어진다.
+    ➔ 씨앗을 더할 때 이 칸을 본다. 2026-12-15 🔴사건이 짚었다.
+
+    🚫 이 수를 「고칠 것」으로 읽지 마라 — 이름을 씨앗에 밀어 넣으면 「놀람이 왔다」
+       같은 말까지 집는다. **알고 두는 칸**이지 0 으로 만들 칸이 아니다.
+    """
+    return [n for n, seeds, _note in CLUSTERS
+            if not any(_M.seed(s).search(n) for s in seeds)]
+
+
 if __name__ == "__main__":
     print("감정 이름 정본 %d벌 — %s" % (len(NAMES), " · ".join(NAMES)))
+    _odd = name_not_in_own_seeds()
+    print("제 이름이 제 씨앗에 안 걸리는 묶음 %d%s"
+          % (len(_odd), (" — " + " · ".join(_odd)) if _odd else ""))
