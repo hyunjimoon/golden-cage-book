@@ -70,6 +70,27 @@ def declared():
     return out
 
 
+# 2026-12-15 — 감정 이름의 정본은 emotion_vocab(뿌리 = 09_rotor_stator.CLUSTERS)이다.
+#   천에 감정을 다는 까닭 — 감정 판은 「4장이 죄책이 모자라다」를 내는데, 천은 장만 알아
+#   그 말을 못 받았다. 이름이 한 벌이 되면 빈손 천이 「어느 장 어느 감정을 받칠까」로 선다.
+#   ⚠️ 찾기에 쓰고 판정에 쓰지 마라 — 씨앗이 대사용이라 논설문에는 약하다(아래 꼬리말).
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from emotion_vocab import score as _emo_score
+except Exception:
+    _emo_score = lambda _t: {}
+
+
+def _emo(path, k=2):
+    """그 글이 가장 세게 든 감정 둘. 비면 빈 글자 — 0 은 「감정이 없다」가 아니다."""
+    try:
+        got = _emo_score(io.open(path, encoding="utf-8").read())
+    except Exception:
+        return ""
+    top = sorted(got.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
+    return " · ".join(f"{n} {c}" for n, c in top)
+
+
 def patches():
     rows = []
     for p in sorted(glob.glob(os.path.join(ROOT, "docs", "essays", "*.md")),
@@ -77,7 +98,7 @@ def patches():
         slug = os.path.basename(p)[:-3]
         n = slug.split("_")[0]
         title = io.open(p, encoding="utf-8").read().split("\n", 1)[0].lstrip("# ").strip()
-        rows.append((n, slug, title))
+        rows.append((n, slug, title, _emo(p)))
     return rows
 
 
@@ -98,7 +119,7 @@ def figure(L, D, rows):
         return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{sz}" fill="{col}" '
                 f'text-anchor="{anc}" opacity="{op}"{b}>{esc(str(t))}</text>')
 
-    full = sum(1 for n, _s, _t in rows if n in L)
+    full = sum(1 for n, _s, _t, _e in rows if n in L)
     seats = sum(len(v) for v in L.values())
     STEP = [("고치", COCOON, "편", "쓴 글이 쌓인다"),
             ("실", YARN, "", "고치를 토막으로 가른다"),
@@ -146,7 +167,7 @@ def figure(L, D, rows):
         if len(got) <= 1:
             o.append(tx(316, y + 5, "한 편뿐", 13.5, HI, op=.75))
     LY = BY + 54 + 10 * 34 + 24
-    todo = sorted((n for n, _s, _t in rows if n not in L), key=int)
+    todo = sorted((n for n, _s, _t, _e in rows if n not in L), key=int)
     o.append(tx(LX, LY, f"아직 자리를 못 찾은 {len(todo)}편 — 품질로 떨어진 것은 하나도 없다",
                 14.5, DIM))
     o.append(tx(LX, LY + 24, "  ".join(todo), 15, DIM, op=.85))
@@ -193,7 +214,7 @@ def build():
        순서는 한 줄이면 바뀐다 — `for seg in (DONE, TODO)` 를 뒤집으면 된다.
     """
     L, D, rows = laid(), declared(), patches()
-    full = sum(1 for n, _, _ in rows if n in L)
+    full = sum(1 for n, _, _, _ in rows if n in L)
     seats = sum(len(v) for v in L.values())
     thin = sum(1 for c in ORDER if sum(1 for v in L.values() if c in v) <= 1)
     pct = round(full / max(len(rows), 1) * 100)
@@ -234,9 +255,10 @@ def build():
     def table(items, cols, empty, cell):
         if not items:
             return f"_{empty}_\n"
-        out = [f"| 천 | 글 | {cols} |", "|:--:|:--|:--|"]
-        for n, slug, title in items:
-            out.append(f"| **{n}** | [{title}]({BASE}docs/essays/{slug}) | {cell(n)} |")
+        out = [f"| 천 | 글 | 감정 | {cols} |", "|:--:|:--|:--|:--|"]
+        for n, slug, title, emo in items:
+            out.append(f"| **{n}** | [{title}]({BASE}docs/essays/{slug}) | "
+                       f"{emo or '—'} | {cell(n)} |")
         return "\n".join(out) + "\n"
 
     def done_cell(n):
