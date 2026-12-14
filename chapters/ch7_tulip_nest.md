@@ -249,9 +249,8 @@
 
 **다:** 한 칸 더 또렷해지는 값은 책상에서 줄지 않아요— 손이 한 번 들어 봐야 줄어요. 구근이 흙 밑에서 검은 것도 게으름이 아니에요. 아직 손에 안 들린 무게예요.
 
-**세다:** 그 무게를 오늘 한 번 들어 보셨어요?
+**세다:** 그 무게를 오늘 한 번 들어 보셨어요? <sup>[인용](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=app8_citations&q=%EC%9D%B8%EC%9A%A9%207-1)</sup>
 
-> 인용: **「최적의 무지」(optimal ignorance)는 이 책 저자가 지은 말이다**— 해내면 받을 것과 한 칸 값으로 정밀도의 문턱을 정하는 규칙이고, 식(τ\*)은 저자의 논문에 있다. 이 장은 **식을 쓰지 않고 방향만 옮겼다.** 빌린 이름이 아니므로 출처는 이 책 안에 있다. 『268 검은 튤립』(알렉상드르 뒤마, 1850)과 1672년 사건은 §1에 적힌 대로다.
 
 ## §3 사례
 
@@ -304,9 +303,8 @@
 
 **다:** 가른 건 앞자락이에요. 쉬나드의 눈금 앞에는 스물아홉 해가 깔려 있었고, 여기엔 그 자리가 비어 있었어요. **사랑은 해상도를 앞당기는데, 관찰은 못 앞당겨요.**
 
-**다:** 그런데 그 아래에 잰 것이 없었습니다. 예산도 인프라 비용도 가입률도 초긍정으로 부풀렸고— 직원들은 그 셈을 "Shai math"라 불렀어요. **1밀리 눈금과 0회 관찰— 그 간격이 통째로 빚이었습니다.**
+**다:** 그런데 그 아래에 잰 것이 없었습니다. 예산도 인프라 비용도 가입률도 초긍정으로 부풀렸고— 직원들은 그 셈을 "Shai math"라 불렀어요. **1밀리 눈금과 0회 관찰— 그 간격이 통째로 빚이었습니다.** <sup>[인용](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=app8_citations&q=%EC%9D%B8%EC%9A%A9%207-2)</sup>
 
-> 인용: 맥스 채프킨(Max Chafkin), "A Broken Place: The Spectacular Failure of the Startup That Was Going to Change the World," *Fast Company*, 2014— *It was "Shai math," as his employees would come to call it.* **"Shai math"는 직원들이 붙인 이름**이고, 기사가 적는 뜻은 이 대사의 세 숫자보다 넓다— **안 지어진 것을 지어진 사실로 내놓는 것**이다.
 
 **세다:** 하루 몇 번 갈아야 합니까.
 

@@ -196,9 +196,9 @@
 
 **다:** 닫았다는 것조차 모른다면, 저는 어떻게 알아요.
 
-> 인용: Dennis V. Lindley, *Making Decisions*, 2판 (Wiley, 1991). 「크롬웰의 규칙」은 린들리의 작명이며, 크롬웰이 1650년 스코틀랜드 교회에 보낸 서한의 "I beseech you, in the bowels of Christ, think it possible you may be mistaken"에서 왔다. 본문의 우리말은 그 문장의 *의역*이다. 「신념 ≠ 확신」의 가르기는 이 책의 구분이다.
 > §3의 「세계의 의식을 고양한다」는 위워크가 2019년 상장 서류 첫 쪽에 실제로 쓴 문장이다.
-> §3의 「주당 만 대」는 세그웨이를 만든 사람이 한 대도 팔기 전에 내놓은 예측이다. 실제로 몇 대가 팔렸는지는 회사가 끝까지 밝히지 않았다.
+> §3의 「주당 만 대」는 세그웨이를 만든 사람이 한 대도 팔기 전에 내놓은 예측이다. 실제로 몇 대가 팔렸는지는 회사가 끝까지 밝히지 않았다. <sup>[인용](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=app8_citations&q=%EC%9D%B8%EC%9A%A9%203-1)</sup>
+
 
 ## §3 사례
 

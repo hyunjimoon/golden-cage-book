@@ -27,7 +27,7 @@
 
 이 숫자는 내가 지은 것이 아니다.
 
-조지 오웰이 『1984』를 1949년에 썼다. 소설 속 나라에는 당이 있고, 당은 벽에 세 줄을 붙여 둔다. **전쟁은 평화. 자유는 예속. 무지는 힘.** 앞뒤가 안 맞는 세 줄인데 끝까지 읽으면 맞는다. 무서운 것은 그 점이다.
+조지 오웰이 『1984』를 1949년에 썼다. 소설 속 나라에는 당이 있고, 당은 벽에 세 줄을 붙여 둔다. **전쟁은 평화. 자유는 예속. 무지는 힘.** 앞뒤가 안 맞는 세 줄인데 소설을 끝까지 읽으면 맞는다. 무서운 것은 그 점이다.
 
 윈스턴은 그 나라에서 기록을 고치는 일을 한다. 어제 신문을 오늘에 맞게 다시 적는 일이다. 그러다 줄리아를 만나고, 둘은 당이 금한 것을 한다. 잡힌다.
 
@@ -166,9 +166,8 @@
 
 문 밖에서 발소리가 난다. 익숙한 보폭이다. 나를 늘 보던 사람의 보폭.
 
-손을 든다. 왼손이다.
+손을 든다. 왼손이다. <sup>[인용](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=app8_citations&q=%EC%9D%B8%EC%9A%A9%205-1)</sup>
 
-> 인용: Fiona Murray · Philippe Aghion · Mathias Dewatripont · Julian Kolev · Scott Stern, "Of Mice and Academics: Examining the Effect of Openness on Innovation," *American Economic Journal: Economic Policy* 8(1), 2016, 212–252. 1990년대 말 NIH 협약이 유전자조작 쥐의 접근 비용을 낮춘 것을 자연실험으로 삼아, **개방이 새 연구 방향의 탐색을 늘린다**는 것을 이중차분으로 쟀다. 이 방의 쥐와 그 논문의 쥐를 잇는 것은 이 책이고, 「과학에서 기술로만 흐르지 않는다」는 읽기도 이 책의 것이다 — 논문이 잰 것은 개방과 탐색이다.
 
 ### 세
 척추 왼쪽 아래 고통이 밀려온다.

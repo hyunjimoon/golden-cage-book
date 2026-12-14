@@ -289,11 +289,9 @@
 
 **세다:** 그럼 하나만 여쭐게요. 지금 그 자리에서 **안 보이는** 건 뭐예요?
 
-**다:**...그걸 알면 벌써 자리를 옮겼겠죠.
+**다:**...그걸 알면 벌써 자리를 옮겼겠죠. <sup>[인용](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=app8_citations&q=%EC%9D%B8%EC%9A%A9%206-1)</sup>
 
-> 인용: 『077 1984』(조지 오웰, 1949 · 정회성 옮김, 민음사 2003), 3부 101호. **배신은 과정의 끝이 아니라 가운데다**— 쥐 앞에서 「줄리아에게 해라!(Do it to Julia!)」가 나오고, 소설의 마지막 문장은 「He loved Big Brother」다. 우리말은 이 책이 옮긴 것이다. 이 장이 쓰는 것은 그 **차례** 하나이고, 배신과 사랑 사이에 무엇이 있었는지는 적지 않는다.
 
-> 인용: 에릭 폰히펠(Eric von Hippel), "Lead Users: A Source of Novel Product Concepts," *Management Science* 32(7), 1986— 시장보다 먼저 그 필요를 겪고, 해결의 이익을 직접 가지는 자. 등반용 피톤은 이 계열 문헌이 드는 품목이지만, 폰히펠이 쉬나드를 이름으로 든 적은 확인되지 않는다. 품목과 사람을 잇는 것은 이 책이다.
 
 ## §3 사례
 
