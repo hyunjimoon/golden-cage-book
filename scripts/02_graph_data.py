@@ -35,6 +35,15 @@ if _VP.check(): raise SystemExit("❌ 폴더가 없다: " + " · ".join(_VP.chec
 # 2026-09-18 이관: 일화원소 → me_문현지/기억🎞️ · 상징_감정 → me_문현지/감정_상징
 # ⚠️ 2026-10-09 재교정: 상징이 하위폴더 `대본_감정이미지`(이모지 4개)를 가리켜 L1 이 점 4개로 쪼그라들어 있었다.
 #    실물 이모지 .md 16개는 부모 `감정_상징/` 에 있다. 하위폴더는 그 중 다섯의 사본 — SSOT 위반, 정리 필요.
+# 감정 이름의 정본은 emotion_vocab 이 쥔다(그 뿌리는 09_rotor_stator.CLUSTERS).
+# 못 불러와도 지도는 서야 하므로, 자가 없으면 **검문만 쉰다** — 지도를 안 멈춘다.
+try:
+    import emotion_vocab as _EV
+    _vocab_unknown = _EV.unknown
+except Exception:
+    _vocab_unknown = lambda _names: []
+_AMB_OFF = {}
+
 EPISODES_DIR = os.path.join(ME_DIR, "생산자", "기억")               # L3 직접경험
 SYMBOLS_DIR  = os.path.join(ME_DIR, "생산자", "감정_상징")        # L1 상징·감정
 
@@ -710,7 +719,7 @@ if CORNER:
     #  왜 — 직접경험 점이 지도에서 **제목만** 들고 있었다. 「그 장 세 원소를 꿰는 실은
     #  감정」이 규약인데(gcb #186), 꿰는 쪽인 감정이 지도에 한 글자도 없었다.
     #  ⚠️ 자를 새로 만들지 않는다 — 갈등은 일화 frontmatter `마찰:` 이 이미 쥐고 있고,
-    #     그 옆칸 `양가감정:` 하나만 더 선다. 낱말은 09_rotor_stator 의 묶음 열넷에서만 쓴다.
+    #     그 옆칸 `양가감정:` 하나만 더 선다. 낱말은 09_rotor_stator 의 묶음에서만 쓴다 — emotion_vocab 이 검문한다.
     #  갈등은 한 줄로 보이고(얹힘 앞 토막), 카드가 얹힘까지 펼친다 — 날짜가 붙은 기록이라 안 깎는다.
     def _ep_fm_chap(eid):
         """일화 파일이 `투향장:` 에 적은 장. 안 적혔으면 0 — 「쓰려고 정한 것」이라 비어도 정상이다."""
@@ -737,7 +746,16 @@ if CORNER:
             for part in amb.split(" · "):
                 bits = re.split(r"\s+—\s+", part.strip(), maxsplit=1)
                 if len(bits) == 2: pair.append([bits[0].strip(), bits[1].strip()])
-            if pair: out["amb"] = pair
+            if pair:
+                out["amb"] = pair
+                # 2026-12-15 — 감정 이름이 네 벌 돌고 있었다(로터 15 · amb 13 · 감정 판 12 ·
+                #   05-02 10). 이름이 갈리면 「4장이 죄책이 모자라다」와 「38편이 죄책을
+                #   들고 있다」가 서로를 못 본다. 정본 밖 이름을 **지나가게 두지 않는다**.
+                #   ⚠️ 여기서 고치지 않는다 — 고칠 곳은 일화 frontmatter 이고 🔴사건 결이다.
+                #      자는 **세기만** 하고 이름은 임자가 고친다.
+                _bad = _vocab_unknown([b[0] for b in pair])
+                for _b in _bad:
+                    _AMB_OFF.setdefault(_b, []).append(eid)
         return out
 
     # 🎞️ 경험 — §1 이 쥔 일화. **점 하나, 선 여럿**이다(정전과 같은 꼴).
@@ -1202,6 +1220,14 @@ for _e in edges:
     _rd_hit += bool(_q); _rd_miss += (not _q)
 print("   🔗 닻(선마다) — 구절까지 %d · 장 머리까지만 %d / 재료→장 선 %d"
       % (_rd_hit, _rd_miss, _rd_hit + _rd_miss))
+# 2026-12-15 — 감정 이름 검문. 세기만 하고 안 고친다(일화 frontmatter 는 🔴사건 결).
+if _AMB_OFF:
+    print("   🫀 양가감정이 정본 밖 이름을 쓴다 %d — 고칠 곳은 일화 frontmatter 다"
+          % sum(len(v) for v in _AMB_OFF.values()))
+    for _nm, _ids in sorted(_AMB_OFF.items()):
+        print("      「%s」 ← %s" % (_nm, " · ".join(sorted(set(_ids)))))
+else:
+    print("   🫀 양가감정 — 정본 밖 이름 0")
 
 # 🚫 실명 문지기 — 공개 저장소에 쓰기 전에 **낼 것 전부**를 층으로 가려 훑는다.
 #    인용 층(📜읽은 것·🧩지식)은 이름이 서야 빚이 0이라 통과시키고 적어만 둔다.
