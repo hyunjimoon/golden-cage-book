@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1318" viewBox="0 0 1480 1318" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Noto Sans KR, Helvetica Neue, Helvetica, Arial, sans-serif">
-<rect width="1480" height="1318" fill="#0B0B0C"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1651" viewBox="0 0 1480 1651" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Noto Sans KR, Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="1480" height="1651" fill="#0B0B0C"/>
 <text x="64.0" y="54.0" font-size="27" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">로터와 스테이터 — 감정 낱말로 센 열 장</text>
 <text x="1416.0" y="50.0" font-size="11" fill="#EDE7DC" fill-opacity="0.45" text-anchor="end">이번에 다시 그린 까닭</text>
 <text x="1416.0" y="70.0" font-size="14" fill="#E8BC5C" fill-opacity="1.0" text-anchor="end" font-weight="700">손으로 돌렸다 — 감정은 그대로다</text>
@@ -60,11 +60,12 @@
 <circle cx="828.7" cy="414.0" r="4.6" fill="#E07AC8"/>
 <circle cx="947.1" cy="443.1" r="4.6" fill="#E07AC8"/>
 <circle cx="1065.6" cy="443.1" r="4.6" fill="#E07AC8"/>
-<text x="1080.6" y="448.1" font-size="15" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">세다  19</text>
-<text x="1199.0" y="477.3" font-size="15" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다  61</text>
-<text x="488.3" y="498.3" font-size="15" fill="#C9B99A" fill-opacity="1.0" text-anchor="start" font-weight="700">세  12</text>
+<text x="1080.6" y="448.1" font-size="15" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">세다</text>
+<text x="1199.0" y="477.3" font-size="15" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
+<text x="488.3" y="498.3" font-size="15" fill="#C9B99A" fill-opacity="1.0" text-anchor="start" font-weight="700">세</text>
 <text x="94.0" y="282.0" font-size="12" fill="#EDE7DC" fill-opacity="0.5" text-anchor="end">감정</text>
 <text x="94.0" y="296.0" font-size="12" fill="#EDE7DC" fill-opacity="0.5" text-anchor="end">낱말 수</text>
+<text x="126.0" y="328.0" font-size="11.5" fill="#EDE7DC" fill-opacity="0.45" text-anchor="start">열 장 합계 다 61 · 세 12 · 세다 19</text>
 <text x="710.2" y="310.6" font-size="11.5" fill="#F08A3C" fill-opacity="0.95" text-anchor="middle">무서운 · 감사합니다 · 겁이</text>
 <text x="354.9" y="427.1" font-size="11.5" fill="#C9B99A" fill-opacity="0.95" text-anchor="middle">공포에서 · 미워할 · 슬퍼요</text>
 <text x="828.7" y="398.0" font-size="11.5" fill="#E07AC8" fill-opacity="0.95" text-anchor="middle">경계한 · 무서워하는 · 미워하지</text>
@@ -83,159 +84,212 @@
 <text x="947.1" y="542.0" font-size="13" fill="#EDE7DC" fill-opacity="0.72" text-anchor="middle">8 안개</text>
 <text x="1065.6" y="542.0" font-size="13" fill="#EDE7DC" fill-opacity="0.72" text-anchor="middle">9 까마귀</text>
 <text x="1184.0" y="542.0" font-size="13" fill="#EDE7DC" fill-opacity="0.72" text-anchor="middle">10 투향</text>
-<text x="64.0" y="640.0" font-size="18" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">열 칸에 누가 사나 — 세의 전유가 세다로 옮겨 갔다</text>
-<line x1="64" y1="790.0" x2="1116.0" y2="790.0" stroke="#242422" stroke-width="1"/>
-<text x="56.0" y="794.0" font-size="11" fill="#EDE7DC" fill-opacity="0.45" text-anchor="end">0</text>
-<line x1="64" y1="771.7" x2="1116.0" y2="771.7" stroke="#242422" stroke-width="1"/>
-<text x="56.0" y="775.7" font-size="11" fill="#EDE7DC" fill-opacity="0.45" text-anchor="end">5</text>
-<line x1="64" y1="753.4" x2="1116.0" y2="753.4" stroke="#242422" stroke-width="1"/>
-<text x="56.0" y="757.4" font-size="11" fill="#EDE7DC" fill-opacity="0.45" text-anchor="end">10</text>
-<rect x="74.5" y="684.0" width="16.5" height="106.0" fill="#F08A3C" rx="2"/>
-<text x="82.8" y="678.0" font-size="11.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="middle" font-weight="700">29</text>
-<rect x="93.3" y="768.1" width="16.5" height="21.9" fill="#C9B99A" rx="2"/>
-<text x="101.6" y="762.1" font-size="11.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="middle" font-weight="700">6</text>
-<rect x="112.1" y="779.0" width="16.5" height="11.0" fill="#E07AC8" rx="2"/>
-<text x="120.4" y="773.0" font-size="11.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="middle" font-weight="700">3</text>
-<text x="101.6" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">두려움·압도</text>
-<rect x="149.7" y="779.0" width="16.5" height="11.0" fill="#F08A3C" rx="2"/>
-<text x="157.9" y="773.0" font-size="11.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="middle" font-weight="700">3</text>
-<rect x="168.4" y="786.3" width="16.5" height="3.7" fill="#C9B99A" rx="2"/>
-<text x="176.7" y="780.3" font-size="11.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
-<rect x="187.2" y="782.7" width="16.5" height="7.3" fill="#E07AC8" rx="2"/>
-<text x="195.5" y="776.7" font-size="11.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="middle" font-weight="700">2</text>
-<text x="176.7" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">평온</text>
-<rect x="224.8" y="786.3" width="16.5" height="3.7" fill="#F08A3C" rx="2"/>
-<text x="233.1" y="780.3" font-size="11.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
-<text x="251.9" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">연민·고마움</text>
-<text x="251.9" y="828.0" font-size="10.5" fill="#F0605A" fill-opacity="0.9" text-anchor="middle">05-02 둘 다 가졌다</text>
-<rect x="299.9" y="782.7" width="16.5" height="7.3" fill="#F08A3C" rx="2"/>
-<text x="308.2" y="776.7" font-size="11.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="middle" font-weight="700">2</text>
-<rect x="318.7" y="786.3" width="16.5" height="3.7" fill="#C9B99A" rx="2"/>
-<text x="327.0" y="780.3" font-size="11.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
-<rect x="337.5" y="779.0" width="16.5" height="11.0" fill="#E07AC8" rx="2"/>
-<text x="345.8" y="773.0" font-size="11.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="middle" font-weight="700">3</text>
-<text x="327.0" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">경계·의심</text>
-<text x="327.0" y="828.0" font-size="10.5" fill="#F0605A" fill-opacity="0.9" text-anchor="middle">05-02 세 전유</text>
-<rect x="375.1" y="771.7" width="16.5" height="18.3" fill="#F08A3C" rx="2"/>
-<text x="383.4" y="765.7" font-size="11.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="middle" font-weight="700">5</text>
-<rect x="412.7" y="786.3" width="16.5" height="3.7" fill="#E07AC8" rx="2"/>
-<text x="420.9" y="780.3" font-size="11.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
-<text x="402.1" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">절망·수치</text>
-<rect x="450.2" y="782.7" width="16.5" height="7.3" fill="#F08A3C" rx="2"/>
-<text x="458.5" y="776.7" font-size="11.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="middle" font-weight="700">2</text>
-<rect x="487.8" y="779.0" width="16.5" height="11.0" fill="#E07AC8" rx="2"/>
-<text x="496.1" y="773.0" font-size="11.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="middle" font-weight="700">3</text>
-<text x="477.3" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">놀람</text>
-<text x="477.3" y="828.0" font-size="10.5" fill="#F0605A" fill-opacity="0.9" text-anchor="middle">09-15 표결 6장 세다</text>
-<rect x="525.4" y="757.1" width="16.5" height="32.9" fill="#F08A3C" rx="2"/>
-<text x="533.6" y="751.1" font-size="11.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="middle" font-weight="700">9</text>
-<rect x="544.2" y="786.3" width="16.5" height="3.7" fill="#C9B99A" rx="2"/>
-<text x="552.4" y="780.3" font-size="11.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
-<rect x="562.9" y="775.4" width="16.5" height="14.6" fill="#E07AC8" rx="2"/>
-<text x="571.2" y="769.4" font-size="11.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="middle" font-weight="700">4</text>
-<text x="552.4" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">사랑</text>
-<text x="552.4" y="828.0" font-size="10.5" fill="#F0605A" fill-opacity="0.9" text-anchor="middle">09-15 표결 7장 세다</text>
-<rect x="600.5" y="786.3" width="16.5" height="3.7" fill="#F08A3C" rx="2"/>
-<text x="608.8" y="780.3" font-size="11.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
-<rect x="619.3" y="786.3" width="16.5" height="3.7" fill="#C9B99A" rx="2"/>
-<text x="627.6" y="780.3" font-size="11.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
-<rect x="638.1" y="786.3" width="16.5" height="3.7" fill="#E07AC8" rx="2"/>
-<text x="646.4" y="780.3" font-size="11.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
-<text x="627.6" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">슬픔</text>
-<text x="627.6" y="828.0" font-size="10.5" fill="#F0605A" fill-opacity="0.9" text-anchor="middle">09-15 표결 8장 세다</text>
-<rect x="675.7" y="779.0" width="16.5" height="11.0" fill="#F08A3C" rx="2"/>
-<text x="683.9" y="773.0" font-size="11.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="middle" font-weight="700">3</text>
-<text x="702.7" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">죄책</text>
-<text x="702.7" y="828.0" font-size="10.5" fill="#F0605A" fill-opacity="0.9" text-anchor="middle">09-15 표결 9장 다</text>
-<rect x="750.8" y="779.0" width="16.5" height="11.0" fill="#F08A3C" rx="2"/>
-<text x="759.1" y="773.0" font-size="11.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="middle" font-weight="700">3</text>
-<rect x="769.6" y="786.3" width="16.5" height="3.7" fill="#C9B99A" rx="2"/>
-<text x="777.9" y="780.3" font-size="11.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
-<rect x="788.4" y="786.3" width="16.5" height="3.7" fill="#E07AC8" rx="2"/>
-<text x="796.6" y="780.3" font-size="11.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
-<text x="777.9" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">분노</text>
-<rect x="844.7" y="786.3" width="16.5" height="3.7" fill="#C9B99A" rx="2"/>
-<text x="853.0" y="780.3" font-size="11.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
-<text x="853.0" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">장난</text>
-<rect x="901.1" y="786.3" width="16.5" height="3.7" fill="#F08A3C" rx="2"/>
-<text x="909.4" y="780.3" font-size="11.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
-<text x="928.1" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">해방</text>
-<rect x="1013.8" y="786.3" width="16.5" height="3.7" fill="#E07AC8" rx="2"/>
-<text x="1022.1" y="780.3" font-size="11.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="middle" font-weight="700">1</text>
-<text x="1003.3" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">환희</text>
-<rect x="1051.4" y="782.7" width="16.5" height="7.3" fill="#F08A3C" rx="2"/>
-<text x="1059.6" y="776.7" font-size="11.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="middle" font-weight="700">2</text>
-<text x="1078.4" y="810.0" font-size="12" fill="#EDE7DC" fill-opacity="0.78" text-anchor="middle">자긍</text>
-<line x1="64" y1="790" x2="1116.0" y2="790" stroke="#242422" stroke-width="1.5"/>
-<text x="1152.0" y="686.0" font-size="12.5" fill="#F0605A" fill-opacity="0.9" text-anchor="start">05-02 에 세가 가졌던 칸인데 지금 셋 다 0 — 소진·물러남</text>
-<text x="1152.0" y="716.0" font-size="12.5" fill="#F0605A" fill-opacity="0.9" text-anchor="start">세의 것이 세다로 갔다 — 경계·의심</text>
-<text x="1152.0" y="746.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.5" text-anchor="start">0 인 칸 1 — 소진·물러남</text>
-<text x="1152.0" y="776.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.5" text-anchor="start">05-02 도 0 이라 구멍이 아니라 경계다.</text>
-<text x="64.0" y="866.0" font-size="18" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">무슨 낱말이 이 수를 만들었나 — 원고에서 그대로 뽑았다</text>
-<text x="64.0" y="888.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.5" text-anchor="start">× 는 같은 장에서 거듭 나온 횟수. 아래 낱말 말고 센 것은 없다.</text>
-<text x="64.0" y="924.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">1 거울</text>
-<text x="84.0" y="946.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
-<text x="136.0" y="946.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">뜨끔했어요 · 서늘해요 · 체한 · 한심해서요</text>
-<text x="710.0" y="946.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">4</text>
-<text x="84.0" y="968.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="start" font-weight="700">세</text>
-<text x="136.0" y="968.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">무서운×2 · 체한</text>
-<text x="710.0" y="968.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="end" font-weight="700">3</text>
-<text x="64.0" y="990.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">2 망원경</text>
-<text x="84.0" y="1012.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
-<text x="136.0" y="1012.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">눈물이 · 사랑하는데 · 억울한 · 울었어요</text>
-<text x="710.0" y="1012.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">4</text>
-<text x="84.0" y="1034.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="start" font-weight="700">세</text>
-<text x="136.0" y="1034.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">무서운 · 무서워요</text>
-<text x="710.0" y="1034.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="end" font-weight="700">2</text>
-<text x="64.0" y="1056.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">3 색유리</text>
-<text x="84.0" y="1078.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
-<text x="136.0" y="1078.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">무서웠어요×2 · 공포에 · 무서운 · 무서워요 · 부끄러움 · 숨이 막혔어요 · 슬픔이 · 안도시키면서 · 안도한</text>
-<text x="710.0" y="1078.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">11</text>
-<text x="84.0" y="1100.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="start" font-weight="700">세</text>
-<text x="136.0" y="1100.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">공포에서 · 미워할 · 슬퍼요 · 안도로 · 의심을</text>
-<text x="710.0" y="1100.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="end" font-weight="700">5</text>
-<text x="64.0" y="1122.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">4 시계</text>
-<text x="84.0" y="1144.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
-<text x="136.0" y="1144.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">공포 · 무서운 · 미워하던 · 사랑했던 · 숨이 트이더라고 · 의심하는 · 해방</text>
-<text x="710.0" y="1144.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">7</text>
-<text x="84.0" y="1166.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="start" font-weight="700">세</text>
-<text x="136.0" y="1166.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">사랑했을 · 장난</text>
-<text x="710.0" y="1166.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="end" font-weight="700">2</text>
-<text x="64.0" y="1188.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">5 101</text>
-<text x="136.0" y="1188.0" font-size="12" fill="#EDE7DC" fill-opacity="0.42" text-anchor="start">대사 없음 — 이 장의 감정은 임자가 안 적힌 1인칭 문장에 있다</text>
-<text x="64.0" y="1210.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">6 나비</text>
-<text x="760.0" y="924.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
-<text x="812.0" y="924.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">무서운×2 · 감사합니다 · 겁이 · 공포를 · 놀라운 · 놀라워요 · 불안이에요 · 사랑은 · 사랑이</text>
-<text x="1386.0" y="924.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">13</text>
-<text x="760.0" y="946.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">세다</text>
-<text x="812.0" y="946.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">놀라워요×2</text>
-<text x="1386.0" y="946.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="end" font-weight="700">2</text>
-<text x="740.0" y="968.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">7 튤립</text>
-<text x="760.0" y="990.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
-<text x="812.0" y="990.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">두려움의 · 무서워요 · 무서웠습니다 · 사랑은 · 서늘했어요</text>
-<text x="1386.0" y="990.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">5</text>
-<text x="760.0" y="1012.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">세다</text>
-<text x="812.0" y="1012.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">경계한 · 무서워하는 · 미워하지 · 사랑인데 · 안도해요 · 안도했어요 · 의심을</text>
-<text x="1386.0" y="1012.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="end" font-weight="700">7</text>
-<text x="740.0" y="1034.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">8 안개</text>
-<text x="760.0" y="1056.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
-<text x="812.0" y="1056.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">뜨끔해진다 · 뜨끔했어요 · 불안을 · 불안의 · 불안이 · 불안이다 · 아끼던 · 자랑하던 · 화를 냈을</text>
-<text x="1386.0" y="1056.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">9</text>
-<text x="760.0" y="1078.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">세다</text>
-<text x="812.0" y="1078.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">겁이 · 놀라게 · 무서워 · 사랑에 · 슬픔</text>
-<text x="1386.0" y="1078.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="end" font-weight="700">5</text>
-<text x="740.0" y="1100.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">9 까마귀</text>
-<text x="760.0" y="1122.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
-<text x="812.0" y="1122.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">무서워서였는 · 숨이 막혀요 · 의심한 · 자긍이 · 자책</text>
-<text x="1386.0" y="1122.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">5</text>
-<text x="760.0" y="1144.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">세다</text>
-<text x="812.0" y="1144.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">기쁨 · 사랑의 · 사랑이 · 울음 · 의심한</text>
-<text x="1386.0" y="1144.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="end" font-weight="700">5</text>
-<text x="740.0" y="1166.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">10 투향</text>
-<text x="760.0" y="1188.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
-<text x="812.0" y="1188.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">사랑받을 · 죄책을 · 죄책이</text>
-<text x="1386.0" y="1188.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">3</text>
-<text x="64.0" y="1266.0" font-size="11" fill="#EDE7DC" fill-opacity="0.42" text-anchor="start">씨앗은 손으로 지었다 — 두려움·압도 · 평온 · 연민·고마움 · 경계·의심 · 절망·수치 · 놀람 · 사랑 · 슬픔 · 죄책 · 분노 · 장난 · 해방 · 소진·물러남 · 환희 · 자긍   |   오탐 교정: 「화가 」 「화를 」 14건이 전부 대화·최적화·실화·변화였다. 12-01 「고요」가 어미 「~고요」를 집어 103건 중 참이 0이었다. 12-03 「수치」=數値 4 · 「경계」=境界 3 · 「감사」=監査 2 · 고장난·말장난 2 · 위안도 1 · 인용 줄 2 를 걷었다.</text>
-<text x="64.0" y="1292.0" font-size="15" fill="#E8BC5C" fill-opacity="0.9" text-anchor="start">로터와 스테이터는 한 손잡이의 두 눈금이 아니다. 둘 다 있어야 돈다.</text>
-<text x="1416.0" y="1292.0" font-size="11" fill="#EDE7DC" fill-opacity="0.38" text-anchor="end">자 = chapters/ 전수 · 10 cluster(gcb #9 2026-05-02) · 생성기 scripts/09_rotor_stator.py · 2026-12-15</text>
+<text x="64.0" y="640.0" font-size="18" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">어느 장에서 무슨 감정이 섰나 — 장마다 1위에 금테를 둘렀다</text>
+<text x="64.0" y="662.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.5" text-anchor="start">빈 칸은 「안 쟀다」가 아니라 쟀는데 0 이다. 칸 색 = 그 칸을 가장 많이 말한 입, 짙기 = 낱말 수.</text>
+<text x="217.2" y="694.0" font-size="12" fill="#EDE7DC" fill-opacity="0.72" text-anchor="middle">1 거울</text>
+<text x="315.6" y="694.0" font-size="12" fill="#EDE7DC" fill-opacity="0.72" text-anchor="middle">2 망원경</text>
+<text x="414.0" y="694.0" font-size="12" fill="#EDE7DC" fill-opacity="0.72" text-anchor="middle">3 색유리</text>
+<text x="512.4" y="694.0" font-size="12" fill="#EDE7DC" fill-opacity="0.72" text-anchor="middle">4 시계</text>
+<text x="610.8" y="694.0" font-size="12" fill="#EDE7DC" fill-opacity="0.72" text-anchor="middle">5 101</text>
+<text x="709.2" y="694.0" font-size="12" fill="#EDE7DC" fill-opacity="0.72" text-anchor="middle">6 나비</text>
+<text x="807.6" y="694.0" font-size="12" fill="#EDE7DC" fill-opacity="0.72" text-anchor="middle">7 튤립</text>
+<text x="906.0" y="694.0" font-size="12" fill="#EDE7DC" fill-opacity="0.72" text-anchor="middle">8 안개</text>
+<text x="1004.4" y="694.0" font-size="12" fill="#EDE7DC" fill-opacity="0.72" text-anchor="middle">9 까마귀</text>
+<text x="1102.8" y="694.0" font-size="12" fill="#EDE7DC" fill-opacity="0.72" text-anchor="middle">10 투향</text>
+<text x="156.0" y="720.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">두려움·압도</text>
+<rect x="170.0" y="706.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.625"/>
+<rect x="170.0" y="706.0" width="94.4" height="19" rx="3" fill="none" stroke="#E8BC5C" stroke-width="1.8"/>
+<text x="217.2" y="720.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">6</text>
+<rect x="268.4" y="706.0" width="94.4" height="19" rx="3" fill="#C9B99A" fill-opacity="0.315"/>
+<rect x="268.4" y="706.0" width="94.4" height="19" rx="3" fill="none" stroke="#E8BC5C" stroke-width="1.8"/>
+<text x="315.6" y="720.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<rect x="366.8" y="706.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.703"/>
+<rect x="366.8" y="706.0" width="94.4" height="19" rx="3" fill="none" stroke="#E8BC5C" stroke-width="1.8"/>
+<text x="414.0" y="720.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">7</text>
+<rect x="465.2" y="706.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.315"/>
+<rect x="465.2" y="706.0" width="94.4" height="19" rx="3" fill="none" stroke="#E8BC5C" stroke-width="1.8"/>
+<text x="512.4" y="720.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<rect x="662.0" y="706.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.625"/>
+<rect x="662.0" y="706.0" width="94.4" height="19" rx="3" fill="none" stroke="#E8BC5C" stroke-width="1.8"/>
+<text x="709.2" y="720.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">6</text>
+<rect x="760.4" y="706.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.547"/>
+<rect x="760.4" y="706.0" width="94.4" height="19" rx="3" fill="none" stroke="#E8BC5C" stroke-width="1.8"/>
+<text x="807.6" y="720.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">5</text>
+<rect x="858.8" y="706.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.780"/>
+<rect x="858.8" y="706.0" width="94.4" height="19" rx="3" fill="none" stroke="#E8BC5C" stroke-width="1.8"/>
+<text x="906.0" y="720.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">8</text>
+<rect x="957.2" y="706.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.315"/>
+<rect x="957.2" y="706.0" width="94.4" height="19" rx="3" fill="none" stroke="#E8BC5C" stroke-width="1.8"/>
+<text x="1004.4" y="720.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<text x="156.0" y="743.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">평온</text>
+<rect x="366.8" y="729.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.392"/>
+<text x="414.0" y="743.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">3</text>
+<rect x="465.2" y="729.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.237"/>
+<text x="512.4" y="743.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<rect x="760.4" y="729.0" width="94.4" height="19" rx="3" fill="#E07AC8" fill-opacity="0.315"/>
+<text x="807.6" y="743.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<text x="156.0" y="766.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">연민·고마움</text>
+<rect x="662.0" y="752.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.237"/>
+<text x="709.2" y="766.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<text x="156.0" y="789.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">경계·의심</text>
+<rect x="366.8" y="775.0" width="94.4" height="19" rx="3" fill="#C9B99A" fill-opacity="0.237"/>
+<text x="414.0" y="789.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<rect x="465.2" y="775.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.237"/>
+<text x="512.4" y="789.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<rect x="760.4" y="775.0" width="94.4" height="19" rx="3" fill="#E07AC8" fill-opacity="0.315"/>
+<text x="807.6" y="789.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<rect x="957.2" y="775.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.315"/>
+<text x="1004.4" y="789.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<text x="156.0" y="812.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">절망·수치</text>
+<rect x="170.0" y="798.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.237"/>
+<text x="217.2" y="812.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<rect x="268.4" y="798.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.315"/>
+<text x="315.6" y="812.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<rect x="366.8" y="798.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.315"/>
+<text x="414.0" y="812.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<rect x="957.2" y="798.0" width="94.4" height="19" rx="3" fill="#E07AC8" fill-opacity="0.237"/>
+<text x="1004.4" y="812.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<text x="156.0" y="835.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">놀람</text>
+<rect x="662.0" y="821.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.470"/>
+<text x="709.2" y="835.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">4</text>
+<rect x="858.8" y="821.0" width="94.4" height="19" rx="3" fill="#E07AC8" fill-opacity="0.237"/>
+<text x="906.0" y="835.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<text x="156.0" y="858.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">사랑</text>
+<rect x="268.4" y="844.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.237"/>
+<text x="315.6" y="858.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<rect x="465.2" y="844.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.315"/>
+<text x="512.4" y="858.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<rect x="662.0" y="844.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.470"/>
+<text x="709.2" y="858.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">4</text>
+<rect x="760.4" y="844.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.315"/>
+<text x="807.6" y="858.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<rect x="858.8" y="844.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.315"/>
+<text x="906.0" y="858.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<rect x="957.2" y="844.0" width="94.4" height="19" rx="3" fill="#E07AC8" fill-opacity="0.315"/>
+<text x="1004.4" y="858.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<rect x="1055.6" y="844.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.237"/>
+<text x="1102.8" y="858.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<text x="156.0" y="881.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">슬픔</text>
+<rect x="366.8" y="867.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.315"/>
+<text x="414.0" y="881.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<rect x="858.8" y="867.0" width="94.4" height="19" rx="3" fill="#E07AC8" fill-opacity="0.237"/>
+<text x="906.0" y="881.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<text x="156.0" y="904.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">죄책</text>
+<rect x="957.2" y="890.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.237"/>
+<text x="1004.4" y="904.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<rect x="1055.6" y="890.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.315"/>
+<rect x="1055.6" y="890.0" width="94.4" height="19" rx="3" fill="none" stroke="#E8BC5C" stroke-width="1.8"/>
+<text x="1102.8" y="904.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">2</text>
+<text x="156.0" y="927.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">분노</text>
+<rect x="268.4" y="913.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.237"/>
+<text x="315.6" y="927.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<rect x="366.8" y="913.0" width="94.4" height="19" rx="3" fill="#C9B99A" fill-opacity="0.237"/>
+<text x="414.0" y="927.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<rect x="465.2" y="913.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.237"/>
+<text x="512.4" y="927.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<rect x="760.4" y="913.0" width="94.4" height="19" rx="3" fill="#E07AC8" fill-opacity="0.237"/>
+<text x="807.6" y="927.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<rect x="858.8" y="913.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.237"/>
+<text x="906.0" y="927.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<text x="156.0" y="950.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">장난</text>
+<rect x="465.2" y="936.0" width="94.4" height="19" rx="3" fill="#C9B99A" fill-opacity="0.237"/>
+<text x="512.4" y="950.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<text x="156.0" y="973.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">해방</text>
+<rect x="465.2" y="959.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.237"/>
+<text x="512.4" y="973.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<text x="156.0" y="996.1" font-size="12" fill="#EDE7DC" fill-opacity="0.26" text-anchor="end">소진·물러남</text>
+<text x="156.0" y="1019.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">환희</text>
+<rect x="957.2" y="1005.0" width="94.4" height="19" rx="3" fill="#E07AC8" fill-opacity="0.237"/>
+<text x="1004.4" y="1019.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<text x="156.0" y="1042.1" font-size="12" fill="#EDE7DC" fill-opacity="0.82" text-anchor="end">자긍</text>
+<rect x="858.8" y="1028.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.237"/>
+<text x="906.0" y="1042.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<rect x="957.2" y="1028.0" width="94.4" height="19" rx="3" fill="#F08A3C" fill-opacity="0.237"/>
+<text x="1004.4" y="1042.6" font-size="12" fill="#EDE7DC" fill-opacity="0.95" text-anchor="middle" font-weight="700">1</text>
+<line x1="168" y1="1053" x2="1152.0" y2="1053" stroke="#242422" stroke-width="1.5"/>
+<text x="156.0" y="1075.0" font-size="12" fill="#E8BC5C" fill-opacity="1.0" text-anchor="end" font-weight="700">이 장의 1위</text>
+<text x="217.2" y="1075.0" font-size="12" fill="#E8BC5C" fill-opacity="0.95" text-anchor="middle" font-weight="700">두려움·압도</text>
+<text x="315.6" y="1075.0" font-size="12" fill="#E8BC5C" fill-opacity="0.95" text-anchor="middle" font-weight="700">두려움·압도</text>
+<text x="414.0" y="1075.0" font-size="12" fill="#E8BC5C" fill-opacity="0.95" text-anchor="middle" font-weight="700">두려움·압도</text>
+<text x="512.4" y="1075.0" font-size="12" fill="#E8BC5C" fill-opacity="0.95" text-anchor="middle" font-weight="700">두려움·압도</text>
+<text x="610.8" y="1075.0" font-size="12" fill="#EDE7DC" fill-opacity="0.4" text-anchor="middle" font-weight="700">입을 안 뗐다</text>
+<text x="709.2" y="1075.0" font-size="12" fill="#E8BC5C" fill-opacity="0.95" text-anchor="middle" font-weight="700">두려움·압도</text>
+<text x="807.6" y="1075.0" font-size="12" fill="#E8BC5C" fill-opacity="0.95" text-anchor="middle" font-weight="700">두려움·압도</text>
+<text x="906.0" y="1075.0" font-size="12" fill="#E8BC5C" fill-opacity="0.95" text-anchor="middle" font-weight="700">두려움·압도</text>
+<text x="1004.4" y="1075.0" font-size="12" fill="#E8BC5C" fill-opacity="0.95" text-anchor="middle" font-weight="700">두려움·압도</text>
+<text x="1102.8" y="1075.0" font-size="12" fill="#E8BC5C" fill-opacity="0.95" text-anchor="middle" font-weight="700">죄책</text>
+<text x="156.0" y="1099.0" font-size="13" fill="#F0605A" fill-opacity="0.9" text-anchor="start">입을 뗀 9장 중 8장의 1위가 같다 — 「두려움·압도」. 장이 바뀌어도 맨 위는 거의 안 바뀐다.</text>
+<text x="1174.0" y="704.0" font-size="12" fill="#F0605A" fill-opacity="0.9" text-anchor="start">세의 것이 세다로 갔다 — 경계·의심</text>
+<text x="1174.0" y="760.0" font-size="12" fill="#F0605A" fill-opacity="0.9" text-anchor="start">05-02 에 세가 쥐었는데 지금 셋 다</text>
+<text x="1174.0" y="778.0" font-size="12" fill="#F0605A" fill-opacity="0.9" text-anchor="start">0 — 소진·물러남</text>
+<text x="1174.0" y="816.0" font-size="12" fill="#EDE7DC" fill-opacity="0.5" text-anchor="start">한 줄이 통째로 0 인 묶음 1 —</text>
+<text x="1174.0" y="834.0" font-size="12" fill="#EDE7DC" fill-opacity="0.5" text-anchor="start">소진·물러남</text>
+<text x="1174.0" y="872.0" font-size="12" fill="#EDE7DC" fill-opacity="0.5" text-anchor="start">05-02 도 0 이라 구멍이 아니라</text>
+<text x="1174.0" y="890.0" font-size="12" fill="#EDE7DC" fill-opacity="0.5" text-anchor="start">경계다.</text>
+<text x="64.0" y="1199.0" font-size="18" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">무슨 낱말이 이 수를 만들었나 — 원고에서 그대로 뽑았다</text>
+<text x="64.0" y="1221.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.5" text-anchor="start">× 는 같은 장에서 거듭 나온 횟수. 아래 낱말 말고 센 것은 없다.</text>
+<text x="64.0" y="1257.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">1 거울</text>
+<text x="84.0" y="1279.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
+<text x="136.0" y="1279.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">뜨끔했어요 · 서늘해요 · 체한 · 한심해서요</text>
+<text x="710.0" y="1279.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">4</text>
+<text x="84.0" y="1301.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="start" font-weight="700">세</text>
+<text x="136.0" y="1301.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">무서운×2 · 체한</text>
+<text x="710.0" y="1301.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="end" font-weight="700">3</text>
+<text x="64.0" y="1323.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">2 망원경</text>
+<text x="84.0" y="1345.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
+<text x="136.0" y="1345.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">눈물이 · 사랑하는데 · 억울한 · 울었어요</text>
+<text x="710.0" y="1345.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">4</text>
+<text x="84.0" y="1367.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="start" font-weight="700">세</text>
+<text x="136.0" y="1367.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">무서운 · 무서워요</text>
+<text x="710.0" y="1367.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="end" font-weight="700">2</text>
+<text x="64.0" y="1389.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">3 색유리</text>
+<text x="84.0" y="1411.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
+<text x="136.0" y="1411.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">무서웠어요×2 · 공포에 · 무서운 · 무서워요 · 부끄러움 · 숨이 막혔어요 · 슬픔이 · 안도시키면서 · 안도한</text>
+<text x="710.0" y="1411.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">11</text>
+<text x="84.0" y="1433.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="start" font-weight="700">세</text>
+<text x="136.0" y="1433.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">공포에서 · 미워할 · 슬퍼요 · 안도로 · 의심을</text>
+<text x="710.0" y="1433.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="end" font-weight="700">5</text>
+<text x="64.0" y="1455.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">4 시계</text>
+<text x="84.0" y="1477.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
+<text x="136.0" y="1477.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">공포 · 무서운 · 미워하던 · 사랑했던 · 숨이 트이더라고 · 의심하는 · 해방</text>
+<text x="710.0" y="1477.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">7</text>
+<text x="84.0" y="1499.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="start" font-weight="700">세</text>
+<text x="136.0" y="1499.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">사랑했을 · 장난</text>
+<text x="710.0" y="1499.0" font-size="12.5" fill="#C9B99A" fill-opacity="1.0" text-anchor="end" font-weight="700">2</text>
+<text x="64.0" y="1521.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">5 101</text>
+<text x="136.0" y="1521.0" font-size="12" fill="#EDE7DC" fill-opacity="0.42" text-anchor="start">대사 없음 — 이 장의 감정은 임자가 안 적힌 1인칭 문장에 있다</text>
+<text x="64.0" y="1543.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">6 나비</text>
+<text x="760.0" y="1257.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
+<text x="812.0" y="1257.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">무서운×2 · 감사합니다 · 겁이 · 공포를 · 놀라운 · 놀라워요 · 불안이에요 · 사랑은 · 사랑이</text>
+<text x="1386.0" y="1257.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">13</text>
+<text x="760.0" y="1279.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">세다</text>
+<text x="812.0" y="1279.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">놀라워요×2</text>
+<text x="1386.0" y="1279.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="end" font-weight="700">2</text>
+<text x="740.0" y="1301.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">7 튤립</text>
+<text x="760.0" y="1323.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
+<text x="812.0" y="1323.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">두려움의 · 무서워요 · 무서웠습니다 · 사랑은 · 서늘했어요</text>
+<text x="1386.0" y="1323.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">5</text>
+<text x="760.0" y="1345.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">세다</text>
+<text x="812.0" y="1345.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">경계한 · 무서워하는 · 미워하지 · 사랑인데 · 안도해요 · 안도했어요 · 의심을</text>
+<text x="1386.0" y="1345.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="end" font-weight="700">7</text>
+<text x="740.0" y="1367.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">8 안개</text>
+<text x="760.0" y="1389.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
+<text x="812.0" y="1389.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">뜨끔해진다 · 뜨끔했어요 · 불안을 · 불안의 · 불안이 · 불안이다 · 아끼던 · 자랑하던 · 화를 냈을</text>
+<text x="1386.0" y="1389.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">9</text>
+<text x="760.0" y="1411.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">세다</text>
+<text x="812.0" y="1411.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">겁이 · 놀라게 · 무서워 · 사랑에 · 슬픔</text>
+<text x="1386.0" y="1411.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="end" font-weight="700">5</text>
+<text x="740.0" y="1433.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">9 까마귀</text>
+<text x="760.0" y="1455.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
+<text x="812.0" y="1455.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">무서워서였는 · 숨이 막혀요 · 의심한 · 자긍이 · 자책</text>
+<text x="1386.0" y="1455.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">5</text>
+<text x="760.0" y="1477.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">세다</text>
+<text x="812.0" y="1477.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">기쁨 · 사랑의 · 사랑이 · 울음 · 의심한</text>
+<text x="1386.0" y="1477.0" font-size="12.5" fill="#E07AC8" fill-opacity="1.0" text-anchor="end" font-weight="700">5</text>
+<text x="740.0" y="1499.0" font-size="13.5" fill="#E8BC5C" fill-opacity="1.0" text-anchor="start" font-weight="700">10 투향</text>
+<text x="760.0" y="1521.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다</text>
+<text x="812.0" y="1521.0" font-size="12.5" fill="#EDE7DC" fill-opacity="0.82" text-anchor="start">사랑받을 · 죄책을 · 죄책이</text>
+<text x="1386.0" y="1521.0" font-size="12.5" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">3</text>
+<text x="64.0" y="1599.0" font-size="11" fill="#EDE7DC" fill-opacity="0.42" text-anchor="start">씨앗은 손으로 지었다 — 두려움·압도 · 평온 · 연민·고마움 · 경계·의심 · 절망·수치 · 놀람 · 사랑 · 슬픔 · 죄책 · 분노 · 장난 · 해방 · 소진·물러남 · 환희 · 자긍   |   오탐 교정: 「화가 」 「화를 」 14건이 전부 대화·최적화·실화·변화였다. 12-01 「고요」가 어미 「~고요」를 집어 103건 중 참이 0이었다. 12-03 「수치」=數値 4 · 「경계」=境界 3 · 「감사」=監査 2 · 고장난·말장난 2 · 위안도 1 · 인용 줄 2 를 걷었다.</text>
+<text x="1416.0" y="1625.0" font-size="11" fill="#EDE7DC" fill-opacity="0.38" text-anchor="end">자 = chapters/ 전수 · 10 cluster(gcb #9 2026-05-02) · 생성기 scripts/09_rotor_stator.py · 2026-12-15</text>
 </svg>

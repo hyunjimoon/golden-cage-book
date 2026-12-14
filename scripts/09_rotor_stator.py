@@ -95,6 +95,18 @@ FIRST = ("나는", "내가", "나를", "나도", "나에게", "나한테", "내 
 W, LX = 1480, 64
 
 
+def wrap(s, n):
+    """글자 수로 접는다 — 오른쪽 메모가 격자를 안 밀고 서게."""
+    out, line = [], ""
+    for word in s.split(" "):
+        if len(line) + len(word) > n and line:
+            out.append(line); line = word
+        else:
+            line = (line + " " + word).strip()
+    out.append(line)
+    return out
+
+
 def esc(s): return s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
 
 
@@ -405,10 +417,16 @@ def build(per, prof, ev, vec, why=""):
     ends.sort()
     for i in range(1, len(ends)):
         ends[i][0] = max(ends[i][0], ends[i - 1][0] + 21)
+    # 2026-12-15 — 합계를 끝점에 붙여 놨더니 **10장 값으로 읽혔다**(「다 61」 옆 실값은 3).
+    #   끝점엔 이름만 두고 합계는 범례로 뗀다.
     for ey, ex, who, col, tot in ends:
-        o.append(t(ex + 15, ey + 5, f"{who}  {tot}", 15, col, bold=True))
+        o.append(t(ex + 15, ey + 5, who, 15, col, bold=True))
     o.append(t(px0 - 24, TOP - 30, "감정", 12, INK, anc="end", op=.5))
     o.append(t(px0 - 24, TOP - 16, "낱말 수", 12, INK, anc="end", op=.5))
+    o.append(t(px0 + 8, TOP + 16,
+               "열 장 합계 " + " · ".join(f"{w} {sum(per[(c, w)] for c, _ in CHS)}"
+                                      for w, _c in CAST),
+               11.5, INK, op=.45))
 
     # 꼭대기에만 낱말을 단다
     for who, col in CAST:
@@ -438,53 +456,86 @@ def build(per, prof, ev, vec, why=""):
     for c, name in CHS:
         o.append(t(xs[c], BOT + 26, name, 13, INK, anc="middle", op=.72))
 
-    # ══ 판 둘 — 열 칸
+    # ══ 판 둘 — 장 × 감정 격자
+    # 🚨 2026-12-15 — 여기 있던 막대는 **열 장을 합친 것**이라 「어느 장을 고칠까」에 답을 못 했다.
+    #    눈이 가장 먼저 닿는 칸(가장 큰 막대)이 장을 안 가리키는 수였다. 장을 되돌려 준다.
+    #    ⚠️ 빈 칸은 「안 쟀다」가 아니라 **쟀는데 0** 이다 — 이 격자는 열 장 × 묶음 열다섯을 다 돈다.
     CY = BOT + 124
-    o.append(t(LX, CY, "열 칸에 누가 사나 — 세의 전유가 세다로 옮겨 갔다", 18, INK, bold=True))
-    live = [(n, note) for n, _s, note in CLUSTERS
-            if any(prof.get((w, n), 0) for w, _ in CAST)]
+    o.append(t(LX, CY, "어느 장에서 무슨 감정이 섰나 — 장마다 1위에 금테를 둘렀다", 18, INK, bold=True))
+    o.append(t(LX, CY + 22,
+               "빈 칸은 「안 쟀다」가 아니라 쟀는데 0 이다. 칸 색 = 그 칸을 가장 많이 말한 입, "
+               "짙기 = 낱말 수.", 12.5, INK, op=.5))
     dead = [n for n, _s, _x in CLUSTERS
             if not any(prof.get((w, n), 0) for w, _ in CAST)]
-    cw = (W - 2 * LX - 300) / max(len(live), 1)
-    base = CY + 150
-    cmx = max([prof.get((w, n), 0) for n, _x in live for w, _ in CAST] + [1])
-    for g in (0, 5, 10):
-        if g > cmx: continue
-        y = base - (base - CY - 44) * g / cmx
-        o.append(f'<line x1="{LX}" y1="{y:.1f}" x2="{LX+cw*len(live):.1f}" y2="{y:.1f}" '
-                 f'stroke="{GRID}" stroke-width="1"/>')
-        o.append(t(LX - 8, y + 4, str(g), 11, INK, anc="end", op=.45))
-    for i, (name, note) in enumerate(live):
-        cx = LX + cw * (i + .5)
-        for j, (who, col) in enumerate(CAST):
-            v = prof.get((who, name), 0)
-            bw, bx = cw * .22, cx + (j - 1) * cw * .25
-            h = (base - CY - 44) * v / cmx
-            if v:
-                o.append(f'<rect x="{bx-bw/2:.1f}" y="{base-h:.1f}" width="{bw:.1f}" '
-                         f'height="{max(h,2.5):.1f}" fill="{col}" rx="2"/>')
-                o.append(t(bx, base - max(h, 2.5) - 6, str(v), 11.5, col, anc="middle", bold=True))
-        o.append(t(cx, base + 20, name, 12, INK, anc="middle", op=.78))
-        if note:
-            o.append(t(cx, base + 38, note, 10.5, NO, anc="middle", op=.9))
-    o.append(f'<line x1="{LX}" y1="{base}" x2="{LX+cw*len(live):.1f}" y2="{base}" '
+    GL, RNOTE = LX + 104, 264
+    GW = W - LX - RNOTE - GL
+    gw, rowh, gtop = GW / len(CHS), 23, CY + 64
+    cell = {(c, k): sum(vec[(c, w)][k] for w, _ in CAST)
+            for c, _ in CHS for k in range(len(CLUSTERS))}
+    cmx = max(list(cell.values()) + [1])
+    top1 = {}
+    for c, _ in CHS:
+        k = max(range(len(CLUSTERS)), key=lambda j: cell[(c, j)])
+        top1[c] = k if cell[(c, k)] else None
+    for i, (c, name) in enumerate(CHS):
+        o.append(t(GL + gw * (i + .5), gtop - 10, name, 12, INK, anc="middle", op=.72))
+    for k, (name, _sd, _nt) in enumerate(CLUSTERS):
+        y = gtop + rowh * k
+        empty = not any(cell[(c, k)] for c, _ in CHS)
+        o.append(t(GL - 12, y + rowh * .7, name, 12, INK, anc="end",
+                   op=.26 if empty else .82))
+        for i, (c, _) in enumerate(CHS):
+            v = cell[(c, k)]
+            if not v:
+                continue
+            x = GL + gw * i
+            col = max(CAST, key=lambda wc: vec[(c, wc[0])][k])[1]
+            o.append(f'<rect x="{x+2:.1f}" y="{y+2:.1f}" width="{gw-4:.1f}" '
+                     f'height="{rowh-4}" rx="3" fill="{col}" '
+                     f'fill-opacity="{.16 + .62 * v / cmx:.3f}"/>')
+            if top1[c] == k:
+                o.append(f'<rect x="{x+2:.1f}" y="{y+2:.1f}" width="{gw-4:.1f}" '
+                         f'height="{rowh-4}" rx="3" fill="none" stroke="{HI}" '
+                         f'stroke-width="1.8"/>')
+            o.append(t(x + gw / 2, y + rowh * .72, str(v), 12, INK,
+                       anc="middle", bold=True, op=.95))
+    gbot = gtop + rowh * len(CLUSTERS)
+    o.append(f'<line x1="{GL}" y1="{gbot+4}" x2="{GL+GW:.1f}" y2="{gbot+4}" '
              f'stroke="{GRID}" stroke-width="1.5"/>')
-    rx2 = LX + cw * len(live) + 36
-    # 🚨 2026-12-03 — 이 자리에 손으로 적은 문장 셋이 있었고, 수가 움직이자 둘이 거짓이 됐다
-    #    (「장난이 세에게 생겼다」 — 적중은 고장난·말장난뿐 · 「연민·고마움이 세다로 갔다」 — 그 둘은 監査).
-    #    판이 제 수와 따로 늙지 않게, 이제 문장을 prof 에서 짓는다.
+    o.append(t(GL - 12, gbot + 26, "이 장의 1위", 12, HI, anc="end", bold=True))
+    for i, (c, _) in enumerate(CHS):
+        k = top1[c]
+        o.append(t(GL + gw * (i + .5), gbot + 26,
+                   CLUSTERS[k][0] if k is not None else "입을 안 뗐다",
+                   12, HI if k is not None else INK, anc="middle", bold=True,
+                   op=.95 if k is not None else .4))
+    # 2026-12-15 — 격자를 세우자마자 1위가 거의 한 칸으로 몰렸다. 그게 이 판의 소득이라
+    #   손으로 적지 않고 **세어서** 적는다. 몰린 칸이 바뀌면 문장도 같이 바뀐다.
+    spoke = [c for c, _ in CHS if top1[c] is not None]
+    if spoke:
+        hot = max({top1[c] for c in spoke},
+                  key=lambda k: sum(top1[c] == k for c in spoke))
+        same = sum(top1[c] == hot for c in spoke)
+        o.append(t(GL - 12, gbot + 50,
+                   f"입을 뗀 {len(spoke)}장 중 {same}장의 1위가 같다 — "
+                   f"「{CLUSTERS[hot][0]}」. 장이 바뀌어도 맨 위는 거의 안 바뀐다.",
+                   13, NO if same * 2 > len(spoke) else INK, op=.9))
+    base = gbot + 74
+    rx2 = GL + GW + 22
     old0502 = [n for n, _s2, note in CLUSTERS if note.startswith("05-02")]
     gone  = [n for n in old0502 if not any(prof.get((w, n), 0) for w, _c in CAST)]
     moved = [n for n in old0502 if prof.get(("세다", n), 0) > prof.get(("세", n), 0)]
     says = []
-    if gone:
-        says.append(("05-02 에 세가 가졌던 칸인데 지금 셋 다 0 — " + " · ".join(gone), NO))
     if moved:
         says.append(("세의 것이 세다로 갔다 — " + " · ".join(moved), NO))
-    says.append(("0 인 칸 " + str(len(dead)) + " — " + " · ".join(dead), INK))
+    if gone:
+        says.append(("05-02 에 세가 쥐었는데 지금 셋 다 0 — " + " · ".join(gone), NO))
+    says.append(("한 줄이 통째로 0 인 묶음 " + str(len(dead)) + " — " + " · ".join(dead), INK))
     says.append(("05-02 도 0 이라 구멍이 아니라 경계다.", INK))
     for k, (txt, col) in enumerate(says):
-        o.append(t(rx2, CY + 46 + k * 30, txt, 12.5, col, op=.9 if col != INK else .5))
+        for j, piece in enumerate(wrap(txt, 22)):
+            o.append(t(rx2, CY + 64 + k * 56 + j * 18, piece, 12, col,
+                       op=.9 if col != INK else .5))
 
     # ══ 판 셋 — 낱말
     EY = base + 76
@@ -518,8 +569,6 @@ def build(per, prof, ev, vec, why=""):
                "12-01 「고요」가 어미 「~고요」를 집어 103건 중 참이 0이었다. "
                "12-03 「수치」=數値 4 · 「경계」=境界 3 · 「감사」=監査 2 · 고장난·말장난 2 · 위안도 1 · 인용 줄 2 를 걷었다.",
                11, INK, op=.42))
-    o.append(t(LX, H - 26, "로터와 스테이터는 한 손잡이의 두 눈금이 아니다. 둘 다 있어야 돈다.",
-               15, HI, op=.9))
     o.append(t(W - LX, H - 26,
                f"자 = chapters/ 전수 · 10 cluster(gcb #9 2026-05-02) · "
                f"생성기 scripts/09_rotor_stator.py · {DREW}", 11, INK, anc="end", op=.38))
