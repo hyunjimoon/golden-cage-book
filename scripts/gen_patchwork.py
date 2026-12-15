@@ -40,17 +40,46 @@ DOT = {"ch1_mirror_cage": "#6A86FF", "ch6_butterfly_nest": "#6A86FF",
        "ch5_mirror_nest": "#B9C2CE", "ch10_mirror_close": "#B9C2CE"}
 
 
+def _frag(txt, i):
+    """닻이 올라탄 줄에서 **닻에 가장 가까운 구절**을 뗀다.
+
+    2026-12-15 — 그전까지 `re.findall` 로 번호만 긁고 **자리를 버렸다.** 그래서 천의
+    상(像)이 「장」이었고, 세 층 지도의 선(`rd="파일｜문장조각"`)과 종류가 달랐다.
+    막은 것은 자료가 아니라 이 자였다 — 실측하니 닻 전부가 제 구절을 그 장에서 유일하게 쥔다.
+    🚫 줄**번호**는 안 쓴다 — 원고가 한 줄만 움직여도 썩는다. 구절은 따라온다.
+    """
+    ls = txt.rfind("\n", 0, i) + 1
+    return re.sub(r"<sup>.*$", "", txt[ls:i]).rstrip()[-26:].strip()
+
+
 def laid():
-    """깔린 자리 = 공개면 본문이 실제로 가리키는 곳. 글이 선언한 자리가 아니다."""
-    out = {}
+    """깔린 자리 = 공개면 본문이 실제로 가리키는 곳. 글이 선언한 자리가 아니다.
+
+    돌려주는 것 둘 — 장(어느 방) 과 **구절**(그 방 어느 줄). 구절이 상을 줄로 내린다.
+    """
+    out, rdx = {}, {}
     for p in glob.glob(os.path.join(ROOT, "chapters", "ch*.md")):
         ch = os.path.basename(p)[:-3]
         if ch not in CH:
             continue
         s = io.open(p, encoding="utf-8").read()
-        for n in re.findall(r"docs/essays/(\d+)_", s):
-            out.setdefault(n, set()).add(ch)
-    return out
+        for m in re.finditer(r"docs/essays/(\d+)_", s):
+            out.setdefault(m.group(1), set()).add(ch)
+            rdx.setdefault(m.group(1), set()).add((ch, _frag(s, m.start())))
+    return out, rdx
+
+
+def layer_of(seats):
+    """실 = 한 자리 · 천 = 두 자리 이상. **새 단위가 아니라 고치를 장으로 묶은 것**이다."""
+    return "천" if len(seats) > 1 else "실"
+
+
+def pair_of(seats):
+    """거울짝 p↔p+5 에 떨어지나. 장 둘일 때만 묻는다 — 셋 이상이면 가로지르는 것이다."""
+    ns = sorted(int(c[2:].split("_")[0]) for c in seats)
+    if len(ns) == 2 and ns[1] - ns[0] == 5:
+        return "✅ %d↔%d" % tuple(ns)
+    return "✗ 가로지른다" if len(ns) > 1 else "—"
 
 
 def declared():
@@ -213,7 +242,7 @@ def build():
        안 뒤집었다. 뒤집으면 「열셋 실패」로 읽히고, 그건 docs/README 가 버린 읽기다.
        순서는 한 줄이면 바뀐다 — `for seg in (DONE, TODO)` 를 뒤집으면 된다.
     """
-    L, D, rows = laid(), declared(), patches()
+    (L, RD), D, rows = laid(), declared(), patches()
     full = sum(1 for n, _, _, _ in rows if n in L)
     seats = sum(len(v) for v in L.values())
     thin = sum(1 for c in ORDER if sum(1 for v in L.values() if c in v) <= 1)
@@ -238,10 +267,12 @@ def build():
 
     def seat_html(n):
         where = sorted(L.get(n, ()), key=ORDER.index)
+        frag = dict(RD.get(n, ()))
         return " ".join(
             f'<span style="white-space:nowrap"><i style="display:inline-block;width:7px;'
             f'height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;'
-            f'background:{DOT[c]}"></i>{CH[c]}</span>' for c in where)
+            f'background:{DOT[c]}"></i>{CH[c]}</span>'
+            + (f' <code>{frag[c]}</code>' if frag.get(c) else '') for c in where)
 
     def decl_html(n):
         """선언은 **빈 점**으로 그린다 — 찬 점(깔림)과 눈으로 갈려야 한 표에 같이 설 수 있다."""
@@ -255,10 +286,13 @@ def build():
     def table(items, cols, empty, cell):
         if not items:
             return f"_{empty}_\n"
-        out = [f"| 천 | 글 | 감정 | {cols} |", "|:--:|:--|:--|:--|"]
+        out = [f"| 천 | 글 | 감정 | 층 | 짝 | {cols} |", "|:--:|:--|:--|:--:|:--|:--|"]
         for n, slug, title, emo in items:
+            seats = L.get(n, ())
+            lay = layer_of(seats) if seats else "—"
+            par = pair_of(seats) if seats else "—"
             out.append(f"| **{n}** | [{title}]({BASE}docs/essays/{slug}) | "
-                       f"{emo or '—'} | {cell(n)} |")
+                       f"{emo or '—'} | {lay} | {par} | {cell(n)} |")
         return "\n".join(out) + "\n"
 
     def done_cell(n):
