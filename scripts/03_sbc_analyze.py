@@ -445,7 +445,11 @@ def update_html(results: dict, retro: dict):
     #    2026-12-15 신설. 그전까지 「숫자가 10-29 것」이라는 사실은 **코드 주석에만** 있었고,
     #    판을 여는 사람은 두 달 묵은 순위를 오늘 것으로 읽었다 — 파일에 있다는 것과
     #    읽는 이가 본다는 것은 다른 수다. 성공한 실행만 이 날을 옮긴다(아래 전량 성공 문턱).
-    mlines = ["const MEASURED = {", f"  date:'{datetime.date.today().isoformat()}',", "};"]
+    #    ⚠️ 2026-12-15 — **채점자도 같이 적는다.** 날짜만 적으면 띠가 「며칠 묵었나」는 말해도
+    #       「이 자로 재현되나」는 못 말한다. 10-29 분은 크레딧이 0이라 MODEL 이 아니라 다른
+    #       모델이 쟀고, 그 사실이 **코드 주석에만** 있어 판에서는 안 보였다. 그게 더 큰 빚이다.
+    mlines = ["const MEASURED = {", f"  by:'{MODEL}',",
+              f"  date:'{datetime.date.today().isoformat()}',", "};"]
 
     for name, block in (("DATA", "\n".join(lines)), ("FIELD_DATA", "\n".join(flines)),
                         ("RETRO", "\n".join(rlines)), ("RETRO_SRC", "\n".join(slines)),
