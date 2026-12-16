@@ -16,7 +16,9 @@
 
 ## 3장
 
-**인용 3-1** — Dennis V. Lindley, *Making Decisions*, 2판 (Wiley, 1991). 「크롬웰의 규칙」은 린들리의 작명이며, 크롬웰이 1650년 스코틀랜드 교회에 보낸 서한의 "I beseech you, in the bowels of Christ, think it possible you may be mistaken"에서 왔다. 본문의 우리말은 그 문장의 *의역*이다. 「신념 ≠ 확신」의 가르기는 이 책의 구분이다.
+**인용 3-1** — 막스 베버(Max Weber), 『직업으로서의 정치』(*Politik als Beruf*, 1919)— 「신념윤리」와 「책임윤리」, 실패했을 때의 두 대답, 「정치적 영아」, 그리고 둘이 맞섬이 아니라 보완이라는 결론이 모두 이 강연에 있다. 인용은 Owen & Strong 영역본(*The Vocation Lectures*, Hackett 2004)으로 대조했고, 우리말 판본의 쪽수는 아직 안 떴다.
+
+**인용 3-2** — Dennis V. Lindley, *Making Decisions*, 2판 (Wiley, 1991). 「크롬웰의 규칙」은 린들리의 작명이며, 크롬웰이 1650년 스코틀랜드 교회에 보낸 서한의 "I beseech you, in the bowels of Christ, think it possible you may be mistaken"에서 왔다. 본문의 우리말은 그 문장의 *의역*이다. 「신념 ≠ 확신」의 가르기는 이 책의 구분이다.
 
 ## 5장
 
