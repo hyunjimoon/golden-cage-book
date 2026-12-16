@@ -12,8 +12,8 @@
 </style>
 <rect width="1010" height="750" fill="#F3EEE3"/>
 <text x="44" y="52" class="ttl">열 장은 한 바퀴다</text>
-<text x="966" y="84" text-anchor="end" class="xs">작업본 기준 · 미커밋 1장</text>
-<text x="44" y="84" class="sub">여덟 방은 말하고, <tspan font-weight="700" fill="#8A6A12">두 이음새는 말하지 않는다</tspan>. 세로 한 칸이 거울짝이다.</text>
+<text x="966" y="84" text-anchor="end" class="xs">HEAD 와 같음</text>
+<text x="44" y="84" class="sub">여덟 방은 말하고, <tspan font-weight="700" fill="#8A6A12">두 거울면에서 척도가 부서진다</tspan>. 세로 한 칸이 거울짝이다.</text>
 <text transform="rotate(-90 40 235)" x="40" y="235" text-anchor="middle" class="row">1부 · 새장 — 빌린다</text>
 <text transform="rotate(-90 40 430)" x="40" y="430" text-anchor="middle" class="row">2부 · 둥지 — 갚는다</text>
 <line x1="251.0" y1="279.0" x2="251.0" y2="386.0" stroke="#0026FB" stroke-width="3" opacity="0.55"/>
@@ -63,7 +63,7 @@
 <text x="575.0" y="257.0" text-anchor="middle" class="ch" fill="#F82218">3</text>
 <text x="575.0" y="133.0" text-anchor="middle" class="nm">색유리</text>
 <text x="575.0" y="154.0" text-anchor="middle" class="sm">빌린 확신</text>
-<text x="575.0" y="174.0" text-anchor="middle" class="xs">대사 88줄</text>
+<text x="575.0" y="174.0" text-anchor="middle" class="xs">대사 97줄</text>
 <circle cx="737.0" cy="235.0" r="40" fill="#FFFFFF" fill-opacity="0.62" stroke="#006610" stroke-width="2.6"/>
 <text x="737.0" y="230.0" text-anchor="middle" font-size="24">⏱️</text>
 <text x="737.0" y="257.0" text-anchor="middle" class="ch" fill="#006610">4</text>
@@ -117,6 +117,6 @@
 <text x="575.0" y="609.0" text-anchor="middle" class="sm" fill="#8A6A12" font-weight="700">마지막 문을 열면 첫 방이다</text>
 <line x1="44" y1="666" x2="966" y2="666" stroke="#8A6A12" stroke-width="1" opacity="0.4"/>
 <text x="44" y="692" class="sm">세로 한 칸이 거울짝이다 — <tspan fill="#2b2620">중심을 지나 뒤집으면</tspan> 짝이 된다. 책을 한 줄로 늘어놓고 <tspan fill="#2b2620" font-weight="700">가운데서 접으면</tspan> 이 사다리가 된다.</text>
-<text x="44" y="712" class="sm">아랫줄이 굵은 쪽, 곧 둥지다. 5번과 10번은 방이 아니라 <tspan font-weight="700" fill="#8A6A12">이음새</tspan>다 — 5장은 대사가 <tspan font-weight="700" fill="#8A6A12">0줄</tspan>로 열 장 중 가장 짧고, 10장은 §1 에 대사가 <tspan font-weight="700" fill="#8A6A12">7줄</tspan> 섰다.</text>
+<text x="44" y="712" class="sm">아랫줄이 굵은 쪽, 곧 둥지다. 5번과 10번은 방이 아니라 <tspan font-weight="700" fill="#8A6A12">거울면</tspan>이다 — 5장은 대사가 <tspan font-weight="700" fill="#8A6A12">0줄</tspan>로 열 장 중 가장 짧고, 10장은 §1 에 대사가 <tspan font-weight="700" fill="#8A6A12">7줄</tspan> 섰다.</text>
 <text x="44" y="732" class="sm" fill="#2b2620" font-weight="700">빌린 것을 갚으면, 새장이 둥지가 된다.</text>
 </svg>
