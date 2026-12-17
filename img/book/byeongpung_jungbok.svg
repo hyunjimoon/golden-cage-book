@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 476" width="1180" height="476" font-family="-apple-system,&quot;Apple SD Gothic Neo&quot;,&quot;Noto Sans KR&quot;,sans-serif">
+<rect width="1180" height="476" fill="#ffffff"/>
+<text x="34" y="32" font-size="19" font-weight="700" fill="#0a0a0a">독자 병풍 — 관측 9 를 관측 4 와 한 사건으로 묶은 전과 후</text>
+<text x="34" y="58" font-size="15" font-weight="700" fill="#0a0a0a">전 — 3장과 8장을 따로 센다</text>
+<rect x="34" y="76" width="520" height="300" fill="none" stroke="#d3d3d3"/>
+<line x1="34" y1="226" x2="554" y2="226" stroke="#848484" stroke-dasharray="4 5" stroke-width="1"/>
+<polyline points="52,226.0 92,264.5 133,298.2 173,264.5 213,206.4 254,169.8 294,187.5 334,153.8 375,139.7 415,117.2 455,101.9 496,117.2 536,108.8" fill="none" stroke="#0026FB" stroke-width="2.4"/>
+<circle cx="52" cy="226.0" r="3.4" fill="#0026FB"/>
+<circle cx="92" cy="264.5" r="3.4" fill="#0026FB"/>
+<circle cx="133" cy="298.2" r="3.4" fill="#0026FB"/>
+<circle cx="173" cy="264.5" r="3.4" fill="#0026FB"/>
+<circle cx="213" cy="206.4" r="3.4" fill="#0026FB"/>
+<circle cx="254" cy="169.8" r="3.4" fill="#0026FB"/>
+<circle cx="294" cy="187.5" r="3.4" fill="#0026FB"/>
+<circle cx="334" cy="153.8" r="3.4" fill="#0026FB"/>
+<circle cx="375" cy="139.7" r="3.4" fill="#0026FB"/>
+<circle cx="415" cy="117.2" r="5" fill="#491786"/>
+<circle cx="455" cy="101.9" r="3.4" fill="#0026FB"/>
+<circle cx="496" cy="117.2" r="3.4" fill="#0026FB"/>
+<circle cx="536" cy="108.8" r="3.4" fill="#0026FB"/>
+<text x="415" y="103" font-size="12.5" font-weight="700" fill="#491786" text-anchor="middle">관측 9</text>
+<text x="536" y="95" font-size="19" font-weight="700" fill="#0026FB" text-anchor="end">89%</text>
+<text x="34" y="400" font-size="12.5" fill="#848484">순 8칸 · 관측 9 는 → 2칸</text>
+<text x="606" y="58" font-size="15" font-weight="700" fill="#0a0a0a">후 — 8장은 0칸</text>
+<rect x="606" y="76" width="520" height="300" fill="none" stroke="#d3d3d3"/>
+<line x1="606" y1="226" x2="1126" y2="226" stroke="#848484" stroke-dasharray="4 5" stroke-width="1"/>
+<polyline points="624,226.0 664,264.5 705,298.2 745,264.5 785,206.4 826,169.8 866,187.5 906,153.8 947,139.7 987,139.7 1027,117.2 1068,139.7 1108,127.5" fill="none" stroke="#0026FB" stroke-width="2.4"/>
+<circle cx="624" cy="226.0" r="3.4" fill="#0026FB"/>
+<circle cx="664" cy="264.5" r="3.4" fill="#0026FB"/>
+<circle cx="705" cy="298.2" r="3.4" fill="#0026FB"/>
+<circle cx="745" cy="264.5" r="3.4" fill="#0026FB"/>
+<circle cx="785" cy="206.4" r="3.4" fill="#0026FB"/>
+<circle cx="826" cy="169.8" r="3.4" fill="#0026FB"/>
+<circle cx="866" cy="187.5" r="3.4" fill="#0026FB"/>
+<circle cx="906" cy="153.8" r="3.4" fill="#0026FB"/>
+<circle cx="947" cy="139.7" r="3.4" fill="#0026FB"/>
+<circle cx="987" cy="139.7" r="5" fill="#491786"/>
+<circle cx="1027" cy="117.2" r="3.4" fill="#0026FB"/>
+<circle cx="1068" cy="139.7" r="3.4" fill="#0026FB"/>
+<circle cx="1108" cy="127.5" r="3.4" fill="#0026FB"/>
+<text x="987" y="126" font-size="12.5" font-weight="700" fill="#491786" text-anchor="middle">관측 9</text>
+<text x="1108" y="113" font-size="19" font-weight="700" fill="#0026FB" text-anchor="end">83%</text>
+<text x="606" y="400" font-size="12.5" fill="#848484">순 6칸 · 관측 9 는 0칸</text>
+<text x="34" y="448" font-size="13" fill="#848484">8장의 「조건 한 줄」은 3장에서 이미 센 사건이다. 순 8칸 가운데 다섯이 그 한 사건에서 나왔다.</text>
+<text x="34" y="466" font-size="13" fill="#848484">아래쪽 54 대 53 은 거의 안 움직인다 — 부푼 것은 폭의 위쪽뿐이다. 잰 날 2026-12-17</text>
+</svg>
