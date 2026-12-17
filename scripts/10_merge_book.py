@@ -23,9 +23,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CH   = ROOT / "chapters"
 
 # 「질문과 답」(앞) ↔ 「답과 질문」(뒤) 이 짝이라 앞뒤가 이렇게 선다.
+# ⚰️ 2026-12-17 — "ch0_intro.md"(머릿말)를 차례에서 내렸다. 2026-12-12 룰링으로 머릿말은
+#   「질문과 답」에 합쳐졌고(sync 124행) vault 쪽은 접은 층으로만 남았다. 차례에만 남아
+#   **조각 13/14** 를 다섯 날 동안 찍고 있었다 — 본문 경로는 그때마다 종료 1 로 멈췄으니
+#   **docx 가 덜 구워진 게 아니라 아예 안 구워지고 있었다.** reader.html 의 별칭
+#   ch0_intro ➔ ch0_prologue 는 옛 주소용이라 그대로 둔다.
 ORDER = [
-    "ch0_intro.md",          # 머릿말
-    "ch0_prologue.md",       # 질문과 답
+    "ch0_prologue.md",       # 질문과 답 (2026-12-12 에 머릿말을 합쳤다)
     "ch0_characters.md",     # 인물소개
     "ch1_mirror_cage.md", "ch2_telescope_cage.md", "ch3_glass_cage.md",
     "ch4_clock_cage.md",  "ch5_mirror_nest.md",    "ch6_butterfly_nest.md",
