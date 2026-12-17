@@ -535,7 +535,9 @@ const CHAPTERS = {
   7:  {emoji:'🧅', name:'튤립둥지',        work:'268 검은 튤립',   unit:'atom',   part:'2부 둥지',  prior:'post', color:'#B0821F', grp:'nest', order:['seda','da']},
   8:  {emoji:'🌫️', name:'안개둥지',        work:'안개(Niebla)',    unit:'cell',   part:'2부 둥지',  prior:'post', color:'#C8102E', grp:'nest', order:['seda','da']},
   9:  {emoji:'🐦‍⬛', name:'까마귀둥지',      work:'삼국유사',        unit:'second', part:'2부 둥지',  prior:'post', color:'#8A8A96', grp:'nest', order:['seda','da']},
-  10: {emoji:'🧫', name:'101₃호 — 투향',   work:'077 1984',        unit:'bit',    part:'마디 · 🔥', prior:'pre',  color:'#D9542B', grp:'axis', order:['seda']}
+  /* 2026-12-17 — 10장도 세다 혼자로 서 있었다. 꼬리표는 **다 5 · 세다 2** 라 말하는 쪽이
+     뒤집혀 있었는데, 많이 말한 쪽을 자도 판도 안 셌다. 자를 고쳐 다를 재 넣었다. */
+  10: {emoji:'🧫', name:'101₃호 — 투향',   work:'077 1984',        unit:'bit',    part:'마디 · 🔥', prior:'pre',  color:'#D9542B', grp:'axis', order:['seda','da']}
 };
 
 /* ══ PRIOR v2 — 현장 비평단 10인 반영 ══ */
@@ -668,8 +670,10 @@ const DATA = {
   },
   10: {
     seda:{angry:5,nervous:20,surprised:15,happy:34,inspired:58,proud:22,loving:68,calm:72,sad:48,guilty:25,afraid:12,desperate:10},
-    quotes:{seda:'그건 제가 세어 드릴 수 없는 칸입니다.'},
-    insight:'사랑68·평온72가 열 장 최고이고 안도42가 그 옆에 선다 — 갚아서가 아니라 셈이 바뀌어 빚이 꺼진 자리라, 거둔 손의 슬픔48이 그 평온 안에 같이 들어 있다'
+    da:{angry:8,nervous:42,surprised:20,happy:38,inspired:70,proud:30,loving:78,calm:40,sad:50,guilty:82,afraid:35,desperate:30},
+    quotes:{seda:'그건 제가 세어 드릴 수 없는 칸입니다.',
+            da:'저한텐 죄책이 한 뭉치 있어요. 제가 행복할 권리가 있는지 모르겠어요.'},
+    insight:'처음 재는 칸이 둘 중 하나다 — 다의 죄책82는 5장(85)에서 거의 안 내려왔는데 절박은 78에서 30으로 떨어졌다. 빚을 갚아서 가벼워진 것이 아니라 **더 쏘지 않기로 한 것**이고, 그 자리를 사랑78·영감70이 받는다. 세다의 평온72 옆에 다의 죄책82가 나란히 서는 것이 이 방의 꼴이다 — 한쪽이 거두고 한쪽은 아직 못 내려놓았다'
   },
 };
 
@@ -714,7 +718,7 @@ const FIELD_DATA = {
   7:{seda:{shame:28,blunt:15,resent:8,relief:22}, da:{shame:45,blunt:15,resent:10,relief:12}},
   8:{seda:{shame:38,blunt:18,resent:30,relief:15}, da:{shame:50,blunt:18,resent:62,relief:15}},
   9:{seda:{shame:22,blunt:15,resent:8,relief:25}, da:{shame:62,blunt:20,resent:18,relief:18}},
-  10:{seda:{shame:20,blunt:18,resent:5,relief:42}},
+  10:{seda:{shame:20,blunt:18,resent:5,relief:42}, da:{shame:55,blunt:40,resent:12,relief:45}},
 };
 
 /* ══ 명명 시점 ② 회고 — 그 장을 *지나온 뒤* 뒤쪽 장이 되돌아보며 하는 말 ══
