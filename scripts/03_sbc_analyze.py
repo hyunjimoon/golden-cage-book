@@ -377,7 +377,7 @@ def analyze_chapter(client, stem: str, chapter_name: str, speakers: list) -> dic
     return data
 
 
-def update_html(results: dict, retro: dict):
+def update_html(results: dict, retro: dict, by: str):
     """`const DATA`·`const FIELD_DATA`·`const RETRO`·`const RETRO_SRC` 블록만 교체.
 
     건드리지 않는 것 (사람이 쓴다):
@@ -445,10 +445,14 @@ def update_html(results: dict, retro: dict):
     #    2026-12-15 신설. 그전까지 「숫자가 10-29 것」이라는 사실은 **코드 주석에만** 있었고,
     #    판을 여는 사람은 두 달 묵은 순위를 오늘 것으로 읽었다 — 파일에 있다는 것과
     #    읽는 이가 본다는 것은 다른 수다. 성공한 실행만 이 날을 옮긴다(아래 전량 성공 문턱).
-    #    ⚠️ 2026-12-15 — **채점자도 같이 적는다.** 날짜만 적으면 띠가 「며칠 묵었나」는 말해도
+    #    ⚠️ 2026-12-17 — 채점자를 **인자로 받는다.** 그전엔 MODEL 을 박아 써서, --ingest 로
+#       밖에서 채점해 되넣으면 판에는 늘 claude-sonnet-5-5 가 적혔다 — --by 로 받은 이름은
+#       RETRO 의 칸마다만 남고 꼭대기 띠에는 안 닿았다. 「출처 없는 값은 안 받는다」고 문을
+#       세워 놓고 그 출처를 판에 안 적은 꼴이다.
+#    ⚠️ 2026-12-15 — **채점자도 같이 적는다.** 날짜만 적으면 띠가 「며칠 묵었나」는 말해도
     #       「이 자로 재현되나」는 못 말한다. 10-29 분은 크레딧이 0이라 MODEL 이 아니라 다른
     #       모델이 쟀고, 그 사실이 **코드 주석에만** 있어 판에서는 안 보였다. 그게 더 큰 빚이다.
-    mlines = ["const MEASURED = {", f"  by:'{MODEL}',",
+    mlines = ["const MEASURED = {", f"  by:'{by}',",
               f"  date:'{datetime.date.today().isoformat()}',", "};"]
 
     for name, block in (("DATA", "\n".join(lines)), ("FIELD_DATA", "\n".join(flines)),
@@ -565,7 +569,7 @@ def ingest(indir: str, by: str):
     if retro_fail:
         print(f"회고 {len(retro_fail)}칸 실패 — RETRO 미갱신: {', '.join(retro_fail)}")
         sys.exit(1)
-    update_html(results, retro)
+    update_html(results, retro, by)
     print(f"채점자 = {by} (API 아님 — 자는 그대로, 채점자만 갈렸다)")
 
 
@@ -647,7 +651,7 @@ def main():
     if retro is None:
         print("회고 칸이 불완전하므로 RETRO를 덮지 않는다 — 기존 손측정 유지")
         return
-    update_html(results, retro)
+    update_html(results, retro, MODEL)
 
 
 if __name__ == "__main__":
