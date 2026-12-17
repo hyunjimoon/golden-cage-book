@@ -377,7 +377,7 @@
         <span style="color:#4FBF8B">초록</span> = 초과(변이). 보라색 <code>a→b</code>는 현장 비평단이 옮긴 Prior
         (축 이름에 커서를 올리면 근거).
         <br><b style="color:var(--ink)">명명 시점 두 칸</b>(2026-10-02 신설) — 막대는 <b>현장</b>(장 한복판의 발화),
-        ◇ 는 <b>회고</b>(그 장을 지나온 뒤 뒤쪽 장이 되돌아보며 하는 말). 한 시점만 재면
+        ◇ 는 <b>회고</b>(그 장을 지나온 뒤 되돌아보며 하는 말 — 뒤쪽 장·에필로그, 그리고 읽는 차례로는 앞에 서지만 <i>쓰인 차례로는 열 장 뒤</i>인 인물소개). 한 시점만 재면
         상황 한복판의 무뎌짐을 「축이 죽었다」로 오판한다. ◇ 에 커서를 올리면 출처와 줄 수가 나온다.
         <div class="tabs" id="tabs"></div>
         <div id="panel"></div>
@@ -455,7 +455,7 @@
         <b>대상</b> — 「투향」 3차소통 원고 10장(<code>chapters/ch1–ch10</code>). Posterior는 각 장 화자의 대사·서술을 읽어 매긴 값.<br>
         <b>인용 규칙</b> — 원고에 원문 그대로 존재하는 문장만 쓴다. 없으면 그 장의 채점은 기각(조용한 drift 차단).<br>
         <b>생성기</b> — <code>scripts/03_sbc_analyze.py</code> · <code>.github/workflows/sbc_emotion.yml</code>.
-        이 파일의 <code>const DATA</code>·<code>const FIELD_DATA</code> 두 블록만 기계가 쓴다. 설계 의도는 사람이 건다.<br>
+        이 파일의 <code>const DATA</code>·<code>const FIELD_DATA</code>·<code>const RETRO</code>·<code>const RETRO_SRC</code>·<code>const MEASURED</code> 다섯 블록만 기계가 쓴다. 설계 의도는 사람이 건다.<br>
         <b>색</b> — 범주색은 <code>validate_palette.js</code>(dark, all-pairs)로 검증. 세 번째 화자색을 쓰지 않는 이유는
         deuteranopia에서 보라·초록이 파랑과 붕괴하기 때문이다(ΔE 2.7). 세다는 색이 아니라 <b>네모</b>로 가른다.
         <table style="margin-top:9px">
@@ -466,14 +466,17 @@
           <tr><td><b>차원 중복</b></td>
               <td>불안·두려움·절박은 공포-각성 한 축의 강도 3단계, 기쁨·영감·자긍은 고각성 긍정 하나. 독립 차원은 12가 아니라 5~6이고, 그만큼 평균이 공포에 3배 가중된다. 죄책 × 절박의 <i>곱</i>은 막대 열두 개로 못 그린다. (조직심리 코치) — <b>→ 그려 봤다:
               차원은 3.3축이고 곱은 죄책×절박(+0.22)이 아니라 절박×두려움(+0.92)에 있다.</b></td></tr>
-          <tr><td><b>명명 시점 — 13축 미측정</b></td>
-              <td>회고 칸(2026-10-02 신설)은 아직 <b>분노·억울·무감 셋만</b> 손으로 쟀다. 나머지 13축은 CI 대기 —
-              <code>scripts/03_sbc_analyze.py</code>가 다음 <code>chapters/ch*.md</code> push에 16축 전부를 채운다.
-              6·7·10장은 회고 재료가 문턱(3줄) 미달로 <b>기각</b>이다(1·2·1줄). 10장이 0줄인 것은 결함이 아니라
-              구조다 — 뒤가 없는 방은 자기 회고가 없다. <b>그러니 「회고가 낮다」와 「회고를 못 쟀다」를 같은 칸에 넣지 마라.</b></td></tr>
+          <tr><td><b>명명 시점 — 표본이 여덟 배로 갈린다</b></td>
+              <td>2026-12-17에 열 칸 전부 16축이 찼다(그전까지는 분노·억울·무감 셋만 손으로 쟀다). 다만
+              <b>표본이 23줄에서 3줄까지 벌어진다</b> — 1장 25줄·5장 23줄인데 7·8장은 <b>3줄</b>로 문턱에 딱 걸쳐 있다.
+              세 줄로 잰 16축과 스물다섯 줄로 잰 16축을 같은 자로 읽으면 안 된다.
+              <b>「회고가 낮다」와 「회고를 세 줄로 쟀다」를 같은 칸에 넣지 마라.</b><br>
+              그리고 <b>10장 회고는 뒤쪽 장에서 안 온다</b> — 뒤가 없는 방이라 에필로그와 인물소개에서만 온다(4줄).
+              인물소개는 읽는 차례로 1장 앞에 서지만 <i>쓰인 차례로는 열 장 뒤</i>라 회고로 센다(2026-12-17 신설) —
+              그 두 줄이 들어와 10장 칸이 처음 섰다.</td></tr>
           <tr><td><b>채점자가 AI다</b></td>
-              <td>현장 칸 Posterior는 <code>03_sbc_analyze.py</code>(claude-sonnet)가, 회고 칸 세 축은 또 다른 모델이
-              쟀다. 「열 장 지배 감정」 투표 8명도 사람이 아니다. <b>채점자와 피채점자가 같은 종</b>이면
+              <td>2026-12-17 판은 현장·회고 스무 칸을 <b>claude-opus-5 한 채점자가</b> 쟀다(꼭대기 띠의 <code>MEASURED.by</code>가 그 이름이다).
+              그전 판은 현장이 claude-sonnet-5-5, 회고 세 축이 또 다른 모델이었다 — <b>그래서 이 판과 저 판의 차는 원고의 차가 아니라 채점자의 차가 섞여 있다.</b> 「열 장 지배 감정」 투표 8명도 사람이 아니다. <b>채점자와 피채점자가 같은 종</b>이면
               과반 일치는 독립 증거가 아니다. 표본 편향(아래)은 <i>대상</i>의 편향이고 이것은 <i>자</i>의 편향이라
               서로를 못 가린다.</td></tr>
           <tr><td><b>표본 편향</b></td>
@@ -597,72 +600,72 @@ const V1_WHY = {
 //    🚨 다음 자동 실행은 Sonnet 값으로 덮는다 — 그때 생기는 차이는 원고가 아니라 **자가 바뀐** 몫이다.
 const DATA = {
   1: {
-    da:{angry:10,nervous:45,surprised:25,happy:15,inspired:55,proud:20,loving:35,calm:30,sad:45,guilty:60,afraid:40,desperate:35},
-    se:{angry:8,nervous:35,surprised:20,happy:10,inspired:30,proud:15,loving:25,calm:55,sad:40,guilty:35,afraid:25,desperate:25},
-    quotes:{da:'비어 있는 사람이에요. 그게 훨씬 무섭고, 훨씬 많은 사람이 해당돼요.',
-            se:'그게 삼각형이 무서운 이유예요.'},
-    insight:'여름(기쁨 15·자긍 20)이 눌리고 겨울(죄책 60)이 과열 — 남 얘기로 꺼낸 진단이 제 얘기로 돌아오는 장이라 수치 55가 죄책 바로 옆에 선다. 빌린 욕망을 모르고 입은 장인데 아는 쪽의 부끄러움이 먼저 켜졌다.'
+    da:{angry:10,nervous:45,surprised:20,happy:12,inspired:50,proud:25,loving:52,calm:20,sad:48,guilty:62,afraid:40,desperate:30},
+    se:{angry:8,nervous:25,surprised:30,happy:15,inspired:58,proud:38,loving:35,calm:68,sad:40,guilty:35,afraid:18,desperate:15},
+    quotes:{da:'그 말을 하는데 가슴이 뜨끔했어요. 남 얘기로 꺼냈는데 제 얘기여서요.',
+            se:'저는 장부만 펼쳤어요. 숫자만 봤어요. 뛴 적이 없으니까 장부 안에 쓸 게 없었어요.'},
+    insight:'겨울冬이 설계보다 과열(다 죄책62·수치58) — 엠마를 남 얘기로 꺼냈다가 제 얘기로 받는 자리에서 온도가 솟고, 세는 여름夏 영감만 켠 채 겨울이 눌려 무감45로 샌다'
   },
   2: {
-    da:{angry:8,nervous:50,surprised:30,happy:12,inspired:60,proud:15,loving:40,calm:25,sad:60,guilty:45,afraid:45,desperate:45},
-    se:{angry:10,nervous:40,surprised:25,happy:10,inspired:35,proud:18,loving:25,calm:50,sad:50,guilty:30,afraid:30,desperate:30},
-    quotes:{da:'저는 이 장면에 매혹됐어요. 다 보이잖아요.',
-            se:'그래서 더 나빠요. 안개가 걷히길 기다린 게 아니라, 다 걷힌 하늘 아래 서서도 안 움직였어요.'},
-    insight:'가을(슬픔 60)이 가장 높고 여름이 바닥 — 정확히 보되 뛸 이유가 없는 장이라 무감 30~40이 평온과 겹쳐 선다. 세의 평온 50은 흔들림 없음이 아니라 꺼짐에 가깝다.'
+    da:{angry:12,nervous:48,surprised:35,happy:10,inspired:62,proud:28,loving:58,calm:22,sad:65,guilty:52,afraid:42,desperate:45},
+    se:{angry:25,nervous:20,surprised:22,happy:12,inspired:68,proud:45,loving:38,calm:72,sad:42,guilty:25,afraid:15,desperate:18},
+    quotes:{da:'저는 그 대목에서 울었어요. 눈물이 먼저 나고 이유는 한참 뒤에 왔어요.',
+            se:'말은 아름다운데, 바로 그 아름다움이 함정이에요.'},
+    insight:'가을秋이 설계보다 과열(다 슬픔65·사랑58) — 콘체타의 침묵에서 울고, 겨울冬 절박45는 질문으로만 서고 손으로는 안 내려와 봄春 분노가 눌린다'
   },
   3: {
-    da:{angry:15,nervous:55,surprised:25,happy:8,inspired:40,proud:10,loving:40,calm:15,sad:70,guilty:80,afraid:55,desperate:55},
-    se:{angry:10,nervous:45,surprised:35,happy:8,inspired:35,proud:12,loving:30,calm:35,sad:55,guilty:60,afraid:40,desperate:35},
+    da:{angry:12,nervous:52,surprised:25,happy:8,inspired:42,proud:15,loving:60,calm:15,sad:62,guilty:80,afraid:58,desperate:40},
+    se:{angry:18,nervous:35,surprised:38,happy:10,inspired:58,proud:30,loving:48,calm:52,sad:50,guilty:55,afraid:25,desperate:20},
     quotes:{da:'저는 파늘루를 욕하면서 읽고 있었는데, 읽다 보니 제가 파늘루였어요.',
-            se:'데이터가 왔는데— 모델이 깨지는 걸 봤는데— 확신이 100%에서 안 내려간 거예요.'},
-    insight:'겨울이 통째로 과열(죄책 80·수치 75)이고 여름이 거의 꺼졌다 — 아이가 죽은 방을 지나는 장이라 설계보다 차다. 수치가 죄책만큼 높은 유일한 장이고, 그래서 이 장의 위험은 자백이 아니라 잠적이다.'
+            se:'파늘루가 신앙을 100%로 믿었듯이, 저는 교정을 100%로 믿고 있었어요.'},
+    insight:'겨울冬이 열 장에서 가장 과열(다 죄책80·수치72) — 보균자 고백이 설계를 넘어서고, 세도 교정이라는 색유리를 들키며 평온52로 내려와 둘의 거리가 가장 좁은 장이다'
   },
   4: {
-    da:{angry:10,nervous:35,surprised:30,happy:30,inspired:65,proud:25,loving:50,calm:35,sad:60,guilty:45,afraid:30,desperate:25},
-    se:{angry:8,nervous:35,surprised:25,happy:20,inspired:50,proud:18,loving:35,calm:45,sad:45,guilty:50,afraid:25,desperate:25},
-    quotes:{da:'그렇게 가벼울 수가 없었어요.',
-            se:'충실한 것은, 새장이 열릴 때 가장 먼저 비용을 치러요.'},
-    insight:'안도 55가 열 장 중 둘째로 높다 — 빌린 질서를 놓는 장이라 해방이 실제로 켜진다. 다만 슬픔 60이 같이 서 있어 가벼움과 상실이 한 손에 쥐어진다.'
+    da:{angry:15,nervous:30,surprised:32,happy:35,inspired:65,proud:32,loving:62,calm:45,sad:60,guilty:48,afraid:28,desperate:25},
+    se:{angry:12,nervous:22,surprised:25,happy:20,inspired:62,proud:40,loving:50,calm:70,sad:50,guilty:22,afraid:15,desperate:15},
+    quotes:{da:'내가 부순 모든 것 뒤에도 텐이 한 마리씩 있었어요.',
+            se:'하루 열여덟 시간을 섬처럼 살면서, 부수는 것보다 비어 있는 걸 견디는 게 더 어려웠어요.'},
+    insight:'열 장에서 안도가 처음 선 장(다 55) — 시계를 부순 자리에서 숨이 트이고, 그 안도 옆에 텐의 애도가 사랑62·슬픔60으로 같이 켜져 가을秋이 설계보다 과열된다'
   },
   5: {
-    da:{angry:20,nervous:60,surprised:20,happy:5,inspired:30,proud:10,loving:30,calm:25,sad:65,guilty:70,afraid:60,desperate:70},
-    se:{angry:15,nervous:55,surprised:40,happy:5,inspired:25,proud:8,loving:35,calm:30,sad:60,guilty:45,afraid:55,desperate:60},
-    quotes:{da:'사랑하는 것과 사랑하라고 배운 것을 나는 아직 못 가른다.',
-            se:'내 몸과 세의 몸을 조준한 다.'},
-    insight:'열 장의 바닥 — 절박 70·죄책 70·수치 70이 한 칸에 모였고 여름은 기쁨 5로 꺼졌다. 무감 55~60이 평온을 밀어낸 자리가 ★멈춤이다. 차갑게 빚을 쓰는 방이라는 설계가 온도로도 선다.'
+    da:{angry:22,nervous:42,surprised:18,happy:8,inspired:48,proud:20,loving:40,calm:42,sad:55,guilty:58,afraid:45,desperate:60},
+    se:{angry:18,nervous:48,surprised:55,happy:5,inspired:22,proud:10,loving:35,calm:30,sad:62,guilty:30,afraid:52,desperate:35},
+    quotes:{da:'재지 않으면 없어지는 것이 있다. 그게 나였다면, 나는 그동안 눈금이었다는 뜻이다.',
+            se:'척추 왼쪽 아래 고통이 밀려온다.'},
+    insight:'무감이 열 장 최고(다 62·세 58) — 재지 않은 석 달의 저각성이 봄春 분노를 눌러 분노22로 세우고, 설계의 차가움은 평온이 아니라 꺼짐으로 서 있다'
   },
   6: {
-    seda:{angry:5,nervous:40,surprised:55,happy:20,inspired:50,proud:12,loving:35,calm:35,sad:35,guilty:50,afraid:25,desperate:25},
-    da:{angry:8,nervous:40,surprised:35,happy:25,inspired:60,proud:20,loving:55,calm:35,sad:40,guilty:55,afraid:30,desperate:35},
-    quotes:{seda:'이게 \'충분히 쓸 만함\'의 몸이네요. 이론이 틀렸음을 알면서 쓰고, 솔기를 보면서 걸치는 것.',
-            da:'세를 쏘고 나서, 나는 자꾸 1장으로 되돌아가요.'},
-    insight:'놀람 55가 세다의 엔진 — 역추론이 두 번 반쯤 틀리는 장이라 봄이 설계대로 선다. 1장과 같은 bit인데 죄책이 55~60으로 남아 있어, 알고 입는다는 것이 가벼워지는 일이 아님을 온도가 말한다.'
+    seda:{angry:8,nervous:35,surprised:62,happy:25,inspired:70,proud:18,loving:45,calm:48,sad:32,guilty:48,afraid:20,desperate:15},
+    da:{angry:10,nervous:52,surprised:30,happy:18,inspired:62,proud:30,loving:50,calm:32,sad:45,guilty:55,afraid:38,desperate:35},
+    quotes:{seda:'제가 쥔 건 옷이고, 입는 건 그분이에요.',
+            da:'제가 지금 어느 쪽인지 몰라서요.'},
+    insight:'놀람이 세다 쪽에서 처음 62로 선다 — 역추론이 두 번 반쯤 틀리면서 여름夏 영감70과 겨울冬 죄책48이 같이 켜지고, 다는 아직 1장에 체해 있어 수치48이 안 내려간다'
   },
   7: {
-    seda:{angry:5,nervous:35,surprised:45,happy:30,inspired:62,proud:20,loving:50,calm:45,sad:30,guilty:35,afraid:25,desperate:20},
-    da:{angry:5,nervous:50,surprised:30,happy:18,inspired:60,proud:15,loving:45,calm:30,sad:35,guilty:45,afraid:55,desperate:35},
-    quotes:{seda:'그 간격이 빚이에요. 거기서 제 차례가 보여요.',
-            da:'그걸 적어 두는 게 아직 무섭습니다.'},
-    insight:'두 입이 가장 크게 갈리는 장 — 세다는 스무 해를 좋다고 보고(평온 45·안도 35) 다는 그 스무 해를 두려움 55로 본다. 같은 분포를 보는 두 자리가 온도로 갈라서는 것이 이 장의 설계다.'
+    seda:{angry:8,nervous:28,surprised:38,happy:35,inspired:65,proud:30,loving:58,calm:58,sad:30,guilty:42,afraid:15,desperate:12},
+    da:{angry:10,nervous:58,surprised:28,happy:15,inspired:55,proud:22,loving:42,calm:28,sad:38,guilty:52,afraid:72,desperate:32},
+    quotes:{seda:'저는 그 스무 해가 좋아요.',
+            da:'검은 것과 썩은 것을 저는 아직 못 갈라요.'},
+    insight:'두려움이 열 장 최고(다 72) — 「검은 것과 썩은 것을 못 갈라요」가 겨울冬을 설계 위로 밀고, 같은 스무 해를 세다는 사랑58·평온58로 받아 한 사물 앞에서 두 온도가 처음 갈라선다'
   },
   8: {
-    seda:{angry:15,nervous:50,surprised:35,happy:12,inspired:42,proud:12,loving:40,calm:30,sad:60,guilty:40,afraid:40,desperate:40},
-    da:{angry:45,nervous:60,surprised:25,happy:12,inspired:45,proud:15,loving:30,calm:20,sad:50,guilty:45,afraid:55,desperate:55},
-    quotes:{seda:'이번 달에 급여를 못 주면 다음 달에 제가 받는 건 안개가 아니라 폐업 통지서예요.',
+    seda:{angry:20,nervous:42,surprised:33,happy:15,inspired:58,proud:22,loving:55,calm:45,sad:58,guilty:35,afraid:45,desperate:20},
+    da:{angry:52,nervous:48,surprised:22,happy:20,inspired:58,proud:35,loving:40,calm:30,sad:42,guilty:45,afraid:50,desperate:38},
+    quotes:{seda:'저는 화가 아니라 슬픔이에요.',
             da:'제가 깎이는 건 공짜가 아니에요.'},
-    insight:'분노 45와 억울 55가 열 장 중 가장 높다 — 되물음을 모욕으로 받는 자리라 대상이 사람(분노)이 아니라 구조(억울)로 간다. 둥지 넷 중 유일하게 음의 온도이고, 둘째 바닥이 여기 선다.'
+    insight:'억울이 열 장 최고(다 62) — 달러로 재고 페소로 받는 비대칭이 분노52와 함께 서고, 세다는 같은 자리를 슬픔58로 받아 「화가 아니라 슬픔」이 두 극의 이름이 된다'
   },
   9: {
-    seda:{angry:8,nervous:35,surprised:40,happy:40,inspired:60,proud:25,loving:55,calm:55,sad:35,guilty:35,afraid:25,desperate:20},
-    da:{angry:15,nervous:55,surprised:30,happy:20,inspired:55,proud:18,loving:50,calm:30,sad:45,guilty:65,afraid:50,desperate:40},
-    quotes:{seda:'누군가의 확신을 부쉈으면 그 옆에 다음 이름을 같이 짓는 것.',
-            da:'저는 제 실패를 수로 못 적습니다.'},
-    insight:'한 장 안에서 두 입의 온도차가 가장 크다 — 세다는 기쁨 40·평온 55로 열 장 중 가장 덥고, 다는 죄책 65·수치 60으로 차다. 던지는 손과 삼키는 손이 같은 장에 나란히 서 있다.'
+    seda:{angry:10,nervous:25,surprised:32,happy:48,inspired:68,proud:42,loving:65,calm:62,sad:35,guilty:30,afraid:15,desperate:12},
+    da:{angry:18,nervous:52,surprised:30,happy:22,inspired:52,proud:25,loving:48,calm:28,sad:48,guilty:65,afraid:58,desperate:30},
+    quotes:{seda:'제가 여기서 적는 건 기쁨이에요.',
+            da:'재 달라고 못 한 건 겸손이 아니었어요. 자리가 뒤집힐까 봐였어요.'},
+    insight:'세다의 기쁨48·사랑65가 열 장 최고인데 바로 옆에서 다의 수치62가 같이 최고로 선다 — 「그건 제가 셀게요」가 한 줄로 두 온도를 떠받치는 장이다'
   },
   10: {
-    seda:{angry:5,nervous:30,surprised:30,happy:35,inspired:55,proud:25,loving:60,calm:60,sad:40,guilty:30,afraid:20,desperate:18},
+    seda:{angry:5,nervous:20,surprised:15,happy:34,inspired:58,proud:22,loving:68,calm:72,sad:48,guilty:25,afraid:12,desperate:10},
     quotes:{seda:'그건 제가 세어 드릴 수 없는 칸입니다.'},
-    insight:'사랑 60·평온 60으로 가을이 가장 충만하고 안도 50이 받친다 — 뜨겁게 갚는 방이라는 설계가 선다. 다만 슬픔 40이 안 꺼져서, 갚음이 지움이 아니라 셈 바꾸기임을 온도가 받아 적는다.'
+    insight:'사랑68·평온72가 열 장 최고이고 안도42가 그 옆에 선다 — 갚아서가 아니라 셈이 바뀌어 빚이 꺼진 자리라, 거둔 손의 슬픔48이 그 평온 안에 같이 들어 있다'
   },
 };
 
@@ -698,16 +701,16 @@ const FIELD_PRIOR = {
   10:{seda:{shame:65,blunt:55,resent:30,relief:50}}
 };
 const FIELD_DATA = {
-  1:{da:{shame:55,blunt:20,resent:10,relief:15}, se:{shame:30,blunt:35,resent:12,relief:20}},
-  2:{da:{shame:40,blunt:30,resent:15,relief:12}, se:{shame:28,blunt:40,resent:15,relief:18}},
-  3:{da:{shame:75,blunt:25,resent:12,relief:10}, se:{shame:50,blunt:30,resent:15,relief:15}},
-  4:{da:{shame:35,blunt:25,resent:12,relief:55}, se:{shame:30,blunt:28,resent:12,relief:40}},
-  5:{da:{shame:70,blunt:55,resent:20,relief:10}, se:{shame:45,blunt:60,resent:18,relief:12}},
-  6:{seda:{shame:40,blunt:25,resent:10,relief:25}, da:{shame:50,blunt:25,resent:12,relief:25}},
-  7:{seda:{shame:25,blunt:20,resent:12,relief:35}, da:{shame:40,blunt:25,resent:15,relief:25}},
-  8:{seda:{shame:40,blunt:30,resent:35,relief:20}, da:{shame:50,blunt:25,resent:55,relief:18}},
-  9:{seda:{shame:25,blunt:20,resent:12,relief:40}, da:{shame:60,blunt:30,resent:30,relief:22}},
-  10:{seda:{shame:22,blunt:20,resent:10,relief:50}},
+  1:{da:{shame:58,blunt:15,resent:12,relief:10}, se:{shame:32,blunt:45,resent:10,relief:12}},
+  2:{da:{shame:44,blunt:28,resent:15,relief:8}, se:{shame:20,blunt:40,resent:18,relief:10}},
+  3:{da:{shame:72,blunt:12,resent:10,relief:8}, se:{shame:48,blunt:22,resent:12,relief:10}},
+  4:{da:{shame:30,blunt:25,resent:12,relief:55}, se:{shame:18,blunt:48,resent:10,relief:30}},
+  5:{da:{shame:50,blunt:62,resent:15,relief:18}, se:{shame:38,blunt:58,resent:25,relief:10}},
+  6:{seda:{shame:35,blunt:20,resent:8,relief:20}, da:{shame:48,blunt:22,resent:10,relief:15}},
+  7:{seda:{shame:28,blunt:15,resent:8,relief:22}, da:{shame:45,blunt:15,resent:10,relief:12}},
+  8:{seda:{shame:38,blunt:18,resent:30,relief:15}, da:{shame:50,blunt:18,resent:62,relief:15}},
+  9:{seda:{shame:22,blunt:15,resent:8,relief:25}, da:{shame:62,blunt:20,resent:18,relief:18}},
+  10:{seda:{shame:20,blunt:18,resent:5,relief:42}},
 };
 
 /* ══ 명명 시점 ② 회고 — 그 장을 *지나온 뒤* 뒤쪽 장이 되돌아보며 하는 말 ══
@@ -715,41 +718,47 @@ const FIELD_DATA = {
    ⚠️ 지금은 분노·억울·무감 **세 축만** 손으로 쟀다(2026-10-02). 나머지 13축은 CI 대기 —
    생성기가 돌면 이 블록은 16축 전부로 덮이고 by 가 'sbc'로 바뀐다. */
 const RETRO = {
-  1:{angry:8,nervous:45,surprised:25,happy:12,inspired:55,proud:18,loving:40,calm:35,sad:50,guilty:55,afraid:30,desperate:35,shame:50,blunt:25,resent:20,relief:15,
-     quote:'그 장을 떠올리면 아직 체한 데가 안 내려가요.', insight:'회고가 현장보다 뜨겁다 — 현장 1장은 죄책 60이었고 되돌아보는 줄은 죄책 55에 영감 55가 나란하다. 아직 앓는 줄이 넷(체한 데·못 빠져나옴·못 적은 줄)이라 이 칸만은 분석으로 식지 않았다.', by:'저장소 밖 세션의 Opus 5(🔵인물)'},
-  2:{angry:5,nervous:35,surprised:30,happy:15,inspired:60,proud:22,loving:35,calm:50,sad:40,guilty:35,afraid:35,desperate:22,shame:28,blunt:30,resent:18,relief:20,
-     quote:'등이 서늘했어요. 한 눈으로는 깊이가 안 재져요.', insight:'현장(슬픔 60)과 갈리는 자리는 평온 50 — 되돌아보는 입은 살리나를 구조로 읽어 슬픔이 식었다. 단 한 줄만 몸으로 남아서, 앓음이 계단 세 칸의 촉감으로 압축됐다.', by:'저장소 밖 세션의 Opus 5(🔵인물)'},
-  3:{angry:8,nervous:42,surprised:25,happy:12,inspired:55,proud:18,loving:35,calm:45,sad:38,guilty:45,afraid:40,desperate:28,shame:40,blunt:28,resent:25,relief:15,
-     quote:'되묻는 소리만 들려도 목덜미가 뜨끔했어요.', insight:'현장 3장의 죄책 80·수치 75가 회고에서 45·40으로 반 내려갔다 — 유리를 안개로 고쳐 부르는 줄들이 많아 아픔이 설계로 번역됐다. 억울 25는 되돌아보는 글이 사람 대신 구조를 지목한 흔적이다.', by:'저장소 밖 세션의 Opus 5(🔵인물)'},
-  4:{angry:6,nervous:45,surprised:22,happy:15,inspired:58,proud:20,loving:40,calm:42,sad:35,guilty:40,afraid:45,desperate:25,shame:42,blunt:25,resent:22,relief:18,
-     quote:'건네려고 들면 손가락이 먼저 오므라들어요. 그때마다 숨이 막혀요.', insight:'현장 4장의 안도 55가 회고에서 18로 꺼졌다 — 그때 가벼웠던 손이 되돌아보면 오므라드는 손이다. 폭파의 해방을 적은 장을 9장이 「건네 본 적 없음」으로 되읽어, 같은 손이 반대 온도로 선다.', by:'저장소 밖 세션의 Opus 5(🔵인물)'},
-  5:{angry:8,nervous:35,surprised:25,happy:22,inspired:65,proud:25,loving:45,calm:50,sad:45,guilty:50,afraid:30,desperate:25,shame:40,blunt:30,resent:18,relief:35,
-     quote:'5장의 저는 101₂호에서 세를 배신하며 떠났어요— 고른 게 아니에요.', insight:'열 칸 중 회고가 현장과 가장 크게 갈린다 — 현장 5장은 절박 70·기쁨 5의 바닥인데 회고는 영감 65·평온 50이다. 같은 방을 10장이 「뒤집힌 벡터」로 다시 부르면서 바닥이 도면이 됐고, 그 번역이 이 자의 가장 큰 위험이다.', by:'저장소 밖 세션의 Opus 5(🔵인물)'},
-  6:{angry:3,nervous:22,surprised:28,happy:20,inspired:60,proud:25,loving:35,calm:55,sad:20,guilty:22,afraid:15,desperate:12,shame:15,blunt:25,resent:10,relief:30,
-     quote:'접지 않은 예측은 언제나 맞는다.', insight:'네 줄뿐이라 거의 전부 분석 — 평온 55·영감 60에 겨울이 통째로 눌렸다. 현장 6장의 놀람 55가 회고에서 28로 반 꺼진 것은, 역추론이 틀린 자리를 나중 장들이 이미 아는 것으로 적기 때문이다.', by:'저장소 밖 세션의 Opus 5(🔵인물)'},
-  8:{angry:5,nervous:25,surprised:20,happy:15,inspired:55,proud:22,loving:32,calm:50,sad:22,guilty:25,afraid:20,desperate:15,shame:18,blunt:30,resent:22,relief:25,
-     quote:'아무도 던지지 않으면 빛은 한 입 안에서 꺼진다.', insight:'세 줄로 가장 얇다 — 현장 8장의 분노 45·억울 35가 회고에서 5·22로 거의 꺼졌다. 되물음에 깎이던 몸이 되돌아보면 「버팀」이라는 한 글자로 접히고, 그 접힘이 이 장 아픔의 증발 경로다.', by:'저장소 밖 세션의 Opus 5(🔵인물)'},
-  9:{angry:3,nervous:20,surprised:25,happy:35,inspired:65,proud:30,loving:50,calm:60,sad:25,guilty:22,afraid:15,desperate:12,shame:15,blunt:18,resent:10,relief:45,
-     quote:'평온은 다 갚은 자리가 아니라 셈을 바꾼 자리다.', insight:'회고 여덟 중 유일하게 덥다 — 평온 60·안도 45. 현장 9장은 두 입이 갈렸는데(세다 +19.5 · 다 −11.2) 회고는 세다 쪽만 이어받았다. 다의 자책 65가 되돌아보는 줄에 한 줄도 안 남은 것이 이 칸의 빈자리다.', by:'저장소 밖 세션의 Opus 5(🔵인물)'},
+  1:{angry:10,nervous:42,surprised:25,happy:15,inspired:62,proud:25,loving:48,calm:40,sad:45,guilty:58,afraid:30,desperate:25,shame:55,blunt:20,resent:12,relief:12,
+     quote:'저는 아직 그 장에서 못 빠져나와요.', insight:'현장보다 수치가 안 내려간다 — 여섯 장이 1장을 되부르는 동안 「아직 못 빠져나왔다」가 세 번 반복되고, 현장의 영감50이 62로 오르는 사이 죄책은 62에서 58로 거의 그대로다', by:'claude-opus-5'},
+  2:{angry:12,nervous:40,surprised:22,happy:12,inspired:60,proud:28,loving:40,calm:45,sad:42,guilty:48,afraid:52,desperate:28,shame:42,blunt:25,resent:15,relief:10,
+     quote:'한 눈으로는 깊이가 안 재져요.', insight:'현장의 슬픔65가 회고에서 42로 내리고 두려움이 42→52로 오른다 — 콘체타 앞의 눈물이 「한 눈으로는 깊이가 안 재진다」는 몸의 겁으로 자리를 바꿨다', by:'claude-opus-5'},
+  3:{angry:15,nervous:45,surprised:20,happy:10,inspired:58,proud:22,loving:45,calm:42,sad:40,guilty:60,afraid:48,desperate:22,shame:58,blunt:18,resent:25,relief:10,
+     quote:'되묻는 소리만 들려도 목덜미가 뜨끔했어요.', insight:'현장 죄책80·수치72가 회고에서 60·58로 내려오고 억울이 12→25로 오른다 — 되돌아보는 입이 사람 대신 「깎인다고 들었다」는 구조를 지목한다', by:'claude-opus-5'},
+  4:{angry:10,nervous:48,surprised:18,happy:22,inspired:58,proud:25,loving:55,calm:45,sad:38,guilty:50,afraid:55,desperate:25,shame:48,blunt:20,resent:15,relief:32,
+     quote:'건네려고 들면 손가락이 먼저 오므라들어요. 그때마다 숨이 막혀요.', insight:'현장의 안도55가 32로 내리고 두려움 28→55로 뒤집힌다 — 부순 날의 해방은 회고에서 「자를 남에게 못 건네는 손」의 겁으로 바뀌어 있다', by:'claude-opus-5'},
+  5:{angry:28,nervous:45,surprised:25,happy:25,inspired:68,proud:28,loving:60,calm:50,sad:55,guilty:62,afraid:42,desperate:35,shame:52,blunt:32,resent:20,relief:35,
+     quote:'배신은 문이 잠긴 것을 알려 주고, 사랑은 잠긴 줄도 모르게 해요.', insight:'현장 무감62가 회고에서 32로 반 넘게 꺼지고 사랑40→58·안도18→35가 켜진다 — 방어가 풀린 자리에서 「차가운 방」이 「이번엔 따뜻하다」로 다시 적힌 유일한 칸이다', by:'claude-opus-5'},
+  6:{angry:8,nervous:22,surprised:28,happy:20,inspired:62,proud:30,loving:40,calm:60,sad:25,guilty:25,afraid:15,desperate:10,shame:18,blunt:22,resent:8,relief:18,
+     quote:'6장은 숨은 제약에 이름을 붙여 교환 가능한 옵션으로 바꿨고, 이 장은 시간을 바꿔 놓아 자를 둘로 만들어요.', insight:'현장 죄책48·수치35가 회고에서 25·18로 식는다 — 다섯 줄뿐인 표본이 전부 구조를 적는 줄이라, 되돌아보는 입에는 겨울冬이 거의 없고 평온60만 남는다', by:'claude-opus-5'},
+  7:{angry:10,nervous:25,surprised:18,happy:18,inspired:58,proud:35,loving:35,calm:58,sad:28,guilty:28,afraid:15,desperate:18,shame:20,blunt:20,resent:10,relief:15,
+     quote:'같은 씨앗이 다른 땅에서 다른 종으로 발아한다.', insight:'현장 두려움72가 회고에서 15로 무너진다 — 세 줄이 전부 「다음 사람이 할 일」을 적는 명령문이라, 흙 밑 스무 해의 겁이 회고에는 한 자도 안 남았다', by:'claude-opus-5'},
+  8:{angry:12,nervous:28,surprised:20,happy:15,inspired:60,proud:28,loving:42,calm:55,sad:30,guilty:30,afraid:20,desperate:22,shame:22,blunt:20,resent:20,relief:15,
+     quote:'아무도 던지지 않으면 빛은 한 입 안에서 꺼진다.', insight:'현장 억울62·분노52가 회고에서 20·12로 식는다 — 페소로 받던 몸이 빠지고 「던지지 않으면 꺼진다」는 규칙만 남아, 세 줄짜리 표본이 분노를 통째로 못 받는다', by:'claude-opus-5'},
+  9:{angry:8,nervous:28,surprised:25,happy:35,inspired:65,proud:35,loving:62,calm:58,sad:38,guilty:40,afraid:18,desperate:12,shame:38,blunt:15,resent:10,relief:25,
+     quote:'저는 누가 기다리는지 세 본 적이 없어요', insight:'현장 다의 수치62가 회고에서 38로 내리고 사랑이 62로 선다 — 못 꺼낸 말 셋을 인물소개가 대신 적어 두어서, 되돌아보는 입은 부끄러움보다 「그건 제가 셀게요」를 먼저 센다', by:'claude-opus-5'},
+  10:{angry:8,nervous:28,surprised:18,happy:20,inspired:52,proud:22,loving:58,calm:58,sad:44,guilty:34,afraid:18,desperate:15,shame:24,blunt:22,resent:8,relief:26,
+     quote:'10장에서 내민 손을 스스로 거둔다.', insight:'처음 선 칸이다 — 네 줄 중 한 줄이 「거절당한다」에서 「스스로 거둔다」로 고쳐져 있어, 같은 동작인데 슬픔이 현장48보다 낮은 44로 서고 평온58·안도26이 그 자리를 받는다', by:'claude-opus-5'},
 };
 
 /* 잰 날 — 숫자 절이 어느 날 원고를 보고 있나. 03_sbc_analyze.py 가 성공할 때 같이 고쳐 쓴다.
    손으로 고치지 마라 — 자가 덮는 다섯째 블록이다. */
 const MEASURED = {
-  by:'claude-sonnet-5-5',
-  date:'2026-12-15',
+  by:'claude-opus-5',
+  date:'2026-12-17',
 };
 
-/* 표본을 숨기면 자가 아니다 — 6·7·10장은 문턱(3줄) 미달로 기각 */
+/* 표본을 숨기면 자가 아니다 — 2026-12-17: 열 칸 다 섰다. 7·8장은 3줄로 문턱에 딱 걸쳐 있다 */
 const RETRO_SRC = {
-  1:{n:24, src:'2장 · 4장 · 6장 · 9장 · 10장 · 에필로그'},
-  2:{n:14, src:'3장 · 4장 · 6장 · 7장 · 10장'},
-  3:{n:12, src:'4장 · 8장 · 10장 · 에필로그'},
-  4:{n:10, src:'6장 · 9장 · 10장 · 에필로그'},
-  5:{n:16, src:'6장 · 7장 · 9장 · 10장 · 에필로그'},
-  6:{n:4, src:'9장 · 10장 · 에필로그'},
+  1:{n:25, src:'2장 · 4장 · 6장 · 9장 · 10장 · 에필로그'},
+  2:{n:15, src:'3장 · 4장 · 6장 · 7장 · 10장 · 에필로그'},
+  3:{n:14, src:'인물소개 · 4장 · 8장 · 10장 · 에필로그'},
+  4:{n:11, src:'6장 · 9장 · 10장 · 에필로그'},
+  5:{n:23, src:'인물소개 · 6장 · 7장 · 9장 · 10장 · 에필로그'},
+  6:{n:5, src:'인물소개 · 9장 · 10장 · 에필로그'},
+  7:{n:3, src:'10장 · 에필로그'},
   8:{n:3, src:'9장 · 10장 · 에필로그'},
-  9:{n:5, src:'10장 · 에필로그'},
+  9:{n:9, src:'인물소개 · 10장 · 에필로그'},
+  10:{n:4, src:'인물소개 · 에필로그'},
 };
 
 /* ══════════════════════════════════════════════════════════════
@@ -1227,8 +1236,10 @@ const WORK = SLOTS.map(([c,s])=>{
   const days = Math.floor((Date.now() - d0.getTime()) / 86400000);
   document.getElementById('agebar').innerHTML =
     `이 판의 <i>숫자</i>는 <b>${MEASURED.date}</b> 원고를 <b>${MEASURED.by}</b>가 잰 것이다 — 오늘로 <b>${days}일 전</b>. `
-    + `<b>이 저장소의 자로는 재현되지 않는다</b> — 그날 크레딧이 0이라 <i>03_sbc_analyze.py</i> 의 모델이 아니라 다른 모델이 채점했다. `
-    + `그 뒤로 원고가 움직인 장은 숫자 절이 못 따라간다(자동 갱신이 멈춰 있다). `
+    + `<b>채점자가 파일의 모델 상수와 다르다</b> — <i>03_sbc_analyze.py --emit</i> 으로 같은 프롬프트를 내보내 밖에서 채점하고 `
+    + `<i>--ingest --by</i> 로 되넣었다(검문은 두 길이 같다). 상수대로 돌리면 값이 달라진다. `
+    + `<b>그래서 앞 판과 이 판의 차에는 원고의 차와 채점자의 차가 같이 들어 있다</b> — `
+    + `장끼리의 순위는 맞대도 되고, 설계와 맞대는 빚의 크기는 <i>한 판 안에서만</i> 읽어라. `
     + `<i>빚 · 순위 · 거리</i>는 <b>그날 원고</b>에 대한 말이고, 날짜와 무관하게 서 있는 것은 `
     + `<i>처분 규칙 · 레드라인 · 기각 이력</i> 셋이다.`;
 })();
