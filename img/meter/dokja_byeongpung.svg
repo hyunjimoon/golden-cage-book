@@ -115,6 +115,9 @@
 <text x="77" y="482" font-size="14" font-weight="700" fill="#0026FB">옵션1 — 핵심 30대</text>
 <text x="77" y="218" font-size="14" font-weight="700" fill="#491786">옵션2 — 핵심 20대</text>
 <text x="77" y="538" font-size="12" fill="#848484">옮긴 칸</text>
+<rect x="71" y="554" width="704" height="46" fill="#ffffff"/>
+<text x="77" y="572" font-size="12.5" fill="#848484">한 칸 = 승산에 1.30 곱하기. <tspan fill="#0026FB" font-weight="700">→</tspan> 는 옵션1(30대) 쪽, <tspan fill="#491786" font-weight="700">←</tspan> 는 옵션2(20대) 쪽.</text>
+<text x="77" y="591" font-size="12.5" fill="#848484">칸은 퍼센트가 아니다 — 같은 2칸이 50에서는 13점, 86에서는 5점 움직인다. 가장자리일수록 적게 간다.</text>
 <text x="2159" y="118" font-size="12" font-weight="700" fill="#848484">끝</text>
 <text x="2159" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a">그래서 몇 퍼센트인가</text>
 <rect x="2159" y="229" width="266" height="105" fill="#ccd4fe" stroke="#0026FB" stroke-width="1.4"/>

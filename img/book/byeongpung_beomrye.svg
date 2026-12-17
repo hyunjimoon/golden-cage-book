@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 552" width="1120" height="552" font-family="-apple-system,&quot;Apple SD Gothic Neo&quot;,&quot;Noto Sans KR&quot;,sans-serif">
+<rect width="1120" height="552" fill="#ffffff"/>
+<text x="28" y="30" font-size="19" font-weight="700" fill="#0a0a0a">독자 병풍 — 범례 두 줄이 선 전과 후</text>
+<text x="28" y="72" font-size="15" font-weight="700" fill="#0a0a0a">전 — 칸만 있고 칸의 뜻이 없다</text>
+<rect x="28" y="86" width="1064" height="166" fill="none" stroke="#d3d3d3"/>
+<line x1="205" y1="86" x2="205" y2="252" stroke="#d3d3d3"/>
+<line x1="383" y1="86" x2="383" y2="252" stroke="#d3d3d3"/>
+<line x1="560" y1="86" x2="560" y2="252" stroke="#d3d3d3"/>
+<line x1="737" y1="86" x2="737" y2="252" stroke="#d3d3d3"/>
+<line x1="915" y1="86" x2="915" y2="252" stroke="#d3d3d3"/>
+<line x1="28" y1="120" x2="1092" y2="120" stroke="#d3d3d3" stroke-dasharray="3 4"/>
+<text x="38" y="146" font-size="12.5" fill="#848484">옮긴 칸</text>
+<text x="294" y="146" font-size="14" font-weight="700" fill="#491786" text-anchor="middle">← 2칸</text>
+<text x="471" y="146" font-size="14" font-weight="700" fill="#0026FB" text-anchor="middle">→ 3칸</text>
+<text x="649" y="146" font-size="14" font-weight="700" fill="#0026FB" text-anchor="middle">→ 2칸</text>
+<text x="826" y="146" font-size="14" font-weight="700" fill="#491786" text-anchor="middle">← 1칸</text>
+<text x="1003" y="146" font-size="14" font-weight="700" fill="#0026FB" text-anchor="middle">→ 2칸</text>
+<text x="38" y="186" font-size="13" fill="#bababa">(칸이 무엇인지는 그림 밖에 있었다 — 생성기 머리말 주석)</text>
+<text x="28" y="308" font-size="15" font-weight="700" fill="#0a0a0a">후 — 같은 자리에 두 줄</text>
+<rect x="28" y="322" width="1064" height="166" fill="none" stroke="#d3d3d3"/>
+<line x1="205" y1="322" x2="205" y2="488" stroke="#d3d3d3"/>
+<line x1="383" y1="322" x2="383" y2="488" stroke="#d3d3d3"/>
+<line x1="560" y1="322" x2="560" y2="488" stroke="#d3d3d3"/>
+<line x1="737" y1="322" x2="737" y2="488" stroke="#d3d3d3"/>
+<line x1="915" y1="322" x2="915" y2="488" stroke="#d3d3d3"/>
+<line x1="28" y1="356" x2="1092" y2="356" stroke="#d3d3d3" stroke-dasharray="3 4"/>
+<text x="38" y="382" font-size="12.5" fill="#848484">옮긴 칸</text>
+<text x="294" y="382" font-size="14" font-weight="700" fill="#491786" text-anchor="middle">← 2칸</text>
+<text x="471" y="382" font-size="14" font-weight="700" fill="#0026FB" text-anchor="middle">→ 3칸</text>
+<text x="649" y="382" font-size="14" font-weight="700" fill="#0026FB" text-anchor="middle">→ 2칸</text>
+<text x="826" y="382" font-size="14" font-weight="700" fill="#491786" text-anchor="middle">← 1칸</text>
+<text x="1003" y="382" font-size="14" font-weight="700" fill="#0026FB" text-anchor="middle">→ 2칸</text>
+<text x="38" y="418" font-size="13" fill="#848484">한 칸 = 승산에 1.30 곱하기. <tspan fill="#0026FB" font-weight="700">→</tspan> 는 옵션1(30대) 쪽, <tspan fill="#491786" font-weight="700">←</tspan> 는 옵션2(20대) 쪽.</text>
+<text x="38" y="439" font-size="13" fill="#848484">칸은 퍼센트가 아니다 — 같은 2칸이 50에서는 13점, 86에서는 5점 움직인다. 가장자리일수록 적게 간다.</text>
+<text x="28" y="536" font-size="13" fill="#848484">수도 선도 안 움직였다. 움직인 것은 보는 사람이 쥐는 자 하나다. 잰 날 2026-12-17</text>
+</svg>
