@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="880" viewBox="0 0 1420 880" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',AppleSDGothicNeo-Regular,sans-serif">
+<rect width="1420" height="880" fill="#0B0B0C"/>
+<text x="96.0" y="64.0" font-size="40" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">10장은 사랑이다</text>
+<text x="96.0" y="100.0" font-size="19" fill="#8A867C" fill-opacity="1.0" text-anchor="start">5↔10 유도쌍의 낱말은 「10장에서 큰 것」이 아니라 「5장에서 꺼지고 10장에서 켜지는 것」이다</text>
+<text x="96.0" y="130.0" font-size="17" fill="#E8BC5C" fill-opacity="0.85" text-anchor="start">#73 이 적은 셋 — 자유=예속(1·6) · 무지=힘(2↔7) · 궤적→궤도(4→9). 5↔10 은 비어 있었다</text>
+<rect x="436.2" y="194" width="52" height="372" fill="#E8BC5C" fill-opacity="0.07"/>
+<text x="462.2" y="186.0" font-size="15" fill="#E8BC5C" fill-opacity="1.0" text-anchor="middle" font-weight="700">5장 — 꺼진 극</text>
+<rect x="894.0" y="194" width="52" height="372" fill="#E8BC5C" fill-opacity="0.07"/>
+<text x="920.0" y="186.0" font-size="15" fill="#E8BC5C" fill-opacity="1.0" text-anchor="middle" font-weight="700">10장 — 켜진 극</text>
+<line x1="96" y1="566.0" x2="920" y2="566.0" stroke="#242422"/>
+<text x="82.0" y="571.0" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="end">0</text>
+<line x1="96" y1="495.2" x2="920" y2="495.2" stroke="#242422"/>
+<text x="82.0" y="500.2" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="end">20</text>
+<line x1="96" y1="424.4" x2="920" y2="424.4" stroke="#242422"/>
+<text x="82.0" y="429.4" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="end">40</text>
+<line x1="96" y1="353.6" x2="920" y2="353.6" stroke="#242422"/>
+<text x="82.0" y="358.6" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="end">60</text>
+<line x1="96" y1="282.8" x2="920" y2="282.8" stroke="#242422"/>
+<text x="82.0" y="287.8" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="end">80</text>
+<line x1="96" y1="212.0" x2="920" y2="212.0" stroke="#242422"/>
+<text x="82.0" y="217.0" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="end">100</text>
+<text x="96.0" y="592.0" font-size="15" fill="#8A867C" fill-opacity="1.0" text-anchor="middle">1</text>
+<text x="187.6" y="592.0" font-size="15" fill="#8A867C" fill-opacity="1.0" text-anchor="middle">2</text>
+<text x="279.1" y="592.0" font-size="15" fill="#8A867C" fill-opacity="1.0" text-anchor="middle">3</text>
+<text x="370.7" y="592.0" font-size="15" fill="#8A867C" fill-opacity="1.0" text-anchor="middle">4</text>
+<text x="462.2" y="592.0" font-size="15" fill="#EDE7DC" fill-opacity="1.0" text-anchor="middle" font-weight="700">5</text>
+<text x="553.8" y="592.0" font-size="15" fill="#8A867C" fill-opacity="1.0" text-anchor="middle">6</text>
+<text x="645.3" y="592.0" font-size="15" fill="#8A867C" fill-opacity="1.0" text-anchor="middle">7</text>
+<text x="736.9" y="592.0" font-size="15" fill="#8A867C" fill-opacity="1.0" text-anchor="middle">8</text>
+<text x="828.4" y="592.0" font-size="15" fill="#8A867C" fill-opacity="1.0" text-anchor="middle">9</text>
+<text x="920.0" y="592.0" font-size="15" fill="#EDE7DC" fill-opacity="1.0" text-anchor="middle" font-weight="700">10</text>
+<text x="508.0" y="618.0" font-size="14" fill="#8A867C" fill-opacity="1.0" text-anchor="middle">장</text>
+<polyline points="96.0,346.5 187.6,381.9 279.1,282.8 370.7,396.1 462.2,360.7 553.8,371.3 645.3,381.9 736.9,406.7 828.4,335.9 920.0,275.7" fill="none" stroke="#F0605A" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<line x1="96" y1="354.0" x2="920" y2="354.0" stroke="#F0605A" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="2 6"/>
+<polyline points="553.8,396.1 645.3,360.7 736.9,406.7 828.4,346.5 920.0,311.1" fill="none" stroke="#E07AC8" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="96.0,381.9 187.6,360.7 279.1,353.6 370.7,346.5 462.2,424.4 553.8,389.0 645.3,417.3 736.9,424.4 828.4,396.1 920.0,289.9" fill="none" stroke="#F08A3C" stroke-width="4.2" stroke-linejoin="round"/>
+<circle cx="96.0" cy="381.9" r="4" fill="#F08A3C"/>
+<circle cx="187.6" cy="360.7" r="4" fill="#F08A3C"/>
+<circle cx="279.1" cy="353.6" r="4" fill="#F08A3C"/>
+<circle cx="370.7" cy="346.5" r="4" fill="#F08A3C"/>
+<circle cx="462.2" cy="424.4" r="7" fill="#F08A3C"/>
+<circle cx="553.8" cy="389.0" r="4" fill="#F08A3C"/>
+<circle cx="645.3" cy="417.3" r="4" fill="#F08A3C"/>
+<circle cx="736.9" cy="424.4" r="4" fill="#F08A3C"/>
+<circle cx="828.4" cy="396.1" r="4" fill="#F08A3C"/>
+<circle cx="920.0" cy="289.9" r="7" fill="#F08A3C"/>
+<text x="462.2" y="456.4" font-size="17" fill="#F08A3C" fill-opacity="1.0" text-anchor="middle" font-weight="700">40 최저</text>
+<text x="886.0" y="271.9" font-size="19" fill="#F08A3C" fill-opacity="1.0" text-anchor="end" font-weight="700">78 최고</text>
+<rect x="942" y="237" width="26" height="4" fill="#F08A3C" rx="2"/>
+<text x="978.0" y="245.0" font-size="17" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다의 사랑</text>
+<text x="978.0" y="268.0" font-size="14" fill="#F08A3C" fill-opacity="0.75" text-anchor="start">채택</text>
+<text x="978.0" y="290.0" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="start">5장 40 로 바닥 · 10장 78 로 꼭대기</text>
+<text x="978.0" y="309.0" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="start">열 장 중 최저와 최고가 이 짝에 선다</text>
+<rect x="942" y="339" width="26" height="4" fill="#F0605A" rx="2"/>
+<text x="978.0" y="347.0" font-size="17" fill="#F0605A" fill-opacity="1.0" text-anchor="start" font-weight="700">다의 죄책</text>
+<text x="978.0" y="370.0" font-size="14" fill="#F0605A" fill-opacity="0.75" text-anchor="start">기각</text>
+<text x="978.0" y="392.0" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="start">10장 1위(82)지만 1·3·9·10장 모두 1위</text>
+<text x="978.0" y="411.0" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="start">평균 60 — 장이 아니라 인물의 상수다</text>
+<rect x="942" y="441" width="26" height="4" fill="#E07AC8" rx="2"/>
+<text x="978.0" y="449.0" font-size="17" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">세다의 평온</text>
+<text x="978.0" y="472.0" font-size="14" fill="#E07AC8" fill-opacity="0.75" text-anchor="start">자리 바꿈</text>
+<text x="978.0" y="494.0" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="start">10장 세다 72 대 다 40</text>
+<text x="978.0" y="513.0" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="start">낱말은 맞고 자리가 틀렸다</text>
+<text x="96.0" y="668.0" font-size="17" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">받치는 수 둘 — 서로 다른 것을 재는데 둘 다 사랑을 가리킨다</text>
+<text x="96.0" y="702.0" font-size="15" fill="#8A867C" fill-opacity="1.0" text-anchor="start">9장 → 10장 움직임</text>
+<text x="416.0" y="702.0" font-size="17" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">사랑 +30</text>
+<text x="524.0" y="702.0" font-size="13" fill="#F08A3C" fill-opacity="0.8" text-anchor="start">← 1위</text>
+<text x="596.0" y="702.0" font-size="17" fill="#8A867C" fill-opacity="1.0" text-anchor="start">영감 +18</text>
+<text x="776.0" y="702.0" font-size="17" fill="#8A867C" fill-opacity="1.0" text-anchor="start">죄책 +17</text>
+<text x="96.0" y="748.0" font-size="15" fill="#8A867C" fill-opacity="1.0" text-anchor="start">다가 제 평균에서 벗어난 폭</text>
+<text x="416.0" y="748.0" font-size="17" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">사랑 +25</text>
+<text x="524.0" y="748.0" font-size="13" fill="#F08A3C" fill-opacity="0.8" text-anchor="start">← 1위</text>
+<text x="596.0" y="748.0" font-size="17" fill="#8A867C" fill-opacity="1.0" text-anchor="start">죄책 +22</text>
+<text x="776.0" y="748.0" font-size="17" fill="#8A867C" fill-opacity="1.0" text-anchor="start">환희 +19</text>
+<rect x="948" y="630" width="432" height="152" fill="#EDE7DC" fill-opacity="0.04" rx="6"/>
+<text x="964.0" y="664.0" font-size="15" fill="#EDE7DC" fill-opacity="1.0" text-anchor="start" font-weight="700">배정표 10장</text>
+<text x="964.0" y="698.0" font-size="14" fill="#8A867C" fill-opacity="1.0" text-anchor="start">전</text>
+<text x="998.0" y="698.0" font-size="16" fill="#8A867C" fill-opacity="1.0" text-anchor="start">다 평온</text>
+<text x="1114.0" y="698.0" font-size="16" fill="#8A867C" fill-opacity="1.0" text-anchor="start">세다 자긍</text>
+<text x="964.0" y="732.0" font-size="14" fill="#8A867C" fill-opacity="1.0" text-anchor="start">후</text>
+<text x="998.0" y="732.0" font-size="16" fill="#F08A3C" fill-opacity="1.0" text-anchor="start" font-weight="700">다 사랑</text>
+<text x="1114.0" y="732.0" font-size="16" fill="#E07AC8" fill-opacity="1.0" text-anchor="start" font-weight="700">세다 평온</text>
+<text x="964.0" y="780.0" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="start">자긍은 10장 본문 0건이었다</text>
+<text x="96.0" y="852.0" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="start">잰 날 2026-12-17 · 채점자 claude-opus-5 · 그린 날 2026-12-17</text>
+<text x="1372.0" y="852.0" font-size="13" fill="#8A867C" fill-opacity="1.0" text-anchor="end">자 둘 — 세기는 interactive/emotion.html 의 const DATA, 낱말이 선 횟수는 scripts/09_rotor_stator_배정.py</text>
+</svg>
