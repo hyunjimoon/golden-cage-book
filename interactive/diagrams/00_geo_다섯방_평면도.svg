@@ -18,8 +18,8 @@
 <text transform="rotate(-90 40 430)" x="40" y="430" text-anchor="middle" class="row">2부 · 둥지 — 갚는다</text>
 <line x1="251.0" y1="279.0" x2="251.0" y2="386.0" stroke="#0026FB" stroke-width="3" opacity="0.55"/>
 <text x="260.0" y="337.5" class="xs" fill="#0026FB">1↔6</text>
-<line x1="413.0" y1="279.0" x2="413.0" y2="386.0" stroke="#6B21A8" stroke-width="3" opacity="0.55"/>
-<text x="422.0" y="337.5" class="xs" fill="#6B21A8">2↔7</text>
+<line x1="413.0" y1="279.0" x2="413.0" y2="386.0" stroke="#491786" stroke-width="3" opacity="0.55"/>
+<text x="422.0" y="337.5" class="xs" fill="#491786">2↔7</text>
 <line x1="575.0" y1="279.0" x2="575.0" y2="386.0" stroke="#F82218" stroke-width="3" opacity="0.55"/>
 <text x="584.0" y="337.5" class="xs" fill="#F82218">3↔8</text>
 <line x1="737.0" y1="279.0" x2="737.0" y2="386.0" stroke="#006610" stroke-width="3" opacity="0.55"/>
@@ -52,9 +52,9 @@
 <text x="251.0" y="133.0" text-anchor="middle" class="nm">거울</text>
 <text x="251.0" y="154.0" text-anchor="middle" class="sm">빌린 욕망</text>
 <text x="251.0" y="174.0" text-anchor="middle" class="xs">대사 63줄</text>
-<circle cx="413.0" cy="235.0" r="40" fill="#FFFFFF" fill-opacity="0.62" stroke="#6B21A8" stroke-width="2.6"/>
+<circle cx="413.0" cy="235.0" r="40" fill="#FFFFFF" fill-opacity="0.62" stroke="#491786" stroke-width="2.6"/>
 <text x="413.0" y="230.0" text-anchor="middle" font-size="24">🔭</text>
-<text x="413.0" y="257.0" text-anchor="middle" class="ch" fill="#6B21A8">2</text>
+<text x="413.0" y="257.0" text-anchor="middle" class="ch" fill="#491786">2</text>
 <text x="413.0" y="133.0" text-anchor="middle" class="nm">망원경</text>
 <text x="413.0" y="154.0" text-anchor="middle" class="sm">빌린 한 점</text>
 <text x="413.0" y="174.0" text-anchor="middle" class="xs">대사 90줄</text>
@@ -83,9 +83,9 @@
 <text x="251.0" y="500.0" text-anchor="middle" class="nm">나비</text>
 <text x="251.0" y="521.0" text-anchor="middle" class="sm">사용자가 고쳐 준다</text>
 <text x="251.0" y="541.0" text-anchor="middle" class="xs">대사 123줄</text>
-<circle cx="413.0" cy="430.0" r="40" fill="#FFFFFF" fill-opacity="0.62" stroke="#6B21A8" stroke-width="2.6"/>
+<circle cx="413.0" cy="430.0" r="40" fill="#FFFFFF" fill-opacity="0.62" stroke="#491786" stroke-width="2.6"/>
 <text x="413.0" y="425.0" text-anchor="middle" font-size="24">🧅</text>
-<text x="413.0" y="452.0" text-anchor="middle" class="ch" fill="#6B21A8">7</text>
+<text x="413.0" y="452.0" text-anchor="middle" class="ch" fill="#491786">7</text>
 <text x="413.0" y="500.0" text-anchor="middle" class="nm">튤립구근</text>
 <text x="413.0" y="521.0" text-anchor="middle" class="sm">기술자가 고쳐 준다</text>
 <text x="413.0" y="541.0" text-anchor="middle" class="xs">대사 124줄</text>
