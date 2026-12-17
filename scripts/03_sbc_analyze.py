@@ -59,7 +59,17 @@ SPEAKER_KO = {"da": "다", "se": "세", "seda": "세다"}
 # ⚠️ ch6_play_nest.md 는 ch6_butterfly_nest.md 의 바이트 동일 중복본이라 2026-10-12 삭제했다.
 #    되살리지 마라 — 목록에 넣으면 6장 회고가 두 번 세어진다. reader.html 이 별칭으로 옛 링크를 받는다.
 RETRO_SOURCES = [(n, stem) for n, stem, _, _ in CHAPTERS] + [(11, "ch10_epilogue")]
-RETRO_SRC_KO = {11: "에필로그"}
+# 2026-12-17 — **앞머리도 회고다.** 인물소개는 읽는 차례로는 1장 앞에 서지만 *쓰인 차례로는
+#   열 장 뒤*다 — 9·10장 대사를 그대로 물고 되돌아본다("그건 제가 세어 드릴 수 없는 칸입니다").
+#   자리로 가르면 영원히 0줄이고(n=0 ≤ 모든 target), 쓰인 차례로 가르면 네 장이 처음 선다.
+#   그래서 장 번호가 아니라 **FRONT** 자리를 따로 준다 — 모든 target 보다 뒤에 있는 것으로 센다.
+FRONT_RETRO_SOURCES = [(0, "ch0_characters")]
+RETRO_SRC_KO = {11: "에필로그", 0: "인물소개"}
+
+# 라벨은 발화가 아니다 — 머리글(`#`)·표칸(`|`)은 「N장」을 **부르기만** 하고 아무 온도도 없다.
+#   본문 열 장에서는 0줄이라 이 문이 없어도 값이 같았다(실측 2026-12-17, 100줄 중 라벨 0).
+#   인물소개를 들이는 순간 열 줄 중 여섯이 목차 머리글이라 문이 필요해졌다.
+LABEL_LINE = re.compile(r"^\s*(#|\|)")
 MIN_RETRO_LINES = 3  # 그 아래는 기각 — 두 줄로 16축을 재면 자가 아니라 점괘다
 
 # ── 12축 ──────────────────────────────────────────────────────────────────
@@ -189,11 +199,13 @@ def retro_corpus(target: int) -> tuple:
     5·10장엔 대사가 없어 역참조가 전부 서술문에 있다 — 화자 표시줄만 긁으면 0줄이 나온다.
     """
     hits = []
-    for n, stem in RETRO_SOURCES:
-        if n <= target:
+    for n, stem in list(RETRO_SOURCES) + list(FRONT_RETRO_SOURCES):
+        if (n, stem) not in FRONT_RETRO_SOURCES and n <= target:
             continue
         text = (Path("chapters") / f"{stem}.md").read_text(encoding="utf-8")
         for i, line in enumerate(text.split("\n")):
+            if LABEL_LINE.match(line):
+                continue
             if re.search(rf"(?<!\d){target}장", line) and len(line.strip()) > 12:
                 hits.append((n, i + 1, line.strip()))
     srcs = sorted({n for n, _, _ in hits})
