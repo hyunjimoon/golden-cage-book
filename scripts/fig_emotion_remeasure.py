@@ -2,13 +2,16 @@
 # -*- coding: utf-8 -*-
 """감정 판 재측정의 **전 ─ 후** 한 장.
 
-전 = 2026-10-29 치(커밋 `e319b00` 의 `const DATA`) · 후 = 지금 파일의 `const DATA`.
+전 = `BEFORE_SHA` 커밋의 `const DATA` · 후 = 지금 파일의 `const DATA`.
 ⚠️ 「전」을 손으로 베끼지 않는다 — `git show` 로 그날 파일에서 읽는다. 베끼면 그림만 늙는다.
+⚠️ **날짜·채점자·합계를 손으로 적지 않는다**(2026-12-17). 전에는 "10-29 측정과 12-15 측정"과
+   모자람 합 137.6 이 글자로 박혀 있어서, 다시 재면 그림이 **옛 수를 새 그림에 찍었다.**
+   이제 둘 다 각 파일의 `const MEASURED` 와 `const PRIOR`·`const DATA` 에서 읽어 센다.
 ⚠️ SVG 에 `**` 를 적으면 **글자로 찍힌다** — 강조는 낱말로.
 """
 import os, re, subprocess, sys
 
-BEFORE_SHA = "e319b00"
+BEFORE_SHA = "e5b5fe8"   # 2026-12-15 측정 (그전 판은 e319b00 = 10-29)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "img", "book", "emotion_remeasure")
 
@@ -66,6 +69,71 @@ def temps(html: str, name: str = "DATA") -> dict:
         if vals:
             out[ch] = (sum(vals) / len(vals), len(vals))
     return out
+
+
+def measured(html: str) -> tuple:
+    """(잰 날, 채점자). 없으면 빈 문자열 — 띠가 없던 판에서 읽을 때가 그렇다."""
+    m = re.search(r"const MEASURED = \{([\s\S]*?)\n\};", html)
+    if not m:
+        return ("", "")
+    d = re.search(r"date:'([^']*)'", m.group(1))
+    b = re.search(r"by:'([^']*)'", m.group(1))
+    return (d.group(1) if d else "", b.group(1) if b else "")
+
+
+def ledger(html: str) -> str:
+    """사전·사후를 맞댄 장부 한 줄. 손으로 적지 않는다 — 블록에서 센다."""
+    b_p, b_d = _block(html, "PRIOR"), _block(html, "DATA")
+
+    def recs(b):
+        o = {}
+        for m in re.finditer(r"(?:^|\n)\s*(\d+):\s*\{", b):
+            ch, j, d = int(m.group(1)), b.index("{", m.end() - 1), 0
+            for k in range(j, len(b)):
+                if b[k] == "{":
+                    d += 1
+                elif b[k] == "}":
+                    d -= 1
+                    if d == 0:
+                        seg = b[j:k + 1]
+                        break
+            for sp in ("da", "se", "seda"):
+                mm = re.search(r"(?:^|[\s,{])%s:\s*\{([^}]*)\}" % sp, seg)
+                if mm:
+                    ax = dict((a, int(v)) for a, v in re.findall(r"(\w+):\s*(\d+)", mm.group(1)))
+                    if len(ax) >= 12:
+                        o[(ch, sp)] = ax
+        return o
+
+    P_, D_ = recs(b_p), recs(b_d)
+    both = sorted(set(P_) & set(D_))
+    short = sum(max(0, P_[k][a] - D_[k][a]) for k in both for a in POS + NEG) / 12.0
+    over = sum(max(0, D_[k][a] - P_[k][a]) for k in both for a in POS + NEG) / 12.0
+    same = sum(1 for k in both if all(P_[k][a] == D_[k][a] for a in POS + NEG))
+    only = sorted(set(D_) - set(P_))
+    tail = ("· %s는 사후만 섰다(사전은 사람이 쓰는 칸이다)"
+            % " · ".join("%d장 %s" % (c, {"da": "다", "se": "세", "seda": "세다"}[sp])
+                         for c, sp in only)) if only else ""
+    return ("사전 %d칸 · 사후 %d칸 · 똑같은 칸 %d · 모자람 합 %.1f · 넘침 합 %.1f %s"
+            % (len(P_), len(D_), same, short, over, tail))
+
+
+def shift(before: dict, after: dict) -> float:
+    """두 판의 온도 평균 차. 한 판이 통째로 뜨거우면 그건 원고가 아니라 **채점자**다."""
+    ks = sorted(set(before) & set(after))
+    return sum(after[k][0] - before[k][0] for k in ks) / len(ks)
+
+
+def corr(before: dict, after: dict) -> float:
+    """두 판의 **모양**이 같은가. 1 에 가까우면 순위는 안 흔들렸고 높이만 옮겨간 것이다."""
+    ks = sorted(set(before) & set(after))
+    xs = [before[k][0] for k in ks]
+    ys = [after[k][0] for k in ks]
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    sx = sum((x - mx) ** 2 for x in xs) ** .5
+    sy = sum((y - my) ** 2 for y in ys) ** .5
+    return cov / (sx * sy) if sx and sy else 0.0
 
 
 def esc(s):
@@ -179,18 +247,37 @@ def main():
     panel(o, 95, 175, pw, ph, "빚 — 사전믿음과 사후",
           "두 선 사이 세로 간격이 곧 빚이다", after, NEW,
           other=prior, other_label="점선 = 사전믿음(사람이 쓴다)", gapname=gaps(cur))
-    panel(o, 895, 175, pw, ph, "자 — 10-29 측정과 12-15 측정",
-          "같은 사후를 두 번 잰 것이라 빚이 아니다", after, NEW,
-          other=before, other_label="점선 = 2026-10-29 치")
+    d_old, by_old = measured(old_html)
+    d_new, by_new = measured(cur)
+    same_scorer = bool(by_old) and by_old == by_new
+    panel(o, 895, 175, pw, ph,
+          "자 — %s 측정과 %s 측정" % (d_old[5:] or BEFORE_SHA, d_new[5:] or "지금"),
+          # ⚠️ 수를 여기 붙이면 오른쪽 끝의 「점선 = …」 라벨과 겹친다(2026-12-17 실측).
+          #    두 글자줄이 같은 y 에 서니, 긴 쪽을 아래 장부 줄로 내린다.
+          "같은 사후를 두 번 잰 것이라 빚이 아니다 — %s"
+          % ("채점자는 같다" if same_scorer else "다만 채점자가 갈렸다"),
+          after, NEW, other=before,
+          other_label="점선 = %s 치%s" % (d_old or BEFORE_SHA,
+                                        "" if same_scorer else " (%s)" % (by_old or "채점자 미기록")))
 
     y = 740
     o.append(tx(60, y, "두 판을 섞지 마라", 17, INK, weight="600"))
     o.append(tx(60, y + 26,
                 "왼쪽은 「먼저 적은 것을 맞췄나」를 재고, 오른쪽은 「자가 흔들렸나」를 잰다 — "
                 "오른쪽만 그려 두면 빚이 지면에서 사라진다", 14.5, INK, op=.85))
-    o.append(tx(60, y + 50,
-                "사전 16칸 · 사후 19칸 · 똑같은 칸 0 · 모자람 합 137.6 · 넘침 합 74.5 · "
-                "7·8·9장 다는 사후만 섰다(사전은 사람이 쓰는 칸이다)", 14.5, WARN, op=.9))
+    o.append(tx(60, y + 50, ledger(cur), 14.5, WARN, op=.9))
+    if not same_scorer:
+        # ⚠️ 한 줄에 다 적으면 W=1680 밖으로 나가 끝말이 잘린다(2026-12-17 실측). 두 줄로 쓴다.
+        o.append(tx(60, y + 74,
+                    "오른쪽 두 선 사이에는 원고의 차와 채점자의 차가 같이 들어 있다 — "
+                    "%s %s 에서 %s %s 로 갈렸다"
+                    % (d_old or BEFORE_SHA, by_old or "채점자 미기록", d_new, by_new),
+                    14.5, OLD, op=.95))
+        o.append(tx(60, y + 96,
+                    "모양 상관 %+.2f · 온도 평균 %+.1f — 1 에 가까우면 순위는 안 흔들렸고 높이만 옮겨간 것이다. "
+                    "한 선만 보고 「원고가 움직였다」고 읽지 마라"
+                    % (corr(before, after), shift(before, after)),
+                    14.5, OLD, op=.95))
     o.append("</svg>")
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

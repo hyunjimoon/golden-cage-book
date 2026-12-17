@@ -24,59 +24,58 @@
 <circle cx="717.2" cy="189.3" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
 <circle cx="795.0" cy="225.0" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
 <text x="795.0" y="169.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#5B9BD5" text-anchor="end" font-weight="400" opacity="1.0">점선 = 사전믿음(사람이 쓴다)</text>
-<polyline points="95.0,429.8 172.8,447.6 250.6,557.1 328.3,368.5 406.1,610.7 483.9,360.1 561.7,344.6 639.4,530.4 717.2,359.5 795.0,244.0" fill="none" stroke="#E8BC5C" stroke-width="3.2"/>
-<circle cx="95.0" cy="429.8" r="7.0" fill="#E8BC5C"/>
-<text x="95.0" y="415.8" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-6</text>
-<text x="95.0" y="397.8" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">자긍 -40</text>
+<polyline points="95.0,361.3 172.8,351.8 250.6,452.4 328.3,272.6 406.1,504.8 483.9,331.5 561.7,343.5 639.4,426.2 717.2,315.5 795.0,211.9" fill="none" stroke="#E8BC5C" stroke-width="3.2"/>
+<circle cx="95.0" cy="361.3" r="7.0" fill="#E8BC5C"/>
+<text x="95.0" y="385.3" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+4</text>
+<text x="95.0" y="403.3" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">놀람 -35</text>
 <text x="95.0" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🪞</text>
 <text x="95.0" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">1장</text>
-<circle cx="172.8" cy="447.6" r="7.0" fill="#E8BC5C"/>
-<text x="172.8" y="433.6" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-8</text>
-<text x="172.8" y="415.6" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">자긍 -37</text>
+<circle cx="172.8" cy="351.8" r="7.0" fill="#E8BC5C"/>
+<text x="172.8" y="337.8" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+5</text>
+<text x="172.8" y="319.8" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">기쁨 -25</text>
 <text x="172.8" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🔭</text>
 <text x="172.8" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">2장</text>
-<circle cx="250.6" cy="557.1" r="7.0" fill="#E8BC5C"/>
-<text x="250.6" y="581.1" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-24</text>
-<text x="250.6" y="599.1" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">사랑 -25</text>
+<circle cx="250.6" cy="452.4" r="7.0" fill="#E8BC5C"/>
+<text x="250.6" y="476.4" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-9</text>
+<text x="250.6" y="494.4" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">죄책 -17</text>
 <text x="250.6" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">💒</text>
 <text x="250.6" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">3장</text>
-<circle cx="328.3" cy="368.5" r="7.0" fill="#E8BC5C"/>
-<text x="328.3" y="354.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+3</text>
-<text x="328.3" y="336.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">자긍 -47</text>
+<circle cx="328.3" cy="272.6" r="7.0" fill="#E8BC5C"/>
+<text x="328.3" y="258.6" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+16</text>
+<text x="328.3" y="240.6" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">두려움 -27</text>
 <text x="328.3" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">⏱️</text>
 <text x="328.3" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">4장</text>
-<circle cx="406.1" cy="610.7" r="7.0" fill="#E8BC5C"/>
-<text x="406.1" y="634.7" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-31</text>
-<text x="406.1" y="652.7" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">놀람 -35</text>
+<circle cx="406.1" cy="504.8" r="7.0" fill="#E8BC5C"/>
+<text x="406.1" y="528.8" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-16</text>
+<text x="406.1" y="546.8" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">불안 -38</text>
 <text x="406.1" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🐀</text>
 <text x="406.1" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">5장</text>
-<circle cx="483.9" cy="360.1" r="7.0" fill="#E8BC5C"/>
-<text x="483.9" y="346.1" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+4</text>
-<text x="483.9" y="328.1" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">슬픔 -20</text>
+<circle cx="483.9" cy="331.5" r="7.0" fill="#E8BC5C"/>
+<text x="483.9" y="317.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+8</text>
+<text x="483.9" y="299.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">절박 -25</text>
 <text x="483.9" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🦋</text>
 <text x="483.9" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">6장</text>
-<circle cx="561.7" cy="344.6" r="7.0" fill="#E8BC5C"/>
-<text x="561.7" y="330.6" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+6</text>
-<text x="561.7" y="312.6" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">절박 -35</text>
+<circle cx="561.7" cy="343.5" r="7.0" fill="#E8BC5C"/>
+<text x="561.7" y="329.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+6</text>
+<text x="561.7" y="311.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">절박 -43</text>
 <text x="561.7" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🧅</text>
 <text x="561.7" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">7장</text>
-<circle cx="639.4" cy="530.4" r="7.0" fill="#E8BC5C"/>
-<text x="639.4" y="554.4" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-20</text>
-<text x="639.4" y="572.4" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">자긍 -36</text>
+<circle cx="639.4" cy="426.2" r="7.0" fill="#E8BC5C"/>
+<text x="639.4" y="450.2" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-5</text>
+<text x="639.4" y="468.2" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">놀람 -27</text>
 <text x="639.4" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🌫️</text>
 <text x="639.4" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">8장</text>
-<circle cx="717.2" cy="359.5" r="7.0" fill="#E8BC5C"/>
-<text x="717.2" y="345.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+4</text>
-<text x="717.2" y="327.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">평온 -15</text>
+<circle cx="717.2" cy="315.5" r="7.0" fill="#E8BC5C"/>
+<text x="717.2" y="301.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+10</text>
 <text x="717.2" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🐦‍⬛</text>
 <text x="717.2" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">9장</text>
-<circle cx="795.0" cy="244.0" r="4.5" fill="#E8BC5C"/>
-<text x="795.0" y="230.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+20</text>
-<text x="795.0" y="212.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">사랑 -28</text>
+<circle cx="795.0" cy="211.9" r="4.5" fill="#E8BC5C"/>
+<text x="795.0" y="197.9" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+25</text>
+<text x="795.0" y="179.9" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#FF6F63" text-anchor="middle" font-weight="400" opacity="0.85">놀람 -20</text>
 <text x="795.0" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🧫</text>
 <text x="795.0" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">10장</text>
-<text x="895.0" y="149.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" fill="#E9E4D8" text-anchor="start" font-weight="600" opacity="1.0">자 — 10-29 측정과 12-15 측정</text>
-<text x="895.0" y="169.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#6E7585" text-anchor="start" font-weight="400" opacity="1.0">같은 사후를 두 번 잰 것이라 빚이 아니다</text>
+<text x="895.0" y="149.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" fill="#E9E4D8" text-anchor="start" font-weight="600" opacity="1.0">자 — 12-15 측정과 12-17 측정</text>
+<text x="895.0" y="169.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#6E7585" text-anchor="start" font-weight="400" opacity="1.0">같은 사후를 두 번 잰 것이라 빚이 아니다 — 다만 채점자가 갈렸다</text>
 <line x1="895.0" y1="675.0" x2="1595.0" y2="675.0" stroke="#232A3A" stroke-width="1"/>
 <text x="885.0" y="679.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#6E7585" text-anchor="end" font-weight="400" opacity="1.0">-40</text>
 <line x1="895.0" y1="532.1" x2="1595.0" y2="532.1" stroke="#232A3A" stroke-width="1"/>
@@ -85,60 +84,62 @@
 <text x="885.0" y="393.3" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#6E7585" text-anchor="end" font-weight="400" opacity="1.0">+0</text>
 <line x1="895.0" y1="246.4" x2="1595.0" y2="246.4" stroke="#232A3A" stroke-width="1"/>
 <text x="885.0" y="250.4" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#6E7585" text-anchor="end" font-weight="400" opacity="1.0">+20</text>
-<polyline points="895.0,254.8 972.8,370.8 1050.6,473.8 1128.3,282.7 1206.1,560.1 1283.9,360.1 1361.7,244.0 1439.4,507.1 1517.2,192.9 1595.0,267.9" fill="none" stroke="#5B9BD5" stroke-width="2" stroke-dasharray="5 5" opacity=".55"/>
-<circle cx="895.0" cy="254.8" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
-<circle cx="972.8" cy="370.8" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
-<circle cx="1050.6" cy="473.8" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
-<circle cx="1128.3" cy="282.7" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
-<circle cx="1206.1" cy="560.1" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
+<polyline points="895.0,429.8 972.8,447.6 1050.6,557.1 1128.3,368.5 1206.1,610.7 1283.9,360.1 1361.7,344.6 1439.4,530.4 1517.2,359.5 1595.0,244.0" fill="none" stroke="#5B9BD5" stroke-width="2" stroke-dasharray="5 5" opacity=".55"/>
+<circle cx="895.0" cy="429.8" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
+<circle cx="972.8" cy="447.6" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
+<circle cx="1050.6" cy="557.1" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
+<circle cx="1128.3" cy="368.5" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
+<circle cx="1206.1" cy="610.7" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
 <circle cx="1283.9" cy="360.1" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
-<circle cx="1361.7" cy="244.0" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
-<circle cx="1439.4" cy="507.1" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
-<circle cx="1517.2" cy="192.9" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
-<circle cx="1595.0" cy="267.9" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
-<text x="1595.0" y="169.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#5B9BD5" text-anchor="end" font-weight="400" opacity="1.0">점선 = 2026-10-29 치</text>
-<polyline points="895.0,429.8 972.8,447.6 1050.6,557.1 1128.3,368.5 1206.1,610.7 1283.9,360.1 1361.7,344.6 1439.4,530.4 1517.2,359.5 1595.0,244.0" fill="none" stroke="#E8BC5C" stroke-width="3.2"/>
-<circle cx="895.0" cy="429.8" r="7.0" fill="#E8BC5C"/>
-<text x="895.0" y="415.8" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-6</text>
+<circle cx="1361.7" cy="344.6" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
+<circle cx="1439.4" cy="530.4" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
+<circle cx="1517.2" cy="359.5" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
+<circle cx="1595.0" cy="244.0" r="4" fill="none" stroke="#5B9BD5" stroke-width="1.6" opacity=".6"/>
+<text x="1595.0" y="169.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#5B9BD5" text-anchor="end" font-weight="400" opacity="1.0">점선 = 2026-12-15 치 (claude-sonnet-5-5)</text>
+<polyline points="895.0,361.3 972.8,351.8 1050.6,452.4 1128.3,272.6 1206.1,504.8 1283.9,331.5 1361.7,343.5 1439.4,426.2 1517.2,315.5 1595.0,211.9" fill="none" stroke="#E8BC5C" stroke-width="3.2"/>
+<circle cx="895.0" cy="361.3" r="7.0" fill="#E8BC5C"/>
+<text x="895.0" y="385.3" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+4</text>
 <text x="895.0" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🪞</text>
 <text x="895.0" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">1장</text>
-<circle cx="972.8" cy="447.6" r="7.0" fill="#E8BC5C"/>
-<text x="972.8" y="433.6" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-8</text>
+<circle cx="972.8" cy="351.8" r="7.0" fill="#E8BC5C"/>
+<text x="972.8" y="337.8" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+5</text>
 <text x="972.8" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🔭</text>
 <text x="972.8" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">2장</text>
-<circle cx="1050.6" cy="557.1" r="7.0" fill="#E8BC5C"/>
-<text x="1050.6" y="581.1" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-24</text>
+<circle cx="1050.6" cy="452.4" r="7.0" fill="#E8BC5C"/>
+<text x="1050.6" y="476.4" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-9</text>
 <text x="1050.6" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">💒</text>
 <text x="1050.6" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">3장</text>
-<circle cx="1128.3" cy="368.5" r="7.0" fill="#E8BC5C"/>
-<text x="1128.3" y="354.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+3</text>
+<circle cx="1128.3" cy="272.6" r="7.0" fill="#E8BC5C"/>
+<text x="1128.3" y="258.6" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+16</text>
 <text x="1128.3" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">⏱️</text>
 <text x="1128.3" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">4장</text>
-<circle cx="1206.1" cy="610.7" r="7.0" fill="#E8BC5C"/>
-<text x="1206.1" y="634.7" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-31</text>
+<circle cx="1206.1" cy="504.8" r="7.0" fill="#E8BC5C"/>
+<text x="1206.1" y="528.8" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-16</text>
 <text x="1206.1" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🐀</text>
 <text x="1206.1" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">5장</text>
-<circle cx="1283.9" cy="360.1" r="7.0" fill="#E8BC5C"/>
-<text x="1283.9" y="346.1" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+4</text>
+<circle cx="1283.9" cy="331.5" r="7.0" fill="#E8BC5C"/>
+<text x="1283.9" y="317.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+8</text>
 <text x="1283.9" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🦋</text>
 <text x="1283.9" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">6장</text>
-<circle cx="1361.7" cy="344.6" r="7.0" fill="#E8BC5C"/>
-<text x="1361.7" y="330.6" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+6</text>
+<circle cx="1361.7" cy="343.5" r="7.0" fill="#E8BC5C"/>
+<text x="1361.7" y="329.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+6</text>
 <text x="1361.7" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🧅</text>
 <text x="1361.7" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">7장</text>
-<circle cx="1439.4" cy="530.4" r="7.0" fill="#E8BC5C"/>
-<text x="1439.4" y="554.4" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-20</text>
+<circle cx="1439.4" cy="426.2" r="7.0" fill="#E8BC5C"/>
+<text x="1439.4" y="450.2" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">-5</text>
 <text x="1439.4" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🌫️</text>
 <text x="1439.4" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">8장</text>
-<circle cx="1517.2" cy="359.5" r="7.0" fill="#E8BC5C"/>
-<text x="1517.2" y="345.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+4</text>
+<circle cx="1517.2" cy="315.5" r="7.0" fill="#E8BC5C"/>
+<text x="1517.2" y="301.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+10</text>
 <text x="1517.2" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🐦‍⬛</text>
 <text x="1517.2" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">9장</text>
-<circle cx="1595.0" cy="244.0" r="4.5" fill="#E8BC5C"/>
-<text x="1595.0" y="230.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+20</text>
+<circle cx="1595.0" cy="211.9" r="4.5" fill="#E8BC5C"/>
+<text x="1595.0" y="197.9" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#E8BC5C" text-anchor="middle" font-weight="600" opacity="1.0">+25</text>
 <text x="1595.0" y="699.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" fill="#E9E4D8" text-anchor="middle" font-weight="400" opacity="1.0">🧫</text>
 <text x="1595.0" y="717.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#6E7585" text-anchor="middle" font-weight="400" opacity="1.0">10장</text>
 <text x="60.0" y="740.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#E9E4D8" text-anchor="start" font-weight="600" opacity="1.0">두 판을 섞지 마라</text>
 <text x="60.0" y="766.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" fill="#E9E4D8" text-anchor="start" font-weight="400" opacity="0.85">왼쪽은 「먼저 적은 것을 맞췄나」를 재고, 오른쪽은 「자가 흔들렸나」를 잰다 — 오른쪽만 그려 두면 빚이 지면에서 사라진다</text>
-<text x="60.0" y="790.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" fill="#FF6F63" text-anchor="start" font-weight="400" opacity="0.9">사전 16칸 · 사후 19칸 · 똑같은 칸 0 · 모자람 합 137.6 · 넘침 합 74.5 · 7·8·9장 다는 사후만 섰다(사전은 사람이 쓰는 칸이다)</text>
+<text x="60.0" y="790.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" fill="#FF6F63" text-anchor="start" font-weight="400" opacity="0.9">사전 16칸 · 사후 19칸 · 똑같은 칸 0 · 모자람 합 110.2 · 넘침 합 73.2 · 7장 다 · 8장 다 · 9장 다는 사후만 섰다(사전은 사람이 쓰는 칸이다)</text>
+<text x="60.0" y="814.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" fill="#5B9BD5" text-anchor="start" font-weight="400" opacity="0.95">오른쪽 두 선 사이에는 원고의 차와 채점자의 차가 같이 들어 있다 — 2026-12-15 claude-sonnet-5-5 에서 2026-12-17 claude-opus-5 로 갈렸다</text>
+<text x="60.0" y="836.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" fill="#5B9BD5" text-anchor="start" font-weight="400" opacity="0.95">모양 상관 +0.96 · 온도 평균 +9.5 — 1 에 가까우면 순위는 안 흔들렸고 높이만 옮겨간 것이다. 한 선만 보고 「원고가 움직였다」고 읽지 마라</text>
 </svg>
