@@ -528,9 +528,13 @@ const CHAPTERS = {
   4:  {emoji:'⏱️', name:'시계새장',        work:'091 방드르디',    unit:'second', part:'1부 새장',  prior:'pre',  color:'#3B5998', grp:'cage', order:['da','se']},
   5:  {emoji:'🐀', name:'101₂호 — ★멈춤',  work:'077 1984',        unit:'bit',    part:'마디 · 🌊', prior:'post', color:'#5B7FC7', grp:'axis', order:['da','se']},
   6:  {emoji:'🦋', name:'나비둥지',        work:'M. 나비',         unit:'bit',    part:'2부 둥지',  prior:'post', color:'#2D5FA8', grp:'nest', order:['seda','da']},
-  7:  {emoji:'🧅', name:'튤립둥지',        work:'268 검은 튤립',   unit:'atom',   part:'2부 둥지',  prior:'post', color:'#B0821F', grp:'nest', order:['seda']},
-  8:  {emoji:'🌫️', name:'안개둥지',        work:'안개(Niebla)',    unit:'cell',   part:'2부 둥지',  prior:'post', color:'#C8102E', grp:'nest', order:['seda']},
-  9:  {emoji:'🐦‍⬛', name:'까마귀둥지',      work:'삼국유사',        unit:'second', part:'2부 둥지',  prior:'post', color:'#8A8A96', grp:'nest', order:['seda']},
+  /* ⚠️ 2026-12-17 — 7·8·9장이 `['seda']` 로 서 있어 **다가 판에서 통째로 안 보였다.**
+     원고에는 다가 50·44·75줄 선다(세다 57·54·105). 자(03_sbc_analyze.py)는 2026-11-19 부터
+     세다·다 둘을 재 왔고 DATA 에도 들어 있었는데, 그리는 쪽 목록만 안 따라와서
+     **잰 값이 있는데 안 그려졌다.** 0 보다 조용한 자리다 — 칸이 비어 있지도 않다. */
+  7:  {emoji:'🧅', name:'튤립둥지',        work:'268 검은 튤립',   unit:'atom',   part:'2부 둥지',  prior:'post', color:'#B0821F', grp:'nest', order:['seda','da']},
+  8:  {emoji:'🌫️', name:'안개둥지',        work:'안개(Niebla)',    unit:'cell',   part:'2부 둥지',  prior:'post', color:'#C8102E', grp:'nest', order:['seda','da']},
+  9:  {emoji:'🐦‍⬛', name:'까마귀둥지',      work:'삼국유사',        unit:'second', part:'2부 둥지',  prior:'post', color:'#8A8A96', grp:'nest', order:['seda','da']},
   10: {emoji:'🧫', name:'101₃호 — 투향',   work:'077 1984',        unit:'bit',    part:'마디 · 🔥', prior:'pre',  color:'#D9542B', grp:'axis', order:['seda']}
 };
 
@@ -764,10 +768,16 @@ const RETRO_SRC = {
 /* ══════════════════════════════════════════════════════════════
    파생 — 빚 · 변이 · 미지근
    ══════════════════════════════════════════════════════════════ */
-const gap  = (c,s,a) => DATA[c][s][a] - PRIOR[c][s][a];
-const debt = (c,s) => Math.round(AXES.reduce((t,a)=>t+Math.max(0,-gap(c,s,a)),0)/AXES.length);
-const vari = (c,s) => Math.round(AXES.reduce((t,a)=>t+Math.max(0, gap(c,s,a)),0)/AXES.length);
-const tepid= (c,s) => AXES.filter(a=>PRIOR[c][s][a]<30 && DATA[c][s][a]<30).length;
+/* 설계(PRIOR)는 사람이 쓰는 칸이라 원고보다 늦게 선다 — 7·8·9장 다가 그렇다.
+   없음을 0 으로 읽으면 빚이 통째로 과장되고, 예외로 두면 화자가 판에서 사라진다.
+   그래서 null 로 돌려주고, 세는 자리마다 「안 적힘」을 따로 처분한다. */
+const pri  = (c,s,a) => (PRIOR[c] && PRIOR[c][s] && PRIOR[c][s][a] !== undefined)
+                        ? PRIOR[c][s][a] : null;
+const hasP = (c,s)   => !!(PRIOR[c] && PRIOR[c][s]);
+const gap  = (c,s,a) => { const P=pri(c,s,a); return P===null ? null : DATA[c][s][a] - P; };
+const debt = (c,s) => hasP(c,s) ? Math.round(AXES.reduce((t,a)=>t+Math.max(0,-gap(c,s,a)),0)/AXES.length) : '—';
+const vari = (c,s) => hasP(c,s) ? Math.round(AXES.reduce((t,a)=>t+Math.max(0, gap(c,s,a)),0)/AXES.length) : '—';
+const tepid= (c,s) => hasP(c,s) ? AXES.filter(a=>pri(c,s,a)<30 && DATA[c][s][a]<30).length : '—';
 
 const SLOTS=[]; Object.keys(CHAPTERS).forEach(c=>CHAPTERS[c].order.forEach(s=>SLOTS.push([+c,s])));
 const median = v => {const t=[...v].sort((a,b)=>a-b); return t.length%2?t[(t.length-1)/2]:(t[t.length/2-1]+t[t.length/2])/2;};
@@ -806,7 +816,8 @@ addEventListener('blur', hideTip);
 (function(){
   const W=780,H=250,L=42,R=18,T=26,B=46;
   const x=i=>L+(W-L-R)*i/9;
-  const maxD=Math.max(...SLOTS.map(([c,s])=>debt(c,s)));
+  /* 설계 없는 칸은 빚이 '—' 다 — 섞이면 Math.max 가 NaN 이 되고 ①이 통째로 사라진다 */
+  const maxD=Math.max(...SLOTS.map(([c,s])=>debt(c,s)).filter(v=>typeof v==='number'));
   const y=v=>T+(H-B-T)*(1-v/(maxD+2));
   const tracks=[{sp:'da',ko:'다',color:'var(--da)',mark:'c',pts:[1,2,3,4,5,6]},
                 {sp:'se',ko:'세',color:'var(--se)',mark:'c',pts:[1,2,3,4,5]},
@@ -949,23 +960,25 @@ function rmark(c,a){
 function bars(c,sp){
   return SEASONS.map(s=>`<div style="margin-bottom:6px"><div style="font-size:.8em;color:var(--dim);margin-bottom:1px">${s.ko} ${s.han}</div>
     ${s.probes.map(p=>{
-      const a=p[0], post=DATA[c][sp][a], pri=PRIOR[c][sp][a], g=post-pri, big=Math.abs(g)>=15;
+      const a=p[0], post=DATA[c][sp][a], P=pri(c,sp,a), g=P===null?null:post-P, big=g!==null&&Math.abs(g)>=15;
       const hasV1=PRIOR_V1[c]&&PRIOR_V1[c][sp]&&PRIOR_V1[c][sp][a]!==undefined;
       const why=V1_WHY[c+'.'+sp+'.'+a];
       return `<div class="row">
         <div class="nm"${why?' title="'+why.replace(/"/g,'&quot;')+'" style="border-bottom:1px dotted #667;cursor:help"':''}>${p[1]}</div>
-        <div class="t"><i style="width:${post}%"></i><u style="left:calc(${pri}% - 1px)" title="설계 ${pri}"></u>${rmark(c,a)}</div>
-        <div class="v">${String(post).padStart(2,' ')} <s class="${big?(g<0?'u':'o'):''}">${g>0?'+':''}${g}</s>${hasV1?'<span style="color:#a78bd0"> ·'+PRIOR_V1[c][sp][a]+'→'+pri+'</span>':''}</div>
+        <div class="t"><i style="width:${post}%"></i>${P===null?'':'<u style="left:calc('+P+'% - 1px)" title="설계 '+P+'"></u>'}${rmark(c,a)}</div>
+        <div class="v">${String(post).padStart(2,' ')} <s class="${big?(g<0?'u':'o'):''}">${g===null?'—':(g>0?'+':'')+g}</s>${hasV1&&P!==null?'<span style="color:#a78bd0"> ·'+PRIOR_V1[c][sp][a]+'→'+P+'</span>':''}</div>
       </div>`;}).join('')}</div>`).join('');
 }
 function fieldBars(c,sp){
   if(!FIELD_DATA[c]||!FIELD_DATA[c][sp]) return '';
   return `<div style="margin-top:7px;padding:9px 11px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid var(--line)">
     <div style="font-size:.8em;color:var(--dim);margin-bottom:2px">현장 4축 — 정전 밖 · 빚·변이 계산에 미포함</div>
-    ${FIELD_AX.map(p=>{const a=p[0],post=FIELD_DATA[c][sp][a],pri=FIELD_PRIOR[c][sp][a],g=post-pri,big=Math.abs(g)>=15;
+    ${FIELD_AX.map(p=>{const a=p[0],post=FIELD_DATA[c][sp][a],
+      P=(FIELD_PRIOR[c]&&FIELD_PRIOR[c][sp]&&FIELD_PRIOR[c][sp][a]!==undefined)?FIELD_PRIOR[c][sp][a]:null,
+      g=P===null?null:post-P,big=g!==null&&Math.abs(g)>=15;
       return `<div class="row"><div class="nm">${p[1]}</div>
-        <div class="t"><i style="width:${post}%;background:var(--mute)"></i><u style="left:calc(${pri}% - 1px)"></u>${rmark(c,a)}</div>
-        <div class="v">${String(post).padStart(2,' ')} <s class="${big?(g<0?'u':'o'):''}">${g>0?'+':''}${g}</s></div></div>`;}).join('')}</div>`;
+        <div class="t"><i style="width:${post}%;background:var(--mute)"></i>${P===null?'':'<u style="left:calc('+P+'% - 1px)"></u>'}${rmark(c,a)}</div>
+        <div class="v">${String(post).padStart(2,' ')} <s class="${big?(g<0?'u':'o'):''}">${g===null?'—':(g>0?'+':'')+g}</s></div></div>`;}).join('')}</div>`;
 }
 function render(c){
   const m=CHAPTERS[c], d=DATA[c], L=LEAD[c];
@@ -1221,6 +1234,10 @@ const WORK = SLOTS.map(([c,s])=>{
   let act, why, col;
   if (c === 5)      { act='그대로 둔다'; col='var(--mute)';
                       why='공포를 못 견디고 설계도로 도망친 자국 — 이 책에서 가장 정직하다'; }
+  /* ⚠️ 5장 룰링 **다음**, 나머지 **앞**. 빚은 뺄셈이라 한쪽이 없으면 안 선다 —
+     이 칸을 「둔다」로 내리면 할 일이 없는 것처럼 보인다. 할 일은 원고가 아니라 설계에 있다. */
+  else if (!hasP(c,s)) { act='설계를 적어라'; col='var(--se)';
+                      why='원고는 쟀는데 설계 칸이 비어 있다 — 빚은 뺄셈이라 한쪽이 없으면 안 선다'; }
   else if (tp >= 4) { act='설계부터';   col='var(--se)';
                       why=`설계·원고가 나란히 낮은 축이 ${tp}개 — 고쳐도 잴 것이 없다`; }
   else if (d >= 6)  { act='고친다';     col='var(--alert)';
