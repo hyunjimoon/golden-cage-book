@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2477 652" width="2477" height="652" font-family="-apple-system,&quot;Apple SD Gothic Neo&quot;,&quot;Noto Sans KR&quot;,sans-serif">
+<rect width="2477" height="652" fill="#ffffff"/>
+<rect x="1809" y="100" width="158" height="488" fill="#fff2c4" opacity="0.55"/>
+<rect x="1019" y="100" width="158" height="488" fill="#fff2c4" opacity="0.55"/>
+<polygon points="150,496 150,346.0 308,384.4 466,418.3 624,384.4 782,326.5 940,289.9 1098,307.6 1256,273.7 1414,259.6 1572,237.1 1730,221.8 1888,237.1 2046,228.7 2046,496" fill="#ccd4fe"/>
+<polygon points="150,196 150,346.0 308,384.4 466,418.3 624,384.4 782,326.5 940,289.9 1098,307.6 1256,273.7 1414,259.6 1572,237.1 1730,221.8 1888,237.1 2046,228.7 2046,196" fill="#e2daec"/>
+<polyline points="150,346.0 308,384.4 466,418.3 624,384.4 782,326.5 940,289.9 1098,307.6 1256,273.7 1414,259.6 1572,237.1 1730,221.8 1888,237.1 2046,228.7" fill="none" stroke="#0026FB" stroke-width="2.6"/>
+<line x1="150" y1="346.0" x2="2046" y2="346.0" stroke="#848484" stroke-dasharray="4 5" stroke-width="1"/>
+<line x1="229" y1="100" x2="229" y2="648" stroke="#d3d3d3" stroke-width="1"/>
+<line x1="387" y1="100" x2="387" y2="648" stroke="#d3d3d3" stroke-width="1"/>
+<line x1="545" y1="100" x2="545" y2="648" stroke="#d3d3d3" stroke-width="1"/>
+<line x1="703" y1="100" x2="703" y2="648" stroke="#d3d3d3" stroke-width="1"/>
+<line x1="861" y1="100" x2="861" y2="648" stroke="#d3d3d3" stroke-width="1"/>
+<line x1="1019" y1="100" x2="1019" y2="648" stroke="#d3d3d3" stroke-width="1"/>
+<line x1="1177" y1="100" x2="1177" y2="648" stroke="#d3d3d3" stroke-width="1"/>
+<line x1="1335" y1="100" x2="1335" y2="648" stroke="#d3d3d3" stroke-width="1"/>
+<line x1="1493" y1="100" x2="1493" y2="648" stroke="#d3d3d3" stroke-width="1"/>
+<line x1="1651" y1="100" x2="1651" y2="648" stroke="#d3d3d3" stroke-width="1"/>
+<line x1="1809" y1="100" x2="1809" y2="648" stroke="#d3d3d3" stroke-width="1"/>
+<line x1="1967" y1="100" x2="1967" y2="648" stroke="#d3d3d3" stroke-width="1"/>
+<line x1="2125" y1="100" x2="2125" y2="648" stroke="#d3d3d3" stroke-width="1"/>
+<text x="59" y="500" font-size="12" fill="#848484" text-anchor="end">0</text>
+<text x="59" y="350" font-size="12" fill="#848484" text-anchor="end">50</text>
+<text x="59" y="200" font-size="12" fill="#848484" text-anchor="end">100</text>
+<text x="150" y="118" font-size="12" font-weight="700" fill="#848484" text-anchor="middle">사전</text>
+<text x="150" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">아무것도 안 읽었을 때</text>
+<text x="150" y="163" font-size="11.5" fill="#848484" text-anchor="middle">어느 쪽도 안 고른</text>
+<text x="150" y="179" font-size="11.5" fill="#848484" text-anchor="middle">자리에서 출발한다</text>
+<circle cx="150" cy="346.0" r="5" fill="#0026FB"/>
+<text x="150" y="330" font-size="18" font-weight="700" fill="#0026FB" text-anchor="middle">50</text>
+<text x="308" y="118" font-size="12" font-weight="700" fill="#848484" text-anchor="middle">관측 1</text>
+<text x="308" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">0장 머릿말</text>
+<text x="308" y="163" font-size="11.5" fill="#848484" text-anchor="middle">겪은 쪽엔 새 동작이</text>
+<text x="308" y="179" font-size="11.5" fill="#848484" text-anchor="middle">없다</text>
+<circle cx="308" cy="384.4" r="5" fill="#0026FB"/>
+<text x="308" y="410" font-size="18" font-weight="700" fill="#0026FB" text-anchor="middle">37</text>
+<text x="308" y="538" font-size="13" font-weight="700" fill="#491786" text-anchor="middle">← 2칸</text>
+<text x="466" y="118" font-size="12" font-weight="700" fill="#848484" text-anchor="middle">관측 2</text>
+<text x="466" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">1장 🪞 거울</text>
+<text x="466" y="163" font-size="11.5" fill="#848484" text-anchor="middle">출처는 아직 안 입은</text>
+<text x="466" y="179" font-size="11.5" fill="#848484" text-anchor="middle">쪽이 적는다</text>
+<circle cx="466" cy="418.3" r="5" fill="#0026FB"/>
+<text x="466" y="444" font-size="18" font-weight="700" fill="#0026FB" text-anchor="middle">26</text>
+<text x="466" y="538" font-size="13" font-weight="700" fill="#491786" text-anchor="middle">← 2칸</text>
+<text x="624" y="118" font-size="12" font-weight="700" fill="#848484" text-anchor="middle">관측 3</text>
+<text x="624" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">2장 🔭 망원경</text>
+<text x="624" y="163" font-size="11.5" fill="#848484" text-anchor="middle">잃은 장부는 잃어 본</text>
+<text x="624" y="179" font-size="11.5" fill="#848484" text-anchor="middle">쪽만 연다</text>
+<circle cx="624" cy="384.4" r="5" fill="#0026FB"/>
+<text x="624" y="368" font-size="18" font-weight="700" fill="#0026FB" text-anchor="middle">37</text>
+<text x="624" y="538" font-size="13" font-weight="700" fill="#0026FB" text-anchor="middle">→ 2칸</text>
+<text x="782" y="118" font-size="12" font-weight="700" fill="#848484" text-anchor="middle">관측 4</text>
+<text x="782" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">3장 💒 색유리</text>
+<text x="782" y="163" font-size="11.5" fill="#848484" text-anchor="middle">마주 앉아 하나 거는</text>
+<text x="782" y="179" font-size="11.5" fill="#848484" text-anchor="middle">동작 — 상대가 있어야</text>
+<circle cx="782" cy="326.5" r="5" fill="#0026FB"/>
+<text x="782" y="310" font-size="18" font-weight="700" fill="#0026FB" text-anchor="middle">56</text>
+<text x="782" y="538" font-size="13" font-weight="700" fill="#0026FB" text-anchor="middle">→ 3칸</text>
+<text x="940" y="118" font-size="12" font-weight="700" fill="#848484" text-anchor="middle">관측 5</text>
+<text x="940" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">4장 ⏱️ 시계</text>
+<text x="940" y="163" font-size="11.5" fill="#848484" text-anchor="middle">올해 방향을 틀 수</text>
+<text x="940" y="179" font-size="11.5" fill="#848484" text-anchor="middle">있는 쪽은 방향이 있다</text>
+<circle cx="940" cy="289.9" r="5" fill="#0026FB"/>
+<text x="940" y="274" font-size="18" font-weight="700" fill="#0026FB" text-anchor="middle">69</text>
+<text x="940" y="538" font-size="13" font-weight="700" fill="#0026FB" text-anchor="middle">→ 2칸</text>
+<text x="1098" y="118" font-size="12" font-weight="700" fill="#848484" text-anchor="middle">관측 6</text>
+<text x="1098" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">5장 🐀 101₂호</text>
+<text x="1098" y="163" font-size="11.5" fill="#848484" text-anchor="middle">멈춤의 방 — 복기보다</text>
+<text x="1098" y="179" font-size="11.5" fill="#848484" text-anchor="middle">미리 겪기가 크다</text>
+<circle cx="1098" cy="307.6" r="5" fill="#0026FB"/>
+<text x="1098" y="334" font-size="18" font-weight="700" fill="#0026FB" text-anchor="middle">63</text>
+<text x="1098" y="538" font-size="13" font-weight="700" fill="#491786" text-anchor="middle">← 1칸</text>
+<text x="1256" y="118" font-size="12" font-weight="700" fill="#848484" text-anchor="middle">관측 7</text>
+<text x="1256" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">6장 🦋 나비</text>
+<text x="1256" y="163" font-size="11.5" fill="#848484" text-anchor="middle">계약이 없으면 조항을</text>
+<text x="1256" y="179" font-size="11.5" fill="#848484" text-anchor="middle">못 고친다</text>
+<circle cx="1256" cy="273.7" r="5" fill="#0026FB"/>
+<text x="1256" y="258" font-size="18" font-weight="700" fill="#0026FB" text-anchor="middle">74</text>
+<text x="1256" y="538" font-size="13" font-weight="700" fill="#0026FB" text-anchor="middle">→ 2칸</text>
+<text x="1414" y="118" font-size="12" font-weight="700" fill="#848484" text-anchor="middle">관측 8</text>
+<text x="1414" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">7장 🧅 튤립구근</text>
+<text x="1414" y="163" font-size="11.5" fill="#848484" text-anchor="middle">세 자리로 나눠 거는</text>
+<text x="1414" y="179" font-size="11.5" fill="#848484" text-anchor="middle">동작</text>
+<circle cx="1414" cy="259.6" r="5" fill="#0026FB"/>
+<text x="1414" y="244" font-size="18" font-weight="700" fill="#0026FB" text-anchor="middle">79</text>
+<text x="1414" y="538" font-size="13" font-weight="700" fill="#0026FB" text-anchor="middle">→ 1칸</text>
+<text x="1572" y="118" font-size="12" font-weight="700" fill="#848484" text-anchor="middle">관측 9</text>
+<text x="1572" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">8장 🌫️ 안개</text>
+<text x="1572" y="163" font-size="11.5" fill="#848484" text-anchor="middle">협상 — 마주 앉을</text>
+<text x="1572" y="179" font-size="11.5" fill="#848484" text-anchor="middle">자리가 있어야 한다</text>
+<circle cx="1572" cy="237.1" r="5" fill="#0026FB"/>
+<text x="1572" y="221" font-size="18" font-weight="700" fill="#0026FB" text-anchor="middle">86</text>
+<text x="1572" y="538" font-size="13" font-weight="700" fill="#0026FB" text-anchor="middle">→ 2칸</text>
+<text x="1730" y="118" font-size="12" font-weight="700" fill="#848484" text-anchor="middle">관측 10</text>
+<text x="1730" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">9장 🐦‍⬛ 까마귀</text>
+<text x="1730" y="163" font-size="11.5" fill="#848484" text-anchor="middle">돌아올 자리를 미리</text>
+<text x="1730" y="179" font-size="11.5" fill="#848484" text-anchor="middle">번다</text>
+<circle cx="1730" cy="221.8" r="5" fill="#0026FB"/>
+<text x="1730" y="206" font-size="18" font-weight="700" fill="#0026FB" text-anchor="middle">91</text>
+<text x="1730" y="538" font-size="13" font-weight="700" fill="#0026FB" text-anchor="middle">→ 2칸</text>
+<text x="1888" y="118" font-size="12" font-weight="700" fill="#848484" text-anchor="middle">관측 11</text>
+<text x="1888" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">10장 🧫 101₃호</text>
+<text x="1888" y="163" font-size="11.5" fill="#848484" text-anchor="middle">허락 — 아직 안</text>
+<text x="1888" y="179" font-size="11.5" fill="#848484" text-anchor="middle">저지른 쪽을 움직인다</text>
+<circle cx="1888" cy="237.1" r="5" fill="#0026FB"/>
+<text x="1888" y="263" font-size="18" font-weight="700" fill="#0026FB" text-anchor="middle">86</text>
+<text x="1888" y="538" font-size="13" font-weight="700" fill="#491786" text-anchor="middle">← 2칸</text>
+<text x="2046" y="118" font-size="12" font-weight="700" fill="#848484" text-anchor="middle">관측 12</text>
+<text x="2046" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">11장 에필로그</text>
+<text x="2046" y="163" font-size="11.5" fill="#848484" text-anchor="middle">저울 넷을 오늘</text>
+<text x="2046" y="179" font-size="11.5" fill="#848484" text-anchor="middle">채우는 동작</text>
+<circle cx="2046" cy="228.7" r="5" fill="#0026FB"/>
+<text x="2046" y="213" font-size="18" font-weight="700" fill="#0026FB" text-anchor="middle">89</text>
+<text x="2046" y="538" font-size="13" font-weight="700" fill="#0026FB" text-anchor="middle">→ 1칸</text>
+<text x="77" y="482" font-size="14" font-weight="700" fill="#0026FB">옵션1 — 핵심 30대</text>
+<text x="77" y="218" font-size="14" font-weight="700" fill="#491786">옵션2 — 핵심 20대</text>
+<text x="77" y="538" font-size="12" fill="#848484">옮긴 칸</text>
+<text x="2159" y="118" font-size="12" font-weight="700" fill="#848484">끝</text>
+<text x="2159" y="140" font-size="14.5" font-weight="700" fill="#0a0a0a">그래서 몇 퍼센트인가</text>
+<rect x="2159" y="229" width="266" height="105" fill="#ccd4fe" stroke="#0026FB" stroke-width="1.4"/>
+<text x="2169" y="217" font-size="19" font-weight="700" fill="#0026FB">89%</text>
+<text x="2169" y="358" font-size="19" font-weight="700" fill="#0026FB">54%</text>
+<text x="2227" y="217" font-size="12" fill="#848484">열둘이 서로 다른 소식이면</text>
+<text x="2227" y="358" font-size="12" fill="#848484">한 경로가 열두 번 말한 것이면</text>
+<text x="2159" y="556" font-size="12.5" fill="#848484">관측 열둘이 전부 한 손에서 나왔다 —</text>
+<text x="2159" y="575" font-size="12.5" fill="#848484">열두 줄을 고른 사람과 점수를 매긴</text>
+<text x="2159" y="594" font-size="12.5" fill="#848484">사람이 같다. 참값은 이 폭 어딘가고,</text>
+<text x="2159" y="613" font-size="12.5" fill="#848484">어딘지는 밖에서 와야 정해진다.</text>
+<text x="77" y="40" font-size="21" font-weight="700" fill="#0a0a0a">핵심독자를 어디에 두나 — 사전 50 대 50 이 열두 걸음을 지난 자리</text>
+<text x="77" y="64" font-size="13" fill="#848484">세로 = 옵션1 의 몫 % · 가로 눈금은 장(章)이지 시간이 아니다 · 노랑 면 둘은 경첩(5장 · 10장) · 잰 날 2026-12-17</text>
+</svg>
