@@ -140,10 +140,16 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def tx(x, y, s, size=15, fill=INK, anchor="start", weight="400", op=1.0):
-    return ('<text x="%.1f" y="%.1f" font-family="%s" font-size="%s" fill="%s" '
+# 2026-12-18 — 장 상징이 PNG 에서 흰 뭉치로 구워졌다. 까닭은 글꼴 목록이 **있다는 것**
+# 자체였다: font-family 를 적으면 rsvg 가 그 목록 안에서만 고르고 이모지로 안 넘어간다.
+# 같은 기계 같은 rsvg 로 `chapter_wheel` 은 색까지 제대로 굽는데, 그 자는 font-family 를
+# 아예 안 적어 fontconfig 가 스스로 찾게 둔다. 그래서 상징 줄만 그 꼴로 맞춘다.
+# ⚠️ 이모지 글꼴을 목록에 **보태는** 것으로는 안 고쳐진다 — 한 번 해 보고 그대로였다.
+def tx(x, y, s, size=15, fill=INK, anchor="start", weight="400", op=1.0, font=FONT):
+    fam = ' font-family="%s"' % font if font else ""
+    return ('<text x="%.1f" y="%.1f"%s font-size="%s" fill="%s" '
             'text-anchor="%s" font-weight="%s" opacity="%s">%s</text>'
-            % (x, y, FONT, size, fill, anchor, weight, op, esc(s)))
+            % (x, y, fam, size, fill, anchor, weight, op, esc(s)))
 
 
 def panel(o, x0, y0, w, hh, title, sub, data, colour, other=None,
@@ -181,7 +187,7 @@ def panel(o, x0, y0, w, hh, title, sub, data, colour, other=None,
         if gapname and c in gapname:
             o.append(tx(xf(c), yf(t) + (42 if below else -32), gapname[c], 11.5,
                         WARN, anchor="middle", op=.85))
-        o.append(tx(xf(c), y0 + hh + 24, SYM[c], 19, INK, anchor="middle"))
+        o.append(tx(xf(c), y0 + hh + 24, SYM[c], 19, INK, anchor="middle", font=None))
         o.append(tx(xf(c), y0 + hh + 42, "%d장" % c, 11.5, DIM, anchor="middle"))
 
 
@@ -282,9 +288,23 @@ def main():
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT + ".svg", "w", encoding="utf-8").write("\n".join(o))
-    r = subprocess.run(["rsvg-convert", "-w", str(W), OUT + ".svg", "-o", OUT + ".png"],
-                       capture_output=True)
-    print("그렸다 → img/book/emotion_remeasure.svg" + (" + .png" if r.returncode == 0 else " (PNG 실패)"))
+    # 2026-12-18 — 장 상징이 PNG 에서 흰 silhouette 으로 구워졌다. rsvg 는 글리프를 찾기는
+    # 하는데 색 글꼴(sbix·CBDT)을 못 칠한다. font-family 를 고쳐도, 이모지 글꼴을 보태도
+    # 그대로였다 — 둘 다 해 봤다. 고친 길은 **굽는 손을 바꾸는 것**이고, 같은 저장소의
+    # gen_chapter_wheel.py 가 이미 그 길로 색까지 제대로 굽고 있었다.
+    CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    png, how = OUT + ".png", None
+    if os.path.exists(CHROME):
+        subprocess.run([CHROME, "--headless", "--disable-gpu", "--screenshot=" + png,
+                        "--window-size=%d,%d" % (W, H), "--hide-scrollbars",
+                        "--default-background-color=FFFFFFFF",
+                        "file://" + os.path.abspath(OUT + ".svg")], capture_output=True)
+        how = "chrome" if os.path.exists(png) else None
+    if how is None:                      # 크롬이 없으면 상징은 흑백이 된다
+        r = subprocess.run(["rsvg-convert", "-w", str(W), OUT + ".svg", "-o", png],
+                           capture_output=True)
+        how = "rsvg(상징 흑백)" if r.returncode == 0 else None
+    print("그렸다 → img/book/emotion_remeasure.svg" + (" + .png [%s]" % how if how else " (PNG 실패)"))
 
 
 if __name__ == "__main__":
