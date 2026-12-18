@@ -6,7 +6,7 @@
 """
 import re, sys, os, datetime
 
-# 꼴: nest = 맺음 네 자리 · cage = 번호 셋 · both = 둘 다 · hinge = 어느 꼴도 안 정해졌다
+# 꼴: nest = 맺음 네 자리 · cage = 일기 둘 · both = 둘 다 · hinge = 어느 꼴도 안 정해졌다
 CH = [("1","🪞 거울","ch1_mirror_cage","both"),   ("2","🔭 망원경","ch2_telescope_cage","cage"),
       ("3","💒 색유리","ch3_glass_cage","cage"), ("4","⏱️ 시계","ch4_clock_cage","cage"),
       ("5","🐀 101호","ch5_mirror_nest","hinge"),  ("6","🦋 나비","ch6_butterfly_nest","nest"),
@@ -21,7 +21,15 @@ P_SEC=r"^## §(1|2|3|結)"
 #   🚫 이모지로 되돌리지 마라: 상징 열넷 밖 글자는 지면에서 걷히고(strip_scaffolding.awk),
 #      애초에 원고가 그 꼴로 쓴 적이 없다.
 P_SEAT=r"^\*\*(사용자|기술자|투자자|협력자)\*\*"; P_NUM=r"^> \*\*[①②③]\*\*"
-WANT={"nest":(4,0),"cage":(0,3),"both":(4,3),"hinge":(None,None)}
+# 🚨 2026-12-18 룰링(자장, gcb #166) — 「1부의 네 자리를 대사나 다·세의 일기에 녹이기」.
+#   그래서 **번호 셋에 기대를 안 건다.** 전에는 cage 가 ①②③ 셋을 기대했고, 2·3장에서
+#   그 블록을 걷자 자가 그것을 결손으로 적었다 — 자가 원고에 훈계를 되돌려 넣으라고
+#   처방하는 꼴이었다. 이제 번호는 **세기만 한다**(기대 None): 남은 1·4장이 몇인지는
+#   보이되 어긋남으로는 안 센다. 1·4장은 절반만 겹쳐 아직 자장 몫이다.
+#   대신 **일기 둘**(다·세)을 센다 — 걷은 말이 그리로 가므로, 번호가 0인데 일기도 0이면
+#   그때가 진짜 빈칸이다. 🚫 번호에 기대를 되살리지 마라.
+WANT={"nest":(4,None),"cage":(0,None),"both":(4,None),"hinge":(None,None)}
+P_DIARY=r"^> \*\*(?:📕 )?(?:다|세)의 일기"
 
 root=sys.argv[1] if len(sys.argv)>1 else "chapters"
 
@@ -42,7 +50,7 @@ for num,name,slug,kind in CH:
     rows.append((num,name,kind,{
         "절":{"§1":"1" in secs,"§2":"2" in secs,"§3":"3" in secs,"§結":"結" in secs},
         "맺음":len(re.findall(P_SEAT,t,re.M))+len(re.findall(P_SEAT,extra(num),re.M)),
-        "번호":len(re.findall(P_NUM,t,re.M)),"자":len(t)}))
+        "번호":len(re.findall(P_NUM,t,re.M)),"일기":len(re.findall(P_DIARY,t,re.M)),"자":len(t)}))
 
 if "--selftest" in sys.argv:
     # 관문은 「원고가 나아졌나」가 아니라 「자가 아직 보나」를 묻는다.
@@ -60,7 +68,7 @@ for num,name,kind,d in rows:
     if not d or kind=="hinge": continue
     ws,wn=WANT[kind]
     if d["맺음"]!=ws: off.append(f"{num}장 맺음 {d['맺음']}≠{ws}")
-    if d["번호"]!=wn: off.append(f"{num}장 번호 {d['번호']}≠{wn}")
+    if wn is not None and d["번호"]!=wn: off.append(f"{num}장 번호 {d['번호']}≠{wn}")
 o=[]
 A=o.append
 A("# 투향 — 무엇이 비었나")
@@ -89,16 +97,20 @@ A("네 절 꼴을 안 따를 수 있다. 빈칸으로 두고, 가르는 것은 �
 A("")
 A("## 2. 맺음 꼴 — 제 꼴과 어긋난 칸만")
 A("")
-A("| 장 | 꼴 | 글자 | 맺음 네 자리 | 번호 셋 |")
-A("|:--|:--|--:|:--:|:--:|")
+A("| 장 | 꼴 | 글자 | 맺음 네 자리 | 번호 셋 | 일기 둘 |")
+A("|:--|:--|--:|:--:|:--:|:--:|")
 for num,name,kind,d in rows:
-    if d is None: A(f"| {num} {name} | {kind} | — | — | — |"); continue
+    if d is None: A(f"| {num} {name} | {kind} | — | — | — | — |"); continue
     ws,wn=WANT[kind]
     f=lambda v,w:("—" if w is None else (str(v) if v==w else f"**{v}** (기대 {w})"))
-    A(f"| {num} {name} | {kind} | {d['자']:,} | {f(d['맺음'],ws)} | {f(d['번호'],wn)} |")
+    A(f"| {num} {name} | {kind} | {d['자']:,} | {f(d['맺음'],ws)} | {d['번호'] or '·'} | {d['일기'] or '·'} |")
 A("")
-A("꼴 — **nest** 둥지·끝 방은 맺음 네 자리(사용자·기술자·투자자·협력자) · **cage** 새장은 번호 셋(①②③) ·")
+A("꼴 — **nest** 둥지·끝 방은 맺음 네 자리(사용자·기술자·투자자·협력자) · **cage** 새장은 일기 둘(다·세) ·")
 A("**both** 1장은 둘 다 쥔다 · **hinge** 5장은 어느 꼴도 안 정해졌으므로 기대를 안 건다.")
+A("")
+A("**번호 셋에는 기대를 안 건다**(2026-12-18 룰링 — 「1부의 네 자리를 대사나 다·세의 일기에 녹이기」).")
+A("세기만 한다. 2·3장은 그 셋이 본문에 먼저 서 있어 걷었고, 1·4장은 절반만 겹쳐 아직 열려 있다.")
+A("**일기 둘**은 걷은 말이 가서 설 자리다 — 번호가 0인데 일기도 0이면 그때가 진짜 빈칸이다.")
 A("굵은 수만 손이 갈 자리다. 기대와 같은 수는 설계대로 선 것이다.")
 A("")
 A("## 3. 뺀 것 — 닿지 않거나, 거짓 0을 주어서")
