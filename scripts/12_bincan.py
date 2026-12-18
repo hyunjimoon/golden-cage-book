@@ -13,10 +13,26 @@ CH = [("1","🪞 거울","ch1_mirror_cage","both"),   ("2","🔭 망원경","ch2
       ("7","🧅 튤립구근","ch7_tulip_nest","nest"),  ("8","🌫️ 안개","ch8_mist_nest","nest"),
       ("9","🐦‍⬛ 까마귀","ch9_raven_nest","nest"),  ("10","🧫 투향","ch10_mirror_close","nest")]
 ORGANS=[("§1","👁️","감각"),("§2","🧠","생각"),("§3","🫀","현실"),("§結","🤚","실천")]
-P_SEC=r"^## §(1|2|3|結)"; P_SEAT=r"^\*\*(🦋|🧅|🌫️|🐦‍⬛)"; P_NUM=r"^> \*\*[①②③]\*\*"
+P_SEC=r"^## §(1|2|3|結)"
+# 🐛 2026-12-18 — P_SEAT 이 `^\*\*(🦋|🧅|🌫️|🐦‍⬛)` 였고 **열 장 어디에도 그 꼴이 없다**
+#   (vault 원고도 지면도 0건). 그래서 맺음은 처음부터 열 장 전부 0 이었고, 이 표가
+#   「맺음 0≠4」 여섯 칸을 **결손처럼** 게시하고 있었다. 참값은 1·6·7·8·9장과
+#   에필로그가 4/4 다. 극 넷은 낱말로 선다 — 지면도 원고도 `**사용자**—` 꼴이다.
+#   🚫 이모지로 되돌리지 마라: 상징 열넷 밖 글자는 지면에서 걷히고(strip_scaffolding.awk),
+#      애초에 원고가 그 꼴로 쓴 적이 없다.
+P_SEAT=r"^\*\*(사용자|기술자|투자자|협력자)\*\*"; P_NUM=r"^> \*\*[①②③]\*\*"
 WANT={"nest":(4,0),"cage":(0,3),"both":(4,3),"hinge":(None,None)}
 
 root=sys.argv[1] if len(sys.argv)>1 else "chapters"
+
+# 10장의 맺음 네 자리는 **에필로그에 산다** — CLAUDE.md 가 못 박아 둔 것이고
+#   (「네 자리는 10장이 아니라 에필로그(0_답과질문.md)에 있다 — 10장 본문에 극 넷의
+#   이름이 0건이다」), 2026-12-16 에 0/4 ➔ 4/4 로 세운 자리다. 본문만 세면 그 넷이
+#   없는 것처럼 보여 「10장 맺음 0≠4」가 결손으로 게시된다. 그래서 그 한 칸만 두 파일을 센다.
+EXTRA={"10":"ch10_epilogue"}
+def extra(num):
+    q=os.path.join(root,EXTRA.get(num,"")+".md") if num in EXTRA else None
+    return open(q,encoding="utf-8").read() if q and os.path.exists(q) else ""
 rows=[]
 for num,name,slug,kind in CH:
     p=os.path.join(root,slug+".md")
@@ -25,7 +41,8 @@ for num,name,slug,kind in CH:
     secs={m.group(1) for m in re.finditer(P_SEC,t,re.M)}
     rows.append((num,name,kind,{
         "절":{"§1":"1" in secs,"§2":"2" in secs,"§3":"3" in secs,"§結":"結" in secs},
-        "맺음":len(re.findall(P_SEAT,t,re.M)),"번호":len(re.findall(P_NUM,t,re.M)),"자":len(t)}))
+        "맺음":len(re.findall(P_SEAT,t,re.M))+len(re.findall(P_SEAT,extra(num),re.M)),
+        "번호":len(re.findall(P_NUM,t,re.M)),"자":len(t)}))
 
 if "--selftest" in sys.argv:
     # 관문은 「원고가 나아졌나」가 아니라 「자가 아직 보나」를 묻는다.
@@ -80,7 +97,7 @@ for num,name,kind,d in rows:
     f=lambda v,w:("—" if w is None else (str(v) if v==w else f"**{v}** (기대 {w})"))
     A(f"| {num} {name} | {kind} | {d['자']:,} | {f(d['맺음'],ws)} | {f(d['번호'],wn)} |")
 A("")
-A("꼴 — **nest** 둥지·끝 방은 맺음 네 자리(🦋🧅🌫️🐦‍⬛) · **cage** 새장은 번호 셋(①②③) ·")
+A("꼴 — **nest** 둥지·끝 방은 맺음 네 자리(사용자·기술자·투자자·협력자) · **cage** 새장은 번호 셋(①②③) ·")
 A("**both** 1장은 둘 다 쥔다 · **hinge** 5장은 어느 꼴도 안 정해졌으므로 기대를 안 건다.")
 A("굵은 수만 손이 갈 자리다. 기대와 같은 수는 설계대로 선 것이다.")
 A("")
