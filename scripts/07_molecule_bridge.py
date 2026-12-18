@@ -11,7 +11,11 @@
 
     python3 scripts/07_molecule_bridge.py     → img/book/molecule_bridge.png
 """
-import subprocess, os, pathlib
+import subprocess, os, pathlib, datetime
+
+# 잰 날은 돌린 날이다 — 손으로 박으면 수가 움직여도 날이 안 움직인다(2026-12-18 실측:
+# 꼬리가 11-20 을 달고 있는 동안 조각 천이 18 에서 25 로 늘었다).
+DREW = os.environ.get("DREW") or datetime.date.today().isoformat()
 
 INK="#1a1a1a"; SUB="#555"; CAP="#8a8275"; BG="#fcfbf9"
 # 짝색 다섯 — 색은 장이 아니라 **짝**에 붙는다. 한 짝의 두 장과 그 선이 같은 색이다.
@@ -110,19 +114,22 @@ o.append(f'<line x1="60" y1="{BY-34}" x2="{W-60}" y2="{BY-34}" stroke="{EMPTY}" 
 # 글이 글을 부른 자리 — 조각 천끼리 서로의 재료가 된 횟수.
 # 공개 이슈 전수에서 docs/essays 18편끼리 건 링크를 세었다(2026-11-20 · 5건).
 # 「글 → 장」 말고 「글 → 글」이라 이 그림의 선과는 다른 축이다.
+# ⚠️ CITE 만 자동이 아니다 — 디스크의 조각 천끼리 건 링크는 1 건뿐이고(2026-12-18 실측),
+#    5 는 이슈 쪽을 센 다른 축이다. 오늘 센 셋과 섞이지 않게 라벨에 잰 날을 박는다.
 CITE=5
+CITE_DREW="2026-11-20"
 # 조각 천 편수도 손으로 적지 않는다 — 손으로 적었더니 14 에서 멈췄고 실제는 18 이었다.
 NE=len([f for f in _g.glob(_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),
         "docs","essays","*.md"))])
 NL=len(LAID); NB=len(BOTH)
 for j,(n,lab) in enumerate([(str(NE),"이렇게 쓴 글"),(str(NL),"대사 밑에 깔린 자리"),
-                            (str(NB),"두 장을 다 떠받친 글"),(str(CITE),"글이 글을 부른 자리")]):
+                            (str(NB),"두 장을 다 떠받친 글"),(str(CITE),"글이 글을 부른 자리 (%s 손셈)" % CITE_DREW)]):
     x=100+j*232
     o.append(t(x,BY+4,n,34,HOT if n=="0" else INK,w="bold"))
     o.append(t(x+(58 if len(n)>1 else 32),BY+6,lab,12.5,SUB))
 o.append(t(1040,BY-4,"짝 다섯이 전부 꿰매졌다 — 같은 글이 양쪽을 떠받친다.",13.5,SUB))
 o.append(t(1040,BY+18,"그리고 조각 천끼리도 받친다 — 한 편이 다음 편의 재료가 된다.",13.5,CAP))
-o.append(t(60,H-34,"2026-11-20 실측 · scripts/07_molecule_bridge.py",11.5,CAP,op=.8))
+o.append(t(60,H-34,DREW + " 실측 · scripts/07_molecule_bridge.py",11.5,CAP,op=.8))
 o.append("</svg>")
 
 root=pathlib.Path(__file__).resolve().parent.parent
