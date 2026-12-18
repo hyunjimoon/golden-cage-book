@@ -1408,6 +1408,24 @@ print("   🎭 인물 띠 — " + " · ".join(
     f"{b['label']} {len(b['chaps'])}장" + (f"(1위 {len(b['lead'])})" if b['lead'] else "")
     for b in bands))
 
+# ── 잰 값을 글자로 내보낸다 (2026-12-17) ─────────────────────────────────────
+#  왜 — 여태 이 자는 **합계만 찍었다.** 계기판(artifact)이 그 줄을 손으로 베껴 박았고,
+#  12-09 의 「84회·짝 33」이 오늘 「91회·짝 40」인데도 계기판에는 옛 수가 서 있었다.
+#  수가 늙은 것이 아니라 **잰 값이 자를 떠날 길이 없었다.** 그리고 합계는 방향을 지운다 —
+#  `_num_n` 은 (부른 장 → 불린 장) 유향인데 `_fold` 가 무향으로 접는다. 오염이 한 방향인지
+#  (다→세) 묻는 자리에서 방향을 잃으면 그 물음 자체를 못 센다.
+_CM = os.path.join(os.path.dirname(GRAPH_HTML) or ".", "call_matrix.json")
+with io.open(_CM, "w", encoding="utf-8") as _fh:
+    json.dump({"asof": datetime.date.today().isoformat(),
+               "ruler": "gen_graph_data.py · _CHNUM",
+               "total": sum(_num_n.values()), "pairs": len(_num_n),
+               "directed": {"%d>%d" % k: v for k, v in sorted(_num_n.items())},
+               # 극 셋의 입 — 다(E 세기) · 세(B 세기) · 세다(둘의 결합). 외적 자의 재료.
+               "say": {str(c): {k: _say[c].get(k, 0) for k in _BAND3} for c in sorted(_CHF)},
+               "voice": {str(c): v for c, v in sorted(_other.items()) if v}},
+              _fh, ensure_ascii=False, indent=1)
+print("   📄 유향 호출표 → %s" % _CM)
+
 data_json = json.dumps({"nodes": nodes, "edges": edges, "bands": bands, "silent": SILENT,
                         "handoff": HANDOFF,
                         "asof": datetime.date.today().isoformat()}, ensure_ascii=False)
