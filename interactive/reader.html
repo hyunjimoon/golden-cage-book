@@ -772,7 +772,7 @@
       { id: 'ch0_characters', label: '인물소개' },
       { id: 'ch1_mirror_cage', label: '1장 거울새장' },
       { id: 'ch2_telescope_cage', label: '2장 망원경새장' },
-      { id: 'ch3_glass_cage', label: '3장 스테인굴레스새장' },
+      { id: 'ch3_glass_cage', label: '3장 색유리새장' },
       { id: 'ch4_clock_cage', label: '4장 시계새장' },
       { id: 'ch5_mirror_nest', label: '5장 101₂호' },
       { id: 'ch6_butterfly_nest', label: '6장 나비둥지' },
@@ -917,7 +917,7 @@
     const CHAPTER_GROUPS = [
       { group: '서문', items: ['ch0_prologue', 'ch0_characters'] },
       { group: '1부. 새장 (Cages)', items: ['ch1_mirror_cage', 'ch2_telescope_cage', 'ch3_glass_cage', 'ch4_clock_cage'] },
-      { group: '회전축 (The Pivot)', items: ['ch5_mirror_nest'] },
+      { group: '거울면 (Mirror Face)', items: ['ch5_mirror_nest'] },
       { group: '2부. 둥지 (Nests)', items: ['ch6_butterfly_nest', 'ch7_tulip_nest', 'ch8_mist_nest', 'ch9_raven_nest'] },
       { group: '결말 (Close)', items: ['ch10_mirror_close', 'ch10_epilogue'] }
     ];
@@ -981,7 +981,8 @@
       { group: '부록', items: [
         { href: 'glossary.html',           label: '이 책의 말 (용어)' },
         { id: 'app3_craft_of_startup_novel', label: '한글같은 삶소설' },
-        { id: 'app1_romantic_trilogy',     label: '낭만의심장' }
+        { id: 'app1_romantic_trilogy',     label: '낭만의심장' },
+        { id: 'app4_cheon',               label: '천 — 짝을 꿰맨 글' }
       ] }
     ];
     APPENDICES.forEach(g => {
@@ -999,6 +1000,58 @@
       });
     });
 
+    // sidebar nav — 천 (2026-12-19). 글 전문은 `docs/essays/` 에 **전부터 있었고 열리기도 했다**
+    //   (경로 분기가 `docs/*` 를 이미 받는다) — 없던 것은 **눌러서 갈 길**이다. 부록4 가
+    //   「공개면에서 읽기 — 글 목록」 이라 적고 있었는데 그 목록이 0 개였다(실측 2026-12-19).
+    //   🔵 짝색을 물려받게 한 까닭 — 이 묶음의 주장이 「한 글이 거울짝 양쪽에 걸린다」이고,
+    //   읽는 면의 조직 원리가 이미 짝색 다섯이다. 글에 제 짝의 색을 주면 장과 장 사이를
+    //   꿰는 것이 목록에서 처음 보인다. 장 이모지를 내린 자(4b73a44)와 같은 쪽 — 부호는 색 하나다.
+    //   ⚠️ 여기 적는 것은 **부록4 가 부르는 열다섯**뿐이다. `docs/essays/` 에는 스물여섯이 있고,
+    //   열하나는 아직 어느 대사에도 안 깔렸다 — 빈칸이지 결함이 아니다. 지면이 가리키는 것과
+    //   읽는 면에 선 것을 같게 두어야 부록4 의 「0 건이 되면 내린다」 규칙이 계속 돈다.
+    const ESSAYS = [
+      { group: '천 — 짝을 꿰는 글', items: [
+        { id: 'docs/essays/49_dreamer_believes',     label: '49 꿈꾸는 자만이 믿게 된다',        pair: 'ch1_mirror_cage' },
+        { id: 'docs/essays/66_i_was_the_mediator',   label: '66 중개자가 나였다',                pair: 'ch1_mirror_cage' },
+        { id: 'docs/essays/45_inaction_is_action',   label: '45 안 하는 것도 하는 것',           pair: 'ch2_telescope_cage' },
+        { id: 'docs/essays/54_promise_size',         label: '54 약속의 크기는 부품 수가 정한다', pair: 'ch2_telescope_cage' },
+        { id: 'docs/essays/33_zero_bias',            label: '33 편향 0은 위선이다',              pair: 'ch3_glass_cage' },
+        { id: 'docs/essays/32_remembered_change',    label: '32 기억나는 변화는 실패한 변화였다', pair: 'ch4_clock_cage' },
+        { id: 'docs/essays/64_counted_as_owed',      label: '64 갚을 것으로 세면 끝이 없다',     pair: 'ch4_clock_cage' },
+        { id: 'docs/essays/53_no_becomes_condition', label: '53 아니오를 받아 적으면 조건이 된다', pair: 'ch5_mirror_nest' }
+      ] },
+      { group: '한쪽만 걸린 글', items: [
+        { id: 'docs/essays/65_wanting_rounds_down',  label: '65 원함은 끝자리를 깎는다',         pair: 'ch3_glass_cage' },
+        { id: 'docs/essays/39_why_three',            label: '39 왜 세 명이어야 하나',            pair: 'ch5_mirror_nest' },
+        { id: 'docs/essays/63_returning_hand',       label: '63 돌아오는 손',                    pair: 'ch6_butterfly_nest' },
+        { id: 'docs/essays/50_lear_knows_no_star',   label: '50 리어왕은 별을 모른다',           pair: 'ch9_raven_nest' },
+        { id: 'docs/essays/52_covici_was_seven',     label: '52 코비치는 스타인벡에게 일곱이었다', pair: 'ch9_raven_nest' },
+        { id: 'docs/essays/56_loving_makes_flexible',label: '56 사랑해야 유연해진다',            pair: 'ch9_raven_nest' },
+        { id: 'docs/essays/55_pain_as_fuel',         label: '55 외치는 혁신 — 과거 고통을 미래 연료로', pair: 'ch10_mirror_close' }
+      ] }
+    ];
+    ESSAYS.forEach(g => {
+      const label = document.createElement('div');
+      label.className = 'sidebar-group-header';
+      label.textContent = g.group;
+      sidebarNav.appendChild(label);
+      g.items.forEach(item => {
+        const a = document.createElement('a');
+        a.href = '?file=' + item.id;
+        const chip = CH_FACE[item.pair];
+        a.innerHTML = (chip ? `<i class="pair-chip" style="background:${chip}"></i>` : '')
+          + item.label.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        if (item.id === file) {
+          a.classList.add('active');
+          const accent = CH_COLORS[item.pair] || '#5B9A8B';
+          a.style.borderLeftColor = accent;
+          a.style.color = accent;
+        }
+        a.onclick = () => document.querySelector('.sidebar').classList.remove('open');
+        sidebarNav.appendChild(a);
+      });
+    });
+
     // pager
     const pager = document.getElementById('pager');
     const prev = curIdx > 0 ? CHAPTERS[curIdx - 1] : null;
@@ -1009,6 +1062,10 @@
 
     // title
     if (curIdx >= 0) document.title = CHAPTERS[curIdx].label + ' — 투향';
+    else {
+      const e = ESSAYS.flatMap(g => g.items).find(i => i.id === file);
+      if (e) document.title = e.label + ' — 투향';
+    }
 
     // md → html
     // 도판을 문서에 심는다. <img> 로 두면 svg 안의 <a>(방 → 장) 가 눌리지 않는다.
@@ -1407,7 +1464,8 @@
       const nodeToFileMap = {
         "1🪞_거울새장": "ch1_mirror_cage",
         "2🔭_망원경새장": "ch2_telescope_cage",
-        "3💒_스테인굴레스새장": "ch3_glass_cage",
+        "3💒_색유리새장": "ch3_glass_cage",
+        "3💒_스테인굴레스새장": "ch3_glass_cage",   // 별칭 — 2026-12-12 에 은퇴한 이름(505d6960). 옛 주소를 살려 둔다
         "3💒_유리새장": "ch3_glass_cage",
         "4⏱️_시계새장": "ch4_clock_cage",
         "5장_빅시스터_씬초안": "ch5_mirror_nest",
