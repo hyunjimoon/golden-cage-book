@@ -149,7 +149,7 @@
 <text x="316.0" y="827.0" font-size="13.5" fill="#E8BC5C" text-anchor="start" opacity="0.75">한 편뿐</text>
 <text x="44.0" y="846.0" font-size="14.5" fill="#6E7585" text-anchor="start" opacity="1.0">아직 자리를 못 찾은 0편 — 품질로 떨어진 것은 하나도 없다</text>
 <text x="44.0" y="870.0" font-size="15" fill="#6E7585" text-anchor="start" opacity="0.85"></text>
-<text x="44.0" y="898.0" font-size="14.5" fill="#E8BC5C" text-anchor="start" opacity="0.8">원고가 가리키는 자리와 글이 선언한 자리가 0편에서 어긋난다 — 받침은 원고 쪽만 센다</text>
+<text x="44.0" y="898.0" font-size="14.5" fill="#E8BC5C" text-anchor="start" opacity="0.8">원고가 가리키는 자리와 글이 선언한 자리가 2편에서 어긋난다 — 받침은 원고 쪽만 센다</text>
 <line x1="44" y1="912" x2="1136" y2="912" stroke="#232A3A" stroke-width="1.5"/>
 <text x="44.0" y="932.0" font-size="13" fill="#E9E4D8" text-anchor="start" opacity="0.45">고치·실 두 수는 2026-12-11 자로 다시 잰 것(#155) · 천·받침은 이 저장소에서 센다 · 그린 것 = scripts/gen_patchwork.py</text>
 </svg>
