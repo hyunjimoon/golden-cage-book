@@ -15,6 +15,10 @@
       --text: #e2e8f0;
       --dim: #5a6a7a;
       --accent: #5B9A8B;
+      /* 🔗 본문 링크 색. --accent 와 **따로 둔다** — accent 는 쪽마다 장 색으로
+         갈아 끼워지고(아래 `--accent` 를 장 색으로 덮는 줄), 부록에서는 황토 #c5a55a 가 된다.
+         링크를 accent 에 걸면 쪽마다 색이 바뀌어 「링크」라는 신호가 안 선다. */
+      --link: #5B9A8B;
       --card: #1a2234;
     }
 
@@ -475,7 +479,7 @@
        장부의 구절 링크는 <code> 의 어두운 바탕 위라 더 안 읽혔다(자장 지적).
        🚫 새 색을 만들지 않는다 — 이 쪽이 이미 쥔 --accent(teal) 를 쓴다. 한 쪽에 색 하나. */
     .content a {
-      color: var(--accent);
+      color: var(--link);
       text-decoration-thickness: 1px;
       text-underline-offset: 2px;
     }
