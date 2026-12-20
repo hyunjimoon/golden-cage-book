@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="960" viewBox="0 0 1180 960" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Noto Sans KR, sans-serif">
 <rect width="1180" height="960" fill="#090c15"/>
 <text x="44.0" y="50.0" font-size="30" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">고치 → 실 → 천, 그리고 척추에 닿은 자리</text>
-<text x="44.0" y="82.0" font-size="16.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">고치 990편이 실 2074 로 갈리고, 그 실로 짠 천 26편 가운데 24편이 원고를 받친다 — 닿은 자리는 45곳이다.</text>
+<text x="44.0" y="82.0" font-size="16.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">고치 990편이 실 2074 로 갈리고, 그 실로 짠 천 26편 가운데 24편이 원고를 받친다 — 닿은 자리는 51곳이다.</text>
 <text x="44.0" y="132.0" font-size="19" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">① 네 걸음 — 띠의 길이가 곧 편수다</text>
 <text x="44.0" y="183.0" font-size="17" fill="#E9E4D8" text-anchor="start" opacity="1.0" font-weight="700">고치</text>
 <rect x="130" y="168" width="248.2" height="19" rx="3" fill="#E8BC5C" opacity="1.00"/>
@@ -37,7 +37,9 @@
 <circle cx="526" cy="482" r="7" fill="#6A86FF"/>
 <text x="539.0" y="487.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">49</text>
 <circle cx="600" cy="482" r="7" fill="#6A86FF"/>
-<text x="613.0" y="487.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">66</text>
+<text x="613.0" y="487.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">63</text>
+<circle cx="674" cy="482" r="7" fill="#6A86FF"/>
+<text x="687.0" y="487.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">66</text>
 <text x="44.0" y="521.0" font-size="16.5" fill="#A882E8" text-anchor="start" opacity="1.0" font-weight="700">2 망원경</text>
 <circle cx="230" cy="516" r="7" fill="#A882E8"/>
 <text x="243.0" y="521.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">43</text>
@@ -64,29 +66,35 @@
 <circle cx="452" cy="584" r="7" fill="#3FB45C"/>
 <text x="465.0" y="589.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">52</text>
 <circle cx="526" cy="584" r="7" fill="#3FB45C"/>
-<text x="539.0" y="589.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">64</text>
+<text x="539.0" y="589.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">56</text>
+<circle cx="600" cy="584" r="7" fill="#3FB45C"/>
+<text x="613.0" y="589.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">64</text>
 <text x="44.0" y="623.0" font-size="16.5" fill="#B9C2CE" text-anchor="start" opacity="1.0" font-weight="700">5 101₂호</text>
 <circle cx="230" cy="618" r="7" fill="#B9C2CE"/>
-<text x="243.0" y="623.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">39</text>
+<text x="243.0" y="623.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">35</text>
 <circle cx="304" cy="618" r="7" fill="#B9C2CE"/>
-<text x="317.0" y="623.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">53</text>
+<text x="317.0" y="623.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">39</text>
 <circle cx="378" cy="618" r="7" fill="#B9C2CE"/>
-<text x="391.0" y="623.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">55</text>
+<text x="391.0" y="623.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">53</text>
 <circle cx="452" cy="618" r="7" fill="#B9C2CE"/>
-<text x="465.0" y="623.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">65</text>
+<text x="465.0" y="623.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">55</text>
+<circle cx="526" cy="618" r="7" fill="#B9C2CE"/>
+<text x="539.0" y="623.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">65</text>
 <text x="44.0" y="657.0" font-size="16.5" fill="#6A86FF" text-anchor="start" opacity="1.0" font-weight="700">6 나비</text>
 <circle cx="230" cy="652" r="7" fill="#6A86FF"/>
-<text x="243.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">37</text>
+<text x="243.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">31</text>
 <circle cx="304" cy="652" r="7" fill="#6A86FF"/>
-<text x="317.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">38</text>
+<text x="317.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">37</text>
 <circle cx="378" cy="652" r="7" fill="#6A86FF"/>
-<text x="391.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">48</text>
+<text x="391.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">38</text>
 <circle cx="452" cy="652" r="7" fill="#6A86FF"/>
-<text x="465.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">49</text>
+<text x="465.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">48</text>
 <circle cx="526" cy="652" r="7" fill="#6A86FF"/>
-<text x="539.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">63</text>
+<text x="539.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">49</text>
 <circle cx="600" cy="652" r="7" fill="#6A86FF"/>
-<text x="613.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">66</text>
+<text x="613.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">63</text>
+<circle cx="674" cy="652" r="7" fill="#6A86FF"/>
+<text x="687.0" y="657.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">66</text>
 <text x="44.0" y="691.0" font-size="16.5" fill="#A882E8" text-anchor="start" opacity="1.0" font-weight="700">7 튤립구근</text>
 <circle cx="230" cy="686" r="7" fill="#A882E8"/>
 <text x="243.0" y="691.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">43</text>
@@ -113,7 +121,9 @@
 <circle cx="452" cy="754" r="7" fill="#3FB45C"/>
 <text x="465.0" y="759.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">52</text>
 <circle cx="526" cy="754" r="7" fill="#3FB45C"/>
-<text x="539.0" y="759.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">64</text>
+<text x="539.0" y="759.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">56</text>
+<circle cx="600" cy="754" r="7" fill="#3FB45C"/>
+<text x="613.0" y="759.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">64</text>
 <text x="44.0" y="793.0" font-size="16.5" fill="#B9C2CE" text-anchor="start" opacity="1.0" font-weight="700">10 101₃호</text>
 <circle cx="230" cy="788" r="7" fill="#B9C2CE"/>
 <text x="243.0" y="793.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">35</text>
@@ -123,13 +133,15 @@
 <text x="391.0" y="793.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">53</text>
 <circle cx="452" cy="788" r="7" fill="#B9C2CE"/>
 <text x="465.0" y="793.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">55</text>
+<circle cx="526" cy="788" r="7" fill="#B9C2CE"/>
+<text x="539.0" y="793.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">65</text>
 <text x="44.0" y="827.0" font-size="16.5" fill="#B9C2CE" text-anchor="start" opacity="1.0" font-weight="700">에필로그</text>
 <circle cx="230" cy="822" r="7" fill="#B9C2CE"/>
 <text x="243.0" y="827.0" font-size="14.5" fill="#E9E4D8" text-anchor="start" opacity="0.8">56</text>
 <text x="316.0" y="827.0" font-size="13.5" fill="#E8BC5C" text-anchor="start" opacity="0.75">한 편뿐</text>
 <text x="44.0" y="846.0" font-size="14.5" fill="#6E7585" text-anchor="start" opacity="1.0">아직 자리를 못 찾은 2편 — 품질로 떨어진 것은 하나도 없다</text>
 <text x="44.0" y="870.0" font-size="15" fill="#6E7585" text-anchor="start" opacity="0.85">34  36</text>
-<text x="44.0" y="898.0" font-size="14.5" fill="#E8BC5C" text-anchor="start" opacity="0.8">원고가 가리키는 자리와 글이 선언한 자리가 2편에서 어긋난다 — 받침은 원고 쪽만 센다</text>
+<text x="44.0" y="898.0" font-size="14.5" fill="#E8BC5C" text-anchor="start" opacity="0.8">원고가 가리키는 자리와 글이 선언한 자리가 0편에서 어긋난다 — 받침은 원고 쪽만 센다</text>
 <line x1="44" y1="912" x2="1136" y2="912" stroke="#232A3A" stroke-width="1.5"/>
 <text x="44.0" y="932.0" font-size="13" fill="#E9E4D8" text-anchor="start" opacity="0.45">고치·실 두 수는 2026-12-11 자로 다시 잰 것(#155) · 천·받침은 이 저장소에서 센다 · 그린 것 = scripts/gen_patchwork.py</text>
 </svg>
