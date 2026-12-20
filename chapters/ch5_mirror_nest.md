@@ -71,7 +71,7 @@
 
 원망이 아니라 산수였다. 열 발짝과 반 발짝. 나눠보면 스무 배다. 허용된 속도로 걸으면 만족할 곳까지 스무 생애가 필요했다. 그래서 한 자리에 전부를 걸었다. <sup>[해설](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=app3_craft_of_startup_novel&q=2%EC%B0%A8%2011)</sup>
 
-주머니에는 구근 세 알이 있었다. 겨우내 만지작거리다 심을 자리를 못 정해 그대로 봄을 보냈다.
+주머니에는 구근 세 알이 있었다. 겨우내 만지작거리다 심을 자리를 못 정해 그대로 봄을 보냈다. <sup>[글](../docs/essays/35_transplant.md)</sup>
 
 가을에 한 줄을 고쳐 적었다. 혼자 세 발짝보다 함께 반 발짝이 안정적이다. 그 문장을 적던 날 창밖에서 검은 새 한 마리가 굴뚝 쪽으로 낮게 날았다.
 
