@@ -1009,27 +1009,32 @@
     //   ⚠️ 여기 적는 것은 **부록4 가 부르는 열다섯**뿐이다. `docs/essays/` 에는 스물여섯이 있고,
     //   열하나는 아직 어느 대사에도 안 깔렸다 — 빈칸이지 결함이 아니다. 지면이 가리키는 것과
     //   읽는 면에 선 것을 같게 두어야 부록4 의 「0 건이 되면 내린다」 규칙이 계속 돈다.
+    /* ⟦천:시작⟧ 생성 = .claude/gen_cheon_appendix.py · 🚫 울타리 안을 손으로 고치지 마라 — 고칠 것은 생성기다.
+       원천은 부록4 와 같다 — 원고의 `<!--글:N-->` 마커와 `docs/essays/N_*.md` 의 머리 넉 줄.
+       손으로 적던 2026-12-20 에 넷(39·50·52·55)이 늙어 「한쪽」에 서 있었다(부록4 는 천 12, 여기는 8).
+       울타리 **밖**은 그대로 손으로 쓴다 — 생성기는 이 안만 갈아 끼운다. */
     const ESSAYS = [
       { group: '천 — 짝을 꿰는 글', items: [
-        { id: 'docs/essays/49_dreamer_believes',     label: '49 꿈꾸는 자만이 믿게 된다',        pair: 'ch1_mirror_cage' },
-        { id: 'docs/essays/66_i_was_the_mediator',   label: '66 중개자가 나였다',                pair: 'ch1_mirror_cage' },
-        { id: 'docs/essays/45_inaction_is_action',   label: '45 안 하는 것도 하는 것',           pair: 'ch2_telescope_cage' },
-        { id: 'docs/essays/54_promise_size',         label: '54 약속의 크기는 부품 수가 정한다', pair: 'ch2_telescope_cage' },
-        { id: 'docs/essays/33_zero_bias',            label: '33 편향 0은 위선이다',              pair: 'ch3_glass_cage' },
-        { id: 'docs/essays/32_remembered_change',    label: '32 기억나는 변화는 실패한 변화였다', pair: 'ch4_clock_cage' },
-        { id: 'docs/essays/64_counted_as_owed',      label: '64 갚을 것으로 세면 끝이 없다',     pair: 'ch4_clock_cage' },
-        { id: 'docs/essays/53_no_becomes_condition', label: '53 아니오를 받아 적으면 조건이 된다', pair: 'ch5_mirror_nest' }
+        { id: 'docs/essays/49_dreamer_believes', label: '49 꿈꾸는 자만이 믿게 된다', pair: 'ch1_mirror_cage' },
+        { id: 'docs/essays/66_i_was_the_mediator', label: '66 중개자가 나였다', pair: 'ch1_mirror_cage' },
+        { id: 'docs/essays/45_inaction_is_action', label: '45 안 하는 것도 하는 것', pair: 'ch2_telescope_cage' },
+        { id: 'docs/essays/54_promise_size', label: '54 약속의 크기는 부품 수가 정한다', pair: 'ch2_telescope_cage' },
+        { id: 'docs/essays/33_zero_bias', label: '33 편향 0은 위선이다', pair: 'ch3_glass_cage' },
+        { id: 'docs/essays/32_remembered_change', label: '32 기억나는 변화는 실패한 변화였다', pair: 'ch4_clock_cage' },
+        { id: 'docs/essays/50_lear_knows_no_star', label: '50 리어왕은 별을 모른다', pair: 'ch4_clock_cage' },
+        { id: 'docs/essays/52_covici_was_seven', label: '52 코비치는 스타인벡에게 일곱이었다', pair: 'ch4_clock_cage' },
+        { id: 'docs/essays/64_counted_as_owed', label: '64 갚을 것으로 세면 끝이 없다', pair: 'ch4_clock_cage' },
+        { id: 'docs/essays/39_why_three', label: '39 왜 세 명이어야 하나', pair: 'ch5_mirror_nest' },
+        { id: 'docs/essays/53_no_becomes_condition', label: '53 아니오를 받아 적으면 조건이 된다', pair: 'ch5_mirror_nest' },
+        { id: 'docs/essays/55_pain_as_fuel', label: '55 외치는 혁신 — 과거 고통을 미래 연료로', pair: 'ch5_mirror_nest' }
       ] },
       { group: '한쪽만 걸린 글', items: [
-        { id: 'docs/essays/65_wanting_rounds_down',  label: '65 원함은 끝자리를 깎는다',         pair: 'ch3_glass_cage' },
-        { id: 'docs/essays/39_why_three',            label: '39 왜 세 명이어야 하나',            pair: 'ch5_mirror_nest' },
-        { id: 'docs/essays/63_returning_hand',       label: '63 돌아오는 손',                    pair: 'ch6_butterfly_nest' },
-        { id: 'docs/essays/50_lear_knows_no_star',   label: '50 리어왕은 별을 모른다',           pair: 'ch9_raven_nest' },
-        { id: 'docs/essays/52_covici_was_seven',     label: '52 코비치는 스타인벡에게 일곱이었다', pair: 'ch9_raven_nest' },
-        { id: 'docs/essays/56_loving_makes_flexible',label: '56 사랑해야 유연해진다',            pair: 'ch9_raven_nest' },
-        { id: 'docs/essays/55_pain_as_fuel',         label: '55 외치는 혁신 — 과거 고통을 미래 연료로', pair: 'ch10_mirror_close' }
+        { id: 'docs/essays/65_wanting_rounds_down', label: '65 원함은 끝자리를 깎는다', pair: 'ch3_glass_cage' },
+        { id: 'docs/essays/63_returning_hand', label: '63 돌아오는 손', pair: 'ch6_butterfly_nest' },
+        { id: 'docs/essays/56_loving_makes_flexible', label: '56 사랑해야 유연해진다', pair: 'ch9_raven_nest' }
       ] }
     ];
+    /* ⟦천:끝⟧ */
     ESSAYS.forEach(g => {
       const label = document.createElement('div');
       label.className = 'sidebar-group-header';
