@@ -10,7 +10,7 @@
 
 쓰기: python3 scripts/gen_patchwork.py
 """
-import glob, os, re, sys, io
+import glob, os, re, sys, io, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGET = os.path.join(ROOT, "appendices", "app3_craft_of_startup_novel.md")
@@ -55,7 +55,11 @@ def _frag(txt, i):
     🚫 줄**번호**는 안 쓴다 — 원고가 한 줄만 움직여도 썩는다. 구절은 따라온다.
     """
     ls = txt.rfind("\n", 0, i) + 1
-    return re.sub(r"<sup>.*$", "", txt[ls:i]).rstrip()[-26:].strip()
+    t = re.sub(r"<sup>.*$", "", txt[ls:i])
+    # 2026-12-20 — 꾸밈표를 뗀다. 이 구절이 이제 `?q=` 의 **닻**이고, reader 는 렌더된 글자
+    #   마디에서 찾는다 — `**` 가 섞이면 못 찾아 장 맨 위에 선다(깨지진 않지만 안 뛴다).
+    t = re.sub(r"[*_`]", "", t).rstrip()
+    return t[-26:].strip()
 
 
 def laid():
@@ -71,7 +75,12 @@ def laid():
         s = io.open(p, encoding="utf-8").read()
         for m in re.finditer(r"docs/essays/(\d+)_", s):
             out.setdefault(m.group(1), set()).add(ch)
-            rdx.setdefault(m.group(1), set()).add((ch, _frag(s, m.start())))
+            # 줄번호도 같이 쥔다 (2026-12-20 자장 룰링 — 「정확한 대사의 line number 링크 희망」).
+            #   🔗 닻은 **구절과 줄번호 둘 다**로 건다: `?q=구절#L줄`. reader 가 q 로 구절을 찾아
+            #   뛰고 해시를 그 자리로 다시 쓰며, 못 찾으면 #L 이 받는다. 원고가 움직이면 q 가 따라가고,
+            #   q 가 어긋나면 L 이 그 순간의 자리를 가리킨다 — 둘 중 하나는 늘 선다.
+            ln = s.count("\n", 0, m.start()) + 1
+            rdx.setdefault(m.group(1), set()).add((ch, _frag(s, m.start()), ln))
     return out, rdx
 
 
@@ -82,12 +91,24 @@ def layer_of(seats):
 
 def pair_of(seats):
     """거울짝 p↔p+5 에 떨어지나. 장 둘일 때만 묻는다 — 셋 이상이면 가로지르는 것이다."""
-    ns = sorted(int(c[2:].split("_")[0]) for c in seats if c in CHAP)
-    if len(ns) == 2 and ns[1] - ns[0] == 5:
-        return "✅ %d↔%d" % tuple(ns)
+    ns = _chap_ns(seats)
+    if is_pair(seats):
+        return "**%d↔%d**" % tuple(ns)
     if len(seats) > len(ns):            # 에필로그가 섞였다 — 장이 아니라 자리다
-        return "✗ 에필로그에 걸린다"
-    return "✗ 가로지른다" if len(ns) > 1 else "—"
+        return "에필로그에 걸린다"
+    return "가로지른다" if len(ns) > 1 else "—"
+
+
+def _chap_ns(seats):
+    return sorted(int(c[2:].split("_")[0]) for c in seats if c in CHAP)
+
+
+def is_pair(seats):
+    """짝에 떨어지나 — **판정은 수로 한다.** 2026-12-20 까지 이 판정을 글자(`✅`)로 했고,
+    그래서 표의 꾸밈을 고치면 셈이 같이 깨졌다. 자장 룰링(상징 열넷 밖 이모지 금지)으로
+    ✅·✗ 를 걷으면서 판정을 글자에서 떼어 냈다 — 꾸밈과 셈은 같은 자리에 두지 않는다."""
+    ns = _chap_ns(seats)
+    return len(ns) == 2 and ns[1] - ns[0] == 5 and len(seats) == 2
 
 
 def declared():
@@ -284,9 +305,9 @@ def build():
     seats = sum(len(v) for v in L.values())
     thin = sum(1 for c in CHAP if sum(1 for v in L.values() if c in v) <= 1)
     pct = round(full / max(len(rows), 1) * 100)
-    # 천(짝을 꿰는 글) = 짝이 ✅ 이고 비틂을 적은 글. 부록4 가 「천」이라 부르던 수다.
+    # 천(짝을 꿰는 글) = 짝에 떨어지고 비틂을 적은 글. 부록4 가 「천」이라 부르던 수다.
     woven = sum(1 for n, _, _, _ in rows
-                if n in L and pair_of(L[n]).startswith("✅") and TW.get(n))
+                if n in L and is_pair(L[n]) and TW.get(n))
     # 어긋남 셋 — 깔렸는데 글이 모름 · 글만 가리킴 · 서로 다른 장
     mute = sorted((k for k in L if k not in D), key=int)          # 돌아오는 길이 없다
     claim = sorted((k for k in D if k not in L), key=int)          # 아직 빈 주장이다
@@ -298,7 +319,7 @@ def build():
     head = (f"**받친 것 {full} / {len(rows)} · 닿은 자리 {seats}.** "
             "이 표는 「좋은 글인가」를 안 묻는다 — **「이 책을 받치는가」만 묻는다.** "
             f"열 장 전부에 하나씩은 닿았으나 **{thin}/10 장이 아직 한 편뿐이다.** "
-            f"그중 **{woven}편이 거울짝 양쪽에 걸려 그 짝의 비틂을 진다**(짝 칸의 ✅ 와 그 아래 줄).\n"
+            f"그중 **{woven}편이 거울짝 양쪽에 걸려 그 짝의 비틂을 진다**(짝 칸이 굵은 줄과 그 아래 한 줄).\n"
             + bar
             + f"\n⚠️ **원고가 가리키는 자리와 글이 선언한 자리가 어긋난다** — "
               f"깔렸는데 글이 제 자리를 모르는 것 **{len(mute)}편**({' · '.join(mute)}) · "
@@ -308,12 +329,22 @@ def build():
 
     def seat_html(n):
         where = sorted(L.get(n, ()), key=ORDER.index)
-        frag = dict(RD.get(n, ()))
-        return " ".join(
-            f'<span style="white-space:nowrap"><i style="display:inline-block;width:7px;'
-            f'height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;'
-            f'background:{DOT[c]}"></i>{CH[c]}</span>'
-            + (f' <code>{frag[c]}</code>' if frag.get(c) else '') for c in where)
+        frag = {c: (q, ln) for c, q, ln in RD.get(n, ())}
+        def one(c):
+            dot = (f'<span style="white-space:nowrap"><i style="display:inline-block;width:7px;'
+                   f'height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;'
+                   f'background:{DOT[c]}"></i>{CH[c]}</span>')
+            if c not in frag:
+                return dot
+            q, ln = frag[c]
+            # 🔗 2026-12-20 — 여기까지 와서 **누를 데가 없었다.** 장과 구절을 보여 주고도
+            #   그 줄로 가는 길이 없어, 읽는 이가 장을 열어 눈으로 찾아야 했다.
+            #   🚫 줄번호로 걸지 않는다 — 원고가 한 줄만 움직여도 썩는다(이 파일 _frag 의 규율).
+            #   `?q=구절` 은 reader 의 jumpToQuery 가 받아 **구절을 찾아 뛰고** 해시를 그 줄로 다시 쓴다.
+            #   못 찾으면 장 맨 위에 선다 — 깨지지 않는다. 해설 마커가 쓰는 길과 같다.
+            return (f'{dot} <a href="{BASE}{c}&q={urllib.parse.quote(q)}#L{ln}">'
+                    f'<code>{q}</code> <sub>L{ln}</sub></a>')
+        return " ".join(one(c) for c in where)
 
     def decl_html(n):
         """선언은 **빈 점**으로 그린다 — 찬 점(깔림)과 눈으로 갈려야 한 표에 같이 설 수 있다."""
@@ -373,12 +404,12 @@ def sidebar():
 
     왜 넘겨받나 — 그 자와 이 자가 **같은 것을 경계만 달리 세고 있었다**(#99 합침 걸음 4).
       이제 받침을 세는 자는 하나다. 묶음 둘은 이 표의 **짝 칸**이 그대로 가른다 —
-      짝이 ✅ 이고 비틂을 적었으면 천, 아니면 한쪽. 수를 따로 세지 않는다.
+      짝에 떨어지고 비틂을 적었으면 천, 아니면 한쪽. 수를 따로 세지 않는다.
     🔒 울타리 안만 쓴다. 울타리가 없으면 안 쓰고 울기만 한다 — 되돌림이 공짜인 쪽이 기본값이다.
     """
     (L, _), TW = laid(), twist()
     rows = [(n, slug, title) for n, slug, title, _ in patches() if n in L]
-    cheon = [r for r in rows if pair_of(L[r[0]]).startswith("✅") and TW.get(r[0])]
+    cheon = [r for r in rows if is_pair(L[r[0]]) and TW.get(r[0])]
     sil = [r for r in rows if r not in cheon]
 
     def block(rs):
