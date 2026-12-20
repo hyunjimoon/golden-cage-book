@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2196 1068" width="2196" height="1068" font-family="-apple-system,&quot;Apple SD Gothic Neo&quot;,&quot;Noto Sans KR&quot;,sans-serif">
+<rect width="2196" height="1068" fill="#ffffff"/>
+<rect x="56" y="128" width="392" height="830" fill="#f9f9f9" stroke="#d8d8d8" stroke-width="1.2"/>
+<text x="70" y="156" font-size="14" font-weight="700" fill="#0a0a0a" text-anchor="start">폭 1 · 머릿말</text>
+<text x="70" y="176" font-size="12" font-weight="400" fill="#848484" text-anchor="start">사전 — 읽기 전에 믿던 것</text>
+<rect x="482" y="128" width="1220" height="830" fill="#f9f9f9" stroke="#d8d8d8" stroke-width="1.2"/>
+<text x="496" y="156" font-size="14" font-weight="700" fill="#0a0a0a" text-anchor="start">폭 2 · 열 장</text>
+<text x="496" y="176" font-size="12" font-weight="400" fill="#848484" text-anchor="start">가능도 — 관측 열이 지나간다</text>
+<rect x="1736" y="128" width="404" height="830" fill="#f9f9f9" stroke="#d8d8d8" stroke-width="1.2"/>
+<text x="1750" y="156" font-size="14" font-weight="700" fill="#0a0a0a" text-anchor="start">폭 3 · 에필로그</text>
+<text x="1750" y="176" font-size="12" font-weight="400" fill="#848484" text-anchor="start">사후 — 뒤가 앞을 고쳐 읽은 뒤</text>
+<rect x="86" y="192" width="332" height="470" fill="#edf0ff" stroke="#8c9dfd" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="102" y="220" font-size="12.5" font-weight="400" fill="#848484" text-anchor="start">폭이 넓다 — 아직 아무것도</text>
+<text x="102" y="239" font-size="12.5" font-weight="400" fill="#848484" text-anchor="start">읽히지 않은 자리</text>
+<text x="102" y="288" font-size="13" font-weight="700" fill="#0026FB" text-anchor="start">2026-01</text>
+<text x="102" y="312" font-size="12.5" font-weight="400" fill="#0a0a0a" text-anchor="start">학계와 바깥, 두 길을 다 연다고</text>
+<text x="102" y="331" font-size="12.5" font-weight="400" fill="#0a0a0a" text-anchor="start">적어 보냈다</text>
+<text x="102" y="380" font-size="13" font-weight="700" fill="#0026FB" text-anchor="start">2026-08</text>
+<text x="102" y="404" font-size="12.5" font-weight="400" fill="#0a0a0a" text-anchor="start">무력하다 — 그래도 최적 행동을</text>
+<text x="102" y="423" font-size="12.5" font-weight="400" fill="#0a0a0a" text-anchor="start">계속 계산하겠다고 적었다</text>
+<text x="102" y="472" font-size="13" font-weight="700" fill="#0026FB" text-anchor="start">2026-11</text>
+<text x="102" y="496" font-size="12.5" font-weight="400" fill="#0a0a0a" text-anchor="start">그가 지식관리 제안을 보냈다 —</text>
+<text x="102" y="515" font-size="12.5" font-weight="400" fill="#0a0a0a" text-anchor="start">그것이 글의 연료가 됐다</text>
+<text x="102" y="702" font-size="12" font-weight="400" fill="#848484" text-anchor="start">세 줄 다 내가 적어 보낸 것이다 —</text>
+<text x="102" y="721" font-size="12" font-weight="400" fill="#848484" text-anchor="start">밖에서 들어온 소식은 11월 하나뿐.</text>
+<text x="543" y="206" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">1장</text>
+<text x="543" y="232" font-size="19" font-weight="400" fill="#0a0a0a" text-anchor="middle">🪞</text>
+<circle cx="543" cy="300" r="34" fill="#ffffff" stroke="#d8d8d8" stroke-width="1"/>
+<line x1="543" y1="300" x2="543" y2="266" stroke="#0026FB" stroke-width="2.6"/>
+<line x1="543" y1="300" x2="555" y2="268" stroke="#491786" stroke-width="2.6"/>
+<text x="543" y="352" font-size="11.5" font-weight="700" fill="#848484" text-anchor="middle">θ 20°</text>
+<rect x="526" y="509" width="34" height="51" fill="#fa534b"/>
+<line x1="513" y1="560" x2="573" y2="560" stroke="#d8d8d8" stroke-width="1"/>
+<text x="543" y="501" font-size="11.5" font-weight="700" fill="#F82218" text-anchor="middle">0.34</text>
+<rect x="526" y="561" width="34" height="41" fill="#cecece"/>
+<text x="543" y="628" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">bit</text>
+<text x="543" y="648" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">욕망해</text>
+<text x="543" y="670" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">모르고 빌려 입는</text>
+<text x="543" y="687" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">다</text>
+<line x1="604" y1="128" x2="604" y2="958" stroke="#eeeeee" stroke-width="1"/>
+<text x="665" y="206" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">2장</text>
+<text x="665" y="232" font-size="19" font-weight="400" fill="#0a0a0a" text-anchor="middle">🔭</text>
+<circle cx="665" cy="300" r="34" fill="#ffffff" stroke="#d8d8d8" stroke-width="1"/>
+<line x1="665" y1="300" x2="665" y2="266" stroke="#0026FB" stroke-width="2.6"/>
+<line x1="665" y1="300" x2="682" y2="271" stroke="#491786" stroke-width="2.6"/>
+<text x="665" y="352" font-size="11.5" font-weight="700" fill="#848484" text-anchor="middle">θ 30°</text>
+<rect x="648" y="485" width="34" height="75" fill="#fa534b"/>
+<line x1="635" y1="560" x2="695" y2="560" stroke="#d8d8d8" stroke-width="1"/>
+<text x="665" y="477" font-size="11.5" font-weight="700" fill="#F82218" text-anchor="middle">0.50</text>
+<rect x="648" y="561" width="34" height="38" fill="#cecece"/>
+<text x="665" y="628" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">atom</text>
+<text x="665" y="648" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">상상해</text>
+<text x="665" y="670" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">정확히 보되 뛸 </text>
+<text x="665" y="687" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">이유가 없다</text>
+<line x1="726" y1="128" x2="726" y2="958" stroke="#eeeeee" stroke-width="1"/>
+<text x="787" y="206" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">3장</text>
+<text x="787" y="232" font-size="19" font-weight="400" fill="#0a0a0a" text-anchor="middle">💒</text>
+<circle cx="787" cy="300" r="34" fill="#ffffff" stroke="#d8d8d8" stroke-width="1"/>
+<line x1="787" y1="300" x2="787" y2="266" stroke="#0026FB" stroke-width="2.6"/>
+<line x1="787" y1="300" x2="802" y2="269" stroke="#491786" stroke-width="2.6"/>
+<text x="787" y="352" font-size="11.5" font-weight="700" fill="#848484" text-anchor="middle">θ 26°</text>
+<rect x="770" y="494" width="34" height="66" fill="#fa534b"/>
+<line x1="757" y1="560" x2="817" y2="560" stroke="#d8d8d8" stroke-width="1"/>
+<text x="787" y="486" font-size="11.5" font-weight="700" fill="#F82218" text-anchor="middle">0.44</text>
+<rect x="770" y="561" width="34" height="40" fill="#cecece"/>
+<text x="787" y="628" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">cell</text>
+<text x="787" y="648" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">설득해</text>
+<text x="787" y="670" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">아름다운데 바깥이</text>
+<text x="787" y="687" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle"> 안 보인다</text>
+<line x1="848" y1="128" x2="848" y2="958" stroke="#eeeeee" stroke-width="1"/>
+<text x="909" y="206" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">4장</text>
+<text x="909" y="232" font-size="19" font-weight="400" fill="#0a0a0a" text-anchor="middle">⏱️</text>
+<circle cx="909" cy="300" r="34" fill="#ffffff" stroke="#d8d8d8" stroke-width="1"/>
+<line x1="909" y1="300" x2="909" y2="266" stroke="#0026FB" stroke-width="2.6"/>
+<line x1="909" y1="300" x2="922" y2="268" stroke="#491786" stroke-width="2.6"/>
+<text x="909" y="352" font-size="11.5" font-weight="700" fill="#848484" text-anchor="middle">θ 22°</text>
+<rect x="892" y="504" width="34" height="56" fill="#fa534b"/>
+<line x1="879" y1="560" x2="939" y2="560" stroke="#d8d8d8" stroke-width="1"/>
+<text x="909" y="496" font-size="11.5" font-weight="700" fill="#F82218" text-anchor="middle">0.37</text>
+<rect x="892" y="561" width="34" height="41" fill="#cecece"/>
+<text x="909" y="628" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">second</text>
+<text x="909" y="648" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">폭파해</text>
+<text x="909" y="670" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">잘 돌수록 못 벗</text>
+<text x="909" y="687" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">어난다</text>
+<rect x="970" y="128" width="122" height="830" fill="#fff3c8"/>
+<line x1="970" y1="128" x2="970" y2="958" stroke="#eeeeee" stroke-width="1"/>
+<text x="1031" y="206" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">5장</text>
+<text x="1031" y="232" font-size="19" font-weight="400" fill="#0a0a0a" text-anchor="middle">🐀</text>
+<circle cx="1031" cy="300" r="34" fill="#ffffff" stroke="#d8d8d8" stroke-width="1"/>
+<line x1="1031" y1="300" x2="1031" y2="266" stroke="#0026FB" stroke-width="2.6"/>
+<line x1="1031" y1="300" x2="1031" y2="266" stroke="#491786" stroke-width="2.6" stroke-dasharray="3 3"/>
+<text x="1031" y="352" font-size="11.5" font-weight="700" fill="#848484" text-anchor="middle">끊김</text>
+<rect x="1014" y="560" width="34" height="0" fill="#fa534b"/>
+<line x1="1001" y1="560" x2="1061" y2="560" stroke="#d8d8d8" stroke-width="1"/>
+<text x="1031" y="552" font-size="11.5" font-weight="700" fill="#F82218" text-anchor="middle">0.00</text>
+<rect x="1014" y="561" width="34" height="44" fill="#cecece"/>
+<text x="1031" y="628" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">bit</text>
+<text x="1031" y="648" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">멈춤</text>
+<text x="1031" y="670" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">차갑게 빚을 쓴다</text>
+<line x1="1092" y1="128" x2="1092" y2="958" stroke="#eeeeee" stroke-width="1"/>
+<text x="1153" y="206" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">6장</text>
+<text x="1153" y="232" font-size="19" font-weight="400" fill="#0a0a0a" text-anchor="middle">🦋</text>
+<circle cx="1153" cy="300" r="34" fill="#ffffff" stroke="#d8d8d8" stroke-width="1"/>
+<line x1="1153" y1="300" x2="1153" y2="266" stroke="#0026FB" stroke-width="2.6"/>
+<line x1="1153" y1="300" x2="1181" y2="281" stroke="#491786" stroke-width="2.6"/>
+<text x="1153" y="352" font-size="11.5" font-weight="700" fill="#848484" text-anchor="middle">θ 56°</text>
+<rect x="1136" y="436" width="34" height="124" fill="#fa534b"/>
+<line x1="1123" y1="560" x2="1183" y2="560" stroke="#d8d8d8" stroke-width="1"/>
+<text x="1153" y="428" font-size="11.5" font-weight="700" fill="#F82218" text-anchor="middle">0.83</text>
+<rect x="1136" y="561" width="34" height="25" fill="#cecece"/>
+<text x="1153" y="628" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">bit</text>
+<text x="1153" y="648" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">원함</text>
+<text x="1153" y="670" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">알고 입는다</text>
+<line x1="1214" y1="128" x2="1214" y2="958" stroke="#eeeeee" stroke-width="1"/>
+<text x="1275" y="206" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">7장</text>
+<text x="1275" y="232" font-size="19" font-weight="400" fill="#0a0a0a" text-anchor="middle">🧅</text>
+<circle cx="1275" cy="300" r="34" fill="#ffffff" stroke="#d8d8d8" stroke-width="1"/>
+<line x1="1275" y1="300" x2="1275" y2="266" stroke="#0026FB" stroke-width="2.6"/>
+<line x1="1275" y1="300" x2="1307" y2="287" stroke="#491786" stroke-width="2.6"/>
+<text x="1275" y="352" font-size="11.5" font-weight="700" fill="#848484" text-anchor="middle">θ 68°</text>
+<rect x="1258" y="421" width="34" height="139" fill="#fa534b"/>
+<line x1="1245" y1="560" x2="1305" y2="560" stroke="#d8d8d8" stroke-width="1"/>
+<text x="1275" y="413" font-size="11.5" font-weight="700" fill="#F82218" text-anchor="middle">0.93</text>
+<rect x="1258" y="561" width="34" height="16" fill="#cecece"/>
+<text x="1275" y="628" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">atom</text>
+<text x="1275" y="648" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">됨</text>
+<text x="1275" y="670" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">한 점 아닌 세 </text>
+<text x="1275" y="687" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">자리에 건다</text>
+<line x1="1336" y1="128" x2="1336" y2="958" stroke="#eeeeee" stroke-width="1"/>
+<text x="1397" y="206" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">8장</text>
+<text x="1397" y="232" font-size="19" font-weight="400" fill="#0a0a0a" text-anchor="middle">🌫️</text>
+<circle cx="1397" cy="300" r="34" fill="#ffffff" stroke="#d8d8d8" stroke-width="1"/>
+<line x1="1397" y1="300" x2="1397" y2="266" stroke="#0026FB" stroke-width="2.6"/>
+<line x1="1397" y1="300" x2="1430" y2="291" stroke="#491786" stroke-width="2.6"/>
+<text x="1397" y="352" font-size="11.5" font-weight="700" fill="#848484" text-anchor="middle">θ 74°</text>
+<rect x="1380" y="416" width="34" height="144" fill="#fa534b"/>
+<line x1="1367" y1="560" x2="1427" y2="560" stroke="#d8d8d8" stroke-width="1"/>
+<text x="1397" y="408" font-size="11.5" font-weight="700" fill="#F82218" text-anchor="middle">0.96</text>
+<rect x="1380" y="561" width="34" height="12" fill="#cecece"/>
+<text x="1397" y="628" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">cell</text>
+<text x="1397" y="648" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">버팀</text>
+<text x="1397" y="670" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">되물음은 보호다</text>
+<line x1="1458" y1="128" x2="1458" y2="958" stroke="#eeeeee" stroke-width="1"/>
+<text x="1519" y="206" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">9장</text>
+<text x="1519" y="232" font-size="19" font-weight="400" fill="#0a0a0a" text-anchor="middle">🐦‍⬛</text>
+<circle cx="1519" cy="300" r="34" fill="#ffffff" stroke="#d8d8d8" stroke-width="1"/>
+<line x1="1519" y1="300" x2="1519" y2="266" stroke="#0026FB" stroke-width="2.6"/>
+<line x1="1519" y1="300" x2="1553" y2="295" stroke="#491786" stroke-width="2.6"/>
+<text x="1519" y="352" font-size="11.5" font-weight="700" fill="#848484" text-anchor="middle">θ 82°</text>
+<rect x="1502" y="411" width="34" height="149" fill="#fa534b"/>
+<line x1="1489" y1="560" x2="1549" y2="560" stroke="#d8d8d8" stroke-width="1"/>
+<text x="1519" y="403" font-size="11.5" font-weight="700" fill="#F82218" text-anchor="middle">0.99</text>
+<rect x="1502" y="561" width="34" height="6" fill="#cecece"/>
+<text x="1519" y="628" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">second</text>
+<text x="1519" y="648" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">함</text>
+<text x="1519" y="670" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">던지면 궤도</text>
+<rect x="1580" y="128" width="122" height="830" fill="#fff3c8"/>
+<line x1="1580" y1="128" x2="1580" y2="958" stroke="#eeeeee" stroke-width="1"/>
+<text x="1641" y="206" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">10장</text>
+<text x="1641" y="232" font-size="19" font-weight="400" fill="#0a0a0a" text-anchor="middle">🧫</text>
+<circle cx="1641" cy="300" r="34" fill="#ffffff" stroke="#d8d8d8" stroke-width="1"/>
+<line x1="1641" y1="300" x2="1641" y2="266" stroke="#0026FB" stroke-width="2.6"/>
+<line x1="1641" y1="300" x2="1675" y2="300" stroke="#491786" stroke-width="2.6"/>
+<text x="1641" y="352" font-size="11.5" font-weight="700" fill="#848484" text-anchor="middle">θ 90°</text>
+<rect x="1624" y="410" width="34" height="150" fill="#fa534b"/>
+<line x1="1611" y1="560" x2="1671" y2="560" stroke="#d8d8d8" stroke-width="1"/>
+<text x="1641" y="402" font-size="11.5" font-weight="700" fill="#F82218" text-anchor="middle">1.00</text>
+<rect x="1624" y="561" width="34" height="0" fill="#cecece"/>
+<text x="1641" y="628" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">cell</text>
+<text x="1641" y="648" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="middle">발현</text>
+<text x="1641" y="670" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">뜨겁게 빚을 갚는</text>
+<text x="1641" y="687" font-size="10.5" font-weight="400" fill="#848484" text-anchor="middle">다</text>
+<text x="490" y="378" font-size="12" font-weight="700" fill="#F82218" text-anchor="start">기둥 위 = 나가는 빛 sin θ</text>
+<text x="490" y="397" font-size="12" font-weight="700" fill="#717171" text-anchor="start">기둥 아래 회색 = 갇히는 빚 cos θ</text>
+<text x="490" y="728" font-size="12" font-weight="700" fill="#848484" text-anchor="start">접히는 자리 — 거울짝 다섯 (깊을수록 벌어진 것 · 실측 2026-12-18)</text>
+<path d="M 543 742 Q 848 792 1153 742" fill="none" stroke="#9d9d9d" stroke-width="1.7"/>
+<circle cx="543" cy="742" r="3" fill="#9d9d9d"/>
+<circle cx="1153" cy="742" r="3" fill="#9d9d9d"/>
+<text x="1163" y="746" font-size="11.5" font-weight="700" fill="#848484" text-anchor="start">1↔6   Δ -0.015</text>
+<path d="M 665 762 Q 970 848 1275 762" fill="none" stroke="#9d9d9d" stroke-width="1.7"/>
+<circle cx="665" cy="762" r="3" fill="#9d9d9d"/>
+<circle cx="1275" cy="762" r="3" fill="#9d9d9d"/>
+<text x="1285" y="766" font-size="11.5" font-weight="700" fill="#848484" text-anchor="start">2↔7   Δ -0.069</text>
+<path d="M 787 782 Q 1092 875 1397 782" fill="none" stroke="#9d9d9d" stroke-width="1.7"/>
+<circle cx="787" cy="782" r="3" fill="#9d9d9d"/>
+<circle cx="1397" cy="782" r="3" fill="#9d9d9d"/>
+<text x="1407" y="786" font-size="11.5" font-weight="700" fill="#848484" text-anchor="start">3↔8   Δ +0.080</text>
+<path d="M 909 802 Q 1214 911 1519 802" fill="none" stroke="#9d9d9d" stroke-width="1.7"/>
+<circle cx="909" cy="802" r="3" fill="#9d9d9d"/>
+<circle cx="1519" cy="802" r="3" fill="#9d9d9d"/>
+<text x="1529" y="806" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="start">4↔9   Δ +0.104</text>
+<path d="M 1031 822 Q 1336 877 1641 822" fill="none" stroke="#ffdd61" stroke-width="1.7"/>
+<circle cx="1031" cy="822" r="3" fill="#ffdd61"/>
+<circle cx="1641" cy="822" r="3" fill="#ffdd61"/>
+<text x="1651" y="826" font-size="11.5" font-weight="700" fill="#848484" text-anchor="start">5↔10   Δ +0.023</text>
+<text x="490" y="924" font-size="12" font-weight="700" fill="#0a0a0a" text-anchor="start">4↔9 하나만 벌어졌다 — 나머지 넷은 11월보다 좁아졌다.</text>
+<rect x="1770" y="198" width="320" height="426" fill="#fff2f1" stroke="#fc9c97" stroke-width="1.2"/>
+<text x="1786" y="232" font-size="15" font-weight="700" fill="#F82218" text-anchor="start">2026-12-23</text>
+<text x="1786" y="254" font-size="12.5" font-weight="400" fill="#0a0a0a" text-anchor="start">천사투자자(부모)께 계획을 보인다</text>
+<text x="1786" y="274" font-size="12" font-weight="400" fill="#848484" text-anchor="start">— 사후를 재는 날이 그날이다</text>
+<text x="1786" y="316" font-size="12.5" font-weight="400" fill="#0a0a0a" text-anchor="start">폭이 좁아졌다. 그런데 세 자리는</text>
+<text x="1786" y="335" font-size="12.5" font-weight="400" fill="#0a0a0a" text-anchor="start">끝까지 안 좁혀졌다.</text>
+<rect x="1786" y="370" width="288" height="40" fill="#ffffff" stroke="#d8d8d8"/>
+<text x="1798" y="395" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="start">① 장르명</text>
+<text x="2062" y="395" font-size="12.5" font-weight="700" fill="#848484" text-anchor="end">안 잰 것</text>
+<rect x="1786" y="432" width="288" height="40" fill="#ffffff" stroke="#d8d8d8"/>
+<text x="1798" y="457" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="start">② 판매 범위</text>
+<text x="2062" y="457" font-size="12.5" font-weight="700" fill="#848484" text-anchor="end">안 잰 것</text>
+<rect x="1786" y="494" width="288" height="40" fill="#ffffff" stroke="#d8d8d8"/>
+<text x="1798" y="519" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="start">③ 핵심독자</text>
+<text x="2062" y="519" font-size="12.5" font-weight="700" fill="#848484" text-anchor="end">53~83%</text>
+<text x="1786" y="636" font-size="12.2" font-weight="400" fill="#848484" text-anchor="start">관측 열둘이 전부 한 손에서 나왔다.</text>
+<text x="1786" y="657" font-size="12.2" font-weight="400" fill="#848484" text-anchor="start">같은 센서를 아무리 더 돌려도 공통 편향은</text>
+<text x="1786" y="678" font-size="12.2" font-weight="400" fill="#848484" text-anchor="start">식별되지 않는다 — 표본이 모자란 것이 아니라</text>
+<text x="1786" y="699" font-size="12.2" font-weight="400" fill="#0a0a0a" text-anchor="start">다른 센서 하나가 없는 것이다.</text>
+<text x="1786" y="720" font-size="12.2" font-weight="700" fill="#0a0a0a" text-anchor="start">그 자리가 편집자의 셋째 눈이다.</text>
+<line x1="56" y1="964" x2="2140" y2="964" stroke="#d8d8d8" stroke-width="1"/>
+<text x="56" y="990" font-size="12.5" font-weight="700" fill="#0a0a0a" text-anchor="start">다 = 전기장 E(원함) · 세 = 자기장 B(믿음)</text>
+<text x="56" y="1010" font-size="12" font-weight="400" fill="#848484" text-anchor="start">빛 S = E×B,  |S| = |E||B| sin θ — 직교(U⊥s)에서 최대, 나란하면 0</text>
+<text x="56" y="1029" font-size="12" font-weight="400" fill="#848484" text-anchor="start">빚 = E·B = |E||B| cos θ — 안 나가고 그 자리에 갇히는 몫</text>
+<text x="782" y="990" font-size="12.5" font-weight="700" fill="#0a0a0a" text-anchor="start">복사 조건은 크기가 아니라 가속 — 등속으로 가는 전하는 빛을 안 낸다(P ∝ a²).</text>
+<text x="782" y="1010" font-size="12" font-weight="400" fill="#848484" text-anchor="start">원함이 큰 것이 아니라 원함이 바뀌는 속도가 바뀔 때 빛이 난다.</text>
+<text x="782" y="1029" font-size="12" font-weight="400" fill="#848484" text-anchor="start">앞으로 거르기 1→5 : p(6~9 | 1~4)   ·   뒤로 펴기 10→ : p(1~4 | 6~9)</text>
+<text x="1770" y="990" font-size="12.5" font-weight="700" fill="#0a0a0a" text-anchor="start">에필로그는 사후가 아니라 편 사후다</text>
+<text x="1770" y="1010" font-size="12" font-weight="400" fill="#848484" text-anchor="start">뒤가 앞을 고쳐 읽는다(smoothing).</text>
+<text x="1770" y="1029" font-size="12" font-weight="400" fill="#848484" text-anchor="start">세다 = 이득 K, 끝에서 0으로 간다.</text>
+<text x="56" y="54" font-size="23" font-weight="700" fill="#0a0a0a" text-anchor="start">🧲 원고 자석화 — 머릿말이 사전, 열 장이 가능도, 에필로그가 사후</text>
+<text x="56" y="82" font-size="13.5" font-weight="400" fill="#848484" text-anchor="start">다(전기장)와 세(자기장)가 직교한 채 서로를 낳을 때만 빛이 나간다. 나란해지면 그 자리에 갇힌다 — 그것이 빚이다.</text>
+<text x="56" y="104" font-size="12" font-weight="400" fill="#848484" text-anchor="start">⚠️ 각 θ 열은 원고가 선언한 구조를 눈금에 올린 것이지 잰 값이 아니다. 잰 것은 거울짝 Δ 다섯뿐(2026-12-18).</text>
+</svg>
