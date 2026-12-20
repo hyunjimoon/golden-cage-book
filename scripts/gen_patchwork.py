@@ -453,10 +453,12 @@ def sidebar():
             out.append(f"        {{ id: 'docs/essays/{slug}', label: '{n} {title}', pair: '{c0}' }}")
         return ",\n".join(out)
 
-    blk = "\n".join(["    const ESSAYS = [",
-                     "      { group: '천 — 짝을 꿰는 글', items: [", block(cheon), "      ] },",
-                     "      { group: '한쪽만 걸린 글', items: [", block(sil), "      ] }",
-                     "    ];"])
+    # 빈 묶음은 안 적는다 — 머리글만 선 빈칸은 「없다」가 아니라 「못 샜다」로 읽힌다.
+    groups = [(g, rs) for g, rs in [("천 — 짝을 꿰는 글", cheon),
+                                    ("한쪽만 걸린 글", sil)] if rs]
+    body = ",\n".join("      { group: '%s', items: [\n%s\n      ] }" % (g, block(rs))
+                      for g, rs in groups)
+    blk = "    const ESSAYS = [\n" + body + "\n    ];"
     h = io.open(READER, encoding="utf-8").read()
     m = re.search(re.escape(S_OPEN) + r".*?\*/\n(.*?)\n" + re.escape(S_CLOSE), h, re.S)
     if not m:
