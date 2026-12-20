@@ -1,6 +1,9 @@
 # 옆 물고기가 물을 비춘다
 
-> 처음 쓴 자리 — [#90](https://github.com/hyunjimoon/golden-cage-book/issues/90#issue-4730710257)
+> 처음 쓴 자리 — [#90](https://github.com/hyunjimoon/golden-cage-book/issues/90#issue-4730710257) · 만나는 자리 — **1 거울**
+>
+> · **받치는 대사 → 1장** — *「르네 지라르는 이 관객을 중개자라고 불렀어요. 욕망이 직선이 아니라 삼각형이라는 거예요.」*
+> · **받치는 꼴** — 짝의 반대쪽은 아직 안 찾았다. 한쪽만 걸린 글이다(빈칸이지 결함이 아니다).
 
 ---
 

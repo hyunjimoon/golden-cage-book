@@ -1,6 +1,9 @@
 # 감동은 옮겨심는 것이다
 
-> 처음 쓴 자리 — [#73](https://github.com/hyunjimoon/golden-cage-book/issues/73#issuecomment-5691917495)
+> 처음 쓴 자리 — [#73](https://github.com/hyunjimoon/golden-cage-book/issues/73#issuecomment-5691917495) · 만나는 자리 — **10 101₃호**
+>
+> · **받치는 대사 → 10장** — *「접시 안의 것은 설득되지 않는다— 조건이 맞으면 자라고, 안 맞으면 안 자란다… 101₃호는 짓는 방이 아니라 기르는 방이다.」*
+> · **받치는 꼴** — 짝의 반대쪽은 아직 안 찾았다. 한쪽만 걸린 글이다(빈칸이지 결함이 아니다).
 
 ---
 
