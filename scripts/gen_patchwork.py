@@ -433,6 +433,27 @@ READER = os.path.join(ROOT, "interactive", "reader.html")
 S_OPEN, S_CLOSE = "/* ⟦천:시작⟧", "    /* ⟦천:끝⟧ */"
 
 
+def one_hole_one_thread():
+    """한 구멍에 실 하나 — 한 대사가 글 둘 이상을 받치면 운다(2026-12-20 자장 룰링).
+
+    사철제본의 규칙이다. 같은 구멍에 바늘을 두 번 넣으면 종이가 찢어진다 —
+    지면에서는 **그 줄이 누구를 받치는지 흐려진다.** 베틀로 보면 안 보이던 결함이라
+    (씨실 둘이 같은 걸이를 써도 천은 짜인다) 비유를 바꾸면서 자에 새로 단 칸이다.
+    🚫 고치지는 않는다 — 어느 글을 옮길지는 원고를 읽어야 안다. 세어서 가리키기만 한다.
+    """
+    bad = []
+    for p in sorted(glob.glob(os.path.join(ROOT, "chapters", "*.md"))):
+        for i, ln in enumerate(io.open(p, encoding="utf-8"), 1):
+            ns = re.findall(r"docs/essays/(\d+)_", ln)
+            if len(ns) > 1:
+                bad.append("%s:%d ← 글 %s" % (os.path.basename(p), i, " · ".join(ns)))
+    if bad:
+        print("⚠️ 한 구멍에 실 둘 — %d 자리. 그 줄이 누구를 받치는지 흐려진다:" % len(bad))
+        for b in bad:
+            print("   ", b)
+    return bad
+
+
 def sidebar():
     """읽는 면 옆기둥의 글 목록. 2026-12-20 에 `gen_cheon_appendix.py`(vault)에서 넘겨받았다.
 
@@ -485,7 +506,8 @@ def main():
         print("🧵 고치실천 모음을 다시 폈다")
     else:
         print("🧵 바뀐 것 없음")
-    sidebar()        # 울타리 둘을 한 손이 쓴다 — 한쪽만 늙는 일이 없게
+    sidebar()
+    one_hole_one_thread()        # 울타리 둘을 한 손이 쓴다 — 한쪽만 늙는 일이 없게
 
 
 if __name__ == "__main__":
