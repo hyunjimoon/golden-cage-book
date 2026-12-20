@@ -470,6 +470,19 @@
       border: 1px solid var(--border);
     }
 
+    /* 🔗 본문 링크 — 2026-12-20 까지 **규칙이 없었다.** 옆기둥·제목·쪽넘김은 다 색을
+       정해 두고 본문만 안 정해, 브라우저 기본 파랑이 떴다. 어두운 바탕에서 거의 안 읽히고,
+       장부의 구절 링크는 <code> 의 어두운 바탕 위라 더 안 읽혔다(자장 지적).
+       🚫 새 색을 만들지 않는다 — 이 쪽이 이미 쥔 --accent(teal) 를 쓴다. 한 쪽에 색 하나. */
+    .content a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+    .content a:hover { text-decoration-thickness: 2px; }
+    .content a code { color: inherit; }
+    .content a sub { color: var(--dim); }
+
     .content code {
       background: var(--card);
       padding: 1px 5px;
