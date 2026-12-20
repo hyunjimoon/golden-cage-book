@@ -16,40 +16,41 @@ purpose: 창업가가 자기 삶을 소설로 짓는 법 — 한글의 세 자�
 
 <!-- 고치실천:시작 -->
 
-![고치 990편 → 실 2074 → 천 26편 → 받침 14편, 그리고 그 14편이 열 장에 닿은 28자리](../img/book/patchwork_spine.png)
+![고치 990편 → 실 2074 → 천 26편 → 받침 15편, 그리고 그 15편이 열 장에 닿은 29자리](../img/book/patchwork_spine.png)
 
 **고치 → 실 → 천.** 걸음마다 단위가 하나고, 이 부록은 셋째 걸음(천)의 장부다. 고치·실 두 수는 저장소 밖에서 센 것이다 — [2026-12-11 실측 →](https://github.com/hyunjimoon/golden-cage-book/issues/155#issuecomment-7371803432).
 
-**받친 것 14 / 26 · 닿은 자리 28.** 이 표는 「좋은 글인가」를 안 묻는다 — **「이 책을 받치는가」만 묻는다.** 열 장 전부에 하나씩은 닿았으나 **1/10 장이 아직 한 편뿐이다.**
-<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;margin:.5rem 0 1rem;border:1px solid currentColor"><div style="width:54%;background:currentColor;opacity:.75"></div><div style="width:46%;background:transparent"></div></div>
-⚠️ **원고가 가리키는 자리와 글이 선언한 자리가 어긋난다** — 깔렸는데 글이 제 자리를 모르는 것 **2편**(63 · 65) · 글만 가리키고 원고엔 없는 것 **0편**() · 서로 **다른 장**을 가리키는 것 **0편**(). 받침 수는 **원고 쪽만** 센다 — 글의 선언은 받침이 아니라 **빚**이다.
+**받친 것 15 / 26 · 닿은 자리 29.** 이 표는 「좋은 글인가」를 안 묻는다 — **「이 책을 받치는가」만 묻는다.** 열 장 전부에 하나씩은 닿았으나 **1/10 장이 아직 한 편뿐이다.** 그중 **12편이 거울짝 양쪽에 걸려 그 짝의 비틂을 진다**(짝 칸의 ✅ 와 그 아래 줄).
+<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;margin:.5rem 0 1rem;border:1px solid currentColor"><div style="width:58%;background:currentColor;opacity:.75"></div><div style="width:42%;background:transparent"></div></div>
+⚠️ **원고가 가리키는 자리와 글이 선언한 자리가 어긋난다** — 깔렸는데 글이 제 자리를 모르는 것 **3편**(56 · 63 · 65) · 글만 가리키고 원고엔 없는 것 **0편**() · 서로 **다른 장**을 가리키는 것 **0편**(). 받침 수는 **원고 쪽만** 센다 — 글의 선언은 받침이 아니라 **빚**이다.
 
-#### 받쳤다 — 14편
+#### 받쳤다 — 15편
 
 <b>찬 점</b>은 원고가 가리키는 자리, <b>빈 점</b>은 글이 제 머리에 적은 자리다.
 
-| 천 | 글 | 감정 | 층 | 짝 | 깔린 자리 |
+| 천 | 글 | 감정 | 층 | 짝 · 비틂 | 깔린 자리 |
 |:--:|:--|:--|:--:|:--|:--|
-| **32** | [기억나는 변화는 실패한 변화였다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/32_remembered_change) | 사랑 3 · 놀람 1 | 천 | ✅ 4↔9 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>4 시계</span> <code>— 그게 4장이에요. 텐을 묻어주면서 배에 타지</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>9 까마귀</span> <code>이고, 돌아오는 것은 칭찬이 아니라 자(尺)다.</code> |
-| **33** | [편향 0은 위선이다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/33_zero_bias) | 경계·의심 3 · 사랑 2 | 천 | ✅ 3↔8 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#FF6F63"></i>3 색유리</span> <code>그걸 알아차린 순간 숨이 막혔어요. 참담했어요.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#FF6F63"></i>8 안개</span> <code>라, 서명한 뒤에 고쳐 쓸 수 있는 줄 하나다.</code> |
-| **39** | [왜 세 명이어야 하나](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/39_why_three) | — | 천 | ✅ 5↔10 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>5 101₂호</span> <code>리인데 쓸 수 있는 글자는 둘뿐이다. 0과 1.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>10 101₃호</span> <code>손가락을 있는 그대로 세는, 조용한 복원이다.</code> |
-| **45** | [안 하는 것도 하는 것](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/45_inaction_is_action) | — | 천 | ✅ 2↔7 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#A882E8"></i>2 망원경</span> <code>안 건다고 생각한 자리에도 이미 걸려 있었어요.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#A882E8"></i>7 튤립구근</span> <code>**렌즈가 못 연 길을, 나눈 손이 열고요.**</code> |
-| **49** | [꿈꾸는 자만이 믿게 된다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/49_dreamer_believes) | 죄책 3 · 장난 2 | 천 | ✅ 1↔6 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#6A86FF"></i>1 거울</span> <code>어요. **새장 = 욕망을 *모르고* 입기.**</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#6A86FF"></i>6 나비</span> <code>줄 알고* 굴리는 것. 그게 나비의 동사고요.</code> |
-| **50** | [리어왕은 별을 모른다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/50_lear_knows_no_star) | 두려움·압도 1 | 천 | ✅ 4↔9 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>4 시계</span> <code>감금이고, 옵션이 있는 헌신만이 자유예요.**</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>9 까마귀</span> <code>돼요. **극한값을 미리 알 필요가 없어요.**</code> |
-| **52** | [코비치는 스타인벡에게 일곱이었다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/52_covici_was_seven) | 경계·의심 2 · 죄책 1 | 천 | ✅ 4↔9 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>4 시계</span> <code>잉크 냄새에서 소금 냄새로. 저장에서 흐름으로.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>9 까마귀</span> <code>니 제 이름이 어디까지 붙는지를 저도 알았고요.</code> |
-| **53** | [아니오를 받아 적으면 조건이 된다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/53_no_becomes_condition) | 놀람 1 · 소진·물러남 1 | 천 | ✅ 5↔10 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>5 101₂호</span> <code>는다. 그래서 성실한 사람이 더 깊이 빠진다.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>10 101₃호</span> <code>**69일은 빚이고 42일은 공사 기간이다.**</code> |
-| **54** | [약속의 크기는 부품 수가 정한다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/54_promise_size) | 사랑 1 | 천 | ✅ 2↔7 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#A882E8"></i>2 망원경</span> <code>게 아니라, **한 점에 몰아서 건** 거네요.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#A882E8"></i>7 튤립구근</span> <code>(optimal ignorance)라고 불러요.</code> |
-| **55** | [외치는 혁신 — 과거 고통을 미래 연료로](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/55_pain_as_fuel) | — | 천 | ✅ 5↔10 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>5 101₂호</span> <code>척추 왼쪽 아래 고통이 밀려온다.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>10 101₃호</span> <code>*— 새로 고침이 아니라 **몸을 고침**이다.</code> |
+| **32** | [기억나는 변화는 실패한 변화였다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/32_remembered_change) | 사랑 3 · 놀람 1 | 천 | ✅ 4↔9<br><i>4장은 부수며 지나친 비용을 세고, 9장은 돌아오는 것이 칭찬이 아니라 자(尺)임을 안다.</i> | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>4 시계</span> <code>— 그게 4장이에요. 텐을 묻어주면서 배에 타지</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>9 까마귀</span> <code>이고, 돌아오는 것은 칭찬이 아니라 자(尺)다.</code> |
+| **33** | [편향 0은 위선이다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/33_zero_bias) | 경계·의심 3 · 사랑 2 | 천 | ✅ 3↔8<br><i>3장은 제 확신이 위선이었음을 적고, 8장은 그 인정 위에서 되물음을 받는다.</i> | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#FF6F63"></i>3 색유리</span> <code>그걸 알아차린 순간 숨이 막혔어요. 참담했어요.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#FF6F63"></i>8 안개</span> <code>라, 서명한 뒤에 고쳐 쓸 수 있는 줄 하나다.</code> |
+| **39** | [왜 세 명이어야 하나](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/39_why_three) | — | 천 | ✅ 5↔10<br><i>5장은 세 자리에 글자가 둘뿐임을 보고, 10장은 두 번 세어야 넷이 넷이 된다.</i> | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>5 101₂호</span> <code>리인데 쓸 수 있는 글자는 둘뿐이다. 0과 1.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>10 101₃호</span> <code>손가락을 있는 그대로 세는, 조용한 복원이다.</code> |
+| **45** | [안 하는 것도 하는 것](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/45_inaction_is_action) | — | 천 | ✅ 2↔7<br><i>2장은 안 건 자리가 없음을 알고, 7장은 두 손실에 나눠 건다.</i> | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#A882E8"></i>2 망원경</span> <code>안 건다고 생각한 자리에도 이미 걸려 있었어요.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#A882E8"></i>7 튤립구근</span> <code>**렌즈가 못 연 길을, 나눈 손이 열고요.**</code> |
+| **49** | [꿈꾸는 자만이 믿게 된다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/49_dreamer_believes) | 죄책 3 · 장난 2 | 천 | ✅ 1↔6<br><i>1장은 빌린 낭만을 모르고 입고, 6장은 편향인 줄 알면서 넣는다.</i> | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#6A86FF"></i>1 거울</span> <code>어요. **새장 = 욕망을 *모르고* 입기.**</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#6A86FF"></i>6 나비</span> <code>줄 알고* 굴리는 것. 그게 나비의 동사고요.</code> |
+| **50** | [리어왕은 별을 모른다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/50_lear_knows_no_star) | 두려움·압도 1 | 천 | ✅ 4↔9<br><i>4장은 바깥의 한 점(배)이 와야 머무름이 선택이 되고, 9장은 그 점을 몰라도 두 자리가 가까워지는 것으로 센다.…</i> | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>4 시계</span> <code>감금이고, 옵션이 있는 헌신만이 자유예요.**</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>9 까마귀</span> <code>돼요. **극한값을 미리 알 필요가 없어요.**</code> |
+| **52** | [코비치는 스타인벡에게 일곱이었다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/52_covici_was_seven) | 경계·의심 2 · 죄책 1 | 천 | ✅ 4↔9<br><i>4장의 옆자리는 하나뿐이라 부수는 것밖에 못 하고, 9장의 옆자리는 제 자를 하나 더 놓아 고친다. 코비치가 한 사…</i> | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>4 시계</span> <code>잉크 냄새에서 소금 냄새로. 저장에서 흐름으로.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>9 까마귀</span> <code>니 제 이름이 어디까지 붙는지를 저도 알았고요.</code> |
+| **53** | [아니오를 받아 적으면 조건이 된다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/53_no_becomes_condition) | 놀람 1 · 소진·물러남 1 | 천 | ✅ 5↔10<br><i>69일은 빚이고 42일은 공사 기간이다. 겉보기 숫자는 비슷한데 하나는 비어 있고 하나는 차 있다. 10장 §3의…</i> | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>5 101₂호</span> <code>는다. 그래서 성실한 사람이 더 깊이 빠진다.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>10 101₃호</span> <code>**69일은 빚이고 42일은 공사 기간이다.**</code> |
+| **54** | [약속의 크기는 부품 수가 정한다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/54_promise_size) | 사랑 1 | 천 | ✅ 2↔7<br><i>2장은 한 점에 전부 건 자를 보고, 7장은 그 점의 크기를 상대에 따라 고를 수 있음을 보인다. 맞물린 부품 수가…</i> | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#A882E8"></i>2 망원경</span> <code>게 아니라, **한 점에 몰아서 건** 거네요.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#A882E8"></i>7 튤립구근</span> <code>(optimal ignorance)라고 불러요.</code> |
+| **55** | [외치는 혁신 — 과거 고통을 미래 연료로](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/55_pain_as_fuel) | — | 천 | ✅ 5↔10<br><i>5장은 아픔을 몸의 한 자리로 적고, 10장은 그 몸을 갈아 끼운다. 革新이 革身인 까닭이 그것이다 — 아픔을 적는…</i> | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>5 101₂호</span> <code>척추 왼쪽 아래 고통이 밀려온다.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>10 101₃호</span> <code>*— 새로 고침이 아니라 **몸을 고침**이다.</code> |
+| **56** | [사랑해야 유연해진다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/56_loving_makes_flexible) | 사랑 3 · 두려움·압도 1 | 실 | ✗ 에필로그에 걸린다 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>에필로그</span> <code>없고, 받지 못하면 다음 사람에게 갈 수 없다.</code> <b>⚠ 글이 제 자리를 안 적었다</b> |
 | **63** | [돌아오는 손](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/63_returning_hand) | — | 실 | — | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#6A86FF"></i>6 나비</span> <code>끝나고, 이 손은 **돌아오는 수익**을 낸다.</code> <b>⚠ 글이 제 자리를 안 적었다</b> |
-| **64** | [갚을 것으로 세면 끝이 없다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/64_counted_as_owed) | 연민·고마움 4 · 죄책 3 | 천 | ✅ 4↔9 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>4 시계</span> <code>— 그게 4장이에요. 텐을 묻어주면서 배에 타지</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>9 까마귀</span> <code>이 물고 있을 때가 아니라 던질 때 해가 된다.</code> |
+| **64** | [갚을 것으로 세면 끝이 없다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/64_counted_as_owed) | 연민·고마움 4 · 죄책 3 | 천 | ✅ 4↔9<br><i>받은 것을 「갚을 것」으로 세면 블랙홀이고, 「넘길 것」으로 세면 궤도다. 자가 바뀌는 데 다섯 해가 걸렸고, 바뀌…</i> | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>4 시계</span> <code>— 그게 4장이에요. 텐을 묻어주면서 배에 타지</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#3FB45C"></i>9 까마귀</span> <code>이 물고 있을 때가 아니라 던질 때 해가 된다.</code> |
 | **65** | [원함은 끝자리를 깎는다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/65_wanting_rounds_down) | — | 천 | ✗ 가로지른다 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#FF6F63"></i>3 색유리</span> <code>작은 가능성을 0으로 반올림했다**는 뜻이에요.</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#B9C2CE"></i>5 101₂호</span> <code>수를 뒤집지 않았다. **끝자리를 깎았다.**</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#A882E8"></i>7 튤립구근</span> <code>는 건 나머지를 **0으로 반올림**한 거예요.</code> <b>⚠ 글이 제 자리를 안 적었다</b> |
-| **66** | [중개자가 나였다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/66_i_was_the_mediator) | — | 천 | ✅ 1↔6 | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#6A86FF"></i>1 거울</span> <code>가 앉아 있는지— 그건 누구한테 물어야 알아요?</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#6A86FF"></i>6 나비</span> <code>*제가 쥔 건 옷이고, 입는 건 그분이에요.**</code> |
+| **66** | [중개자가 나였다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/66_i_was_the_mediator) | — | 천 | ✅ 1↔6<br><i>1장은 세 번째 자리에 누가 앉았는지 묻고, 6장은 거기 앉은 것이 자기임을 안다. 같은 삼각형인데 화살표가 뒤집힌…</i> | <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#6A86FF"></i>1 거울</span> <code>가 앉아 있는지— 그건 누구한테 물어야 알아요?</code> <span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;background:#6A86FF"></i>6 나비</span> <code>*제가 쥔 건 옷이고, 입는 건 그분이에요.**</code> |
 
-#### 아직 못 받쳤다 — 12편
+#### 아직 못 받쳤다 — 11편
 
 받칠 대사를 아직 못 찾은 것이다. 품질로 떨어진 글이 하나도 없다.
 
-| 천 | 글 | 감정 | 층 | 짝 | 찾는 중 |
+| 천 | 글 | 감정 | 층 | 짝 · 비틂 | 찾는 중 |
 |:--:|:--|:--|:--:|:--|:--|
 | **31** | [옆 물고기가 물을 비춘다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/31_side_fish) | 사랑 3 · 경계·의심 1 | — | — | — |
 | **34** | [내 힘이 커지면 약속도 갱신한다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/34_renew_promise) | 죄책 1 | — | — | — |
@@ -62,7 +63,6 @@ purpose: 창업가가 자기 삶을 소설로 짓는 법 — 한글의 세 자�
 | **44** | [끈끈이 트랩](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/44_sticky_trap) | — | — | — | — |
 | **48** | [양식은 그림자다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/48_form_is_shadow) | 소진·물러남 2 | — | — | — |
 | **51** | [우연히 되는 일은 없다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/51_no_coincidence) | 경계·의심 1 | — | — | — |
-| **56** | [사랑해야 유연해진다](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=docs/essays/56_loving_makes_flexible) | 사랑 3 · 두려움·압도 1 | — | — | — |
 
 <!-- 고치실천:끝 -->
 
@@ -158,6 +158,171 @@ purpose: 창업가가 자기 삶을 소설로 짓는 법 — 한글의 세 자�
 0에서 5까지가 한 글자다. 1·2·3이 수면 위로 나가고 0·4는 물밑에 남고, 5는 글이 아니라 **약속**이다.
 
 ---
+
+## 한 벌 — 낭만의심장
+
+법을 넷까지 적었다. 여기 그 법으로 **실제로 짠 한 벌**이 있다 — 날실은 낭만, 씨실은 의심. 전에는 따로 선 쪽(부록1)이었고, 2026-12-20 에 이 자리로 들였다: **법 옆에 본이 없으면 독자는 따라 할 수 없다.**
+
+<!-- 한벌:시작 -->
+
+> **낭만과 의심은 반대말이 아니다. 직각이다.**
+
+**급하면 여기만**
+1. **날실은 낭만, 씨실은 의심.** 낭만(원하는 것)은 세 날짜를 세로로 관통하고, 의심(재는 것)은 날짜마다 가로로 한 번씩 건너간다. 나란히 놓인 실 두 가닥은 천이 아니다.
+2. **낭만 쪽은 그때 쓴 글 그대로다.** 의심 쪽은 「투향」 열 장을 다 쓰고 돌아와 **그 사이에 내가 따로 적어 둔 글에서 길어 왔다** — 어느 날 어디에 적은 것인지 그 자리에서 밝힌다.
+3. **오웰의 세 문장을 셋 다 쓴다.** 날짜마다 하나씩 — 본문 6 🦋·7 🧅·10 🧫장의 문패와 같은 순서로.
+
+---
+
+### 베틀
+
+![베틀 — 낭만 한 가닥이 세로로 세 날짜를 꿰고, 의심이 날짜마다 가로로 한 번씩 건넌다. 매듭 셋은 누르면 그 장으로 간다.](../interactive/diagrams/app1_loom_cross.svg)
+
+| 날짜 | 낭만 (날실 · 원하는 것) | 의심 (씨실 · 재는 것) | 오웰 | 새장 **안** — 거짓말 | 새장 **밖** — 연장 | 본문 |
+|:--|:--|:--|:--|:--|:--|:--|
+| 2018 가을 | 가을의 전설 — 낭만·몰락·영광 | 꿈꾸던 자유가, 굴레였다 | **자유 = 예속** | 자유를 빼앗고 안전이라 부른다 | 떠날 문을 연 채 머문다 | 6 🦋 |
+| 2018 겨울 | 낭만을 전파한 책임 | 가작의 작가는 왜 쓰는가 | **무지 = 힘** | 진실을 끊어 권력을 키운다 | 모르는 칸을 비워 둔다 | 7 🧅 |
+| 2026 봄 | 낭만 보균자 | 맞불 | **전쟁 = 평화** | 영구 전쟁으로 체제를 묶는다 | 큰 불 막으려 작은 불을 놓는다 | 10 🧫 |
+
+새장 안에서 저 등호는 **남이 나에게 거는 것**이고, 밖에서는 **내가 나에게 거는 것**이다. 주어가 바뀌면 같은 등호가 거짓말에서 연장이 된다.
+
+씨실에는 바깥 칸이 하나 더 있다 — **날짜마다 밖에서 온 되물음 한 줄.** 세 칸 중 **둘이 비어 있다.** 비운 채 둔다.
+
+| 날짜 | 밖에서 온 되물음 | 들은 때 |
+|:--|:--|:--|
+| 2018 가을 | 아직 없다 | |
+| 2018 겨울 | 엄마 — *「〈going home〉 자주 듣는다 말씀드렸고, 이후 노래 들을 때마다 마음 아팠다」* | 2023 · 2026-10-23 발송본에 처음 적었다 |
+| 2026 봄 | 아직 없다 | |
+
+전에는 두 부록이었다. 「낭만 3부작」과 「의심 3부작」이 **같은 세 날짜를 쓰면서** 따로 서 있었다. 같은 날짜를 두 번 읽히면 독자는 두 번 읽고 한 번 이해한다. 하나로 접는다.
+
+> **셋이 한자리에 선 적이 있다.** 2026년 6월에 쓴 시 〈삥뜯긴 벗 보는 모 마음〉의 셋째 장, *호국의 6월* 칸에 한 줄이 그대로 있다 — ***전쟁=평화, 무지=힘, 자유=예속?*** 물음표까지가 그 줄이다. 바로 다음 줄이 답의 자리를 가리킨다 — ***명주실 따라 풀리길.*** 이 부록이 그 명주실을 따라간 기록이다.
+
+---
+
+### 2018년 가을
+
+#### 낭만 — <가을의 전설> 속 낭만, 몰락, 그리고 영광
+
+
+<가을의 전설> 영화를 좋아한다. 나와 같은 연도에 태어난 이 영화는, 다음 걸음이 고민되는 인생의 순간마다 찾게 되는 나만의 술이다. 주인공 트리스탄은 곰과 피를 나눈 야성의 사나이다. 아메리카 원주민 서술자 원스탭(One Stab)은 그가 항상 경계에 살았다고 회상한다. 사회에 적응하지 못하고, 야성적이며, 악을 자체 처단하는 트리스탄은 전통 서부 사나이와 닮았다.
+
+그러나 이 영화는 프런티어 정신에 희생당하는 원주민을 본 러드로우 대령이 칼을 버리는 장면으로 시작되고, 아들 트리스탄이 원주민의 혼을 배우며 자란다는 점에서 수정주의 서부극이다. 부인의 죽음에 복수한 트리스탄이 감옥에 가고, 악을 처단한 후 도피하는 상황을 볼 때, 그는 영웅이라기보다는 사회악에 저항하다 번번이 상처받는 나약한 개인이다. 형제인 새뮤엘과 알프레드에게서도 낭만, 배신, 광기가 반복된다.
+
+등장인물들은 모두 각자의 낭만이 있다. 수잔나에게는 야성의 트리스탄이, 트리스탄에게는 소중한 가족이, 알프레드에게는 수잔나와 도시 헬레나가, 새뮤얼에게는 정의로운 세상이 낭만의 대상이다. 영화는 각 인물의 열정에서 시작된 낭만들이 좌절로 끝나고, 결국 인물들이 몰락하는 과정을 보여준다. 한 영웅의 낭만을 향해 직진하던 전통 서부극에서는 찾기 어려운 장면이다.
+
+또 다른 변주는 낭만이 아닌 영광(honor)을 지향하는 감독의 선택이다. 낭만은 본질적으로 좌절될 수밖에 없지만, 다행히 영광은 그렇지 않다. 낭만은 목적지향이지만, 영광은 과정지향이기 때문이다. 감독은 공존윤리를 제시한다.
+
+낭만은 무엇인가? 실제보다 더 긍정적으로 믿는, 즉 낙관하는 개인의 마음이다. 부모는 자식을, 스승은 제자를, 연인은 서로를, 개인은 돈과 권력 같은 추상적 개념을 낭만의 대상으로 삼는다. 미국 이민자들의 아메리칸 드림, 서부 개척자들의 황금 낭만이 그 예다. 낭만은 활력이자 독이다. '낙관'은 뜨거운 활력을 주지만 '실제와의 괴리'는 치명적 독이 된다. 새뮤얼이 정의감으로 참전했다가 쓴 편지 '이곳은 상상과 너무 달라'에서도 낭만의 성격이 드러난다.
+
+다양한 낭만의 전개, 교차, 좌절은 배경음악의 구성에서 확인된다. 가을의 전설 OST는 트리스탄, 가족, 행복, 죽음, 낭만의 상실, 슬픔과 광기, 복수, 전설 등 약 12개 테마의 합성과 변주다.
+
+인디언 고난에서 죽음 테마가 잠시 나타났다가 형제애와 가족 사랑의 악상으로 전환된다. 참전 후 낭만들이 좌절되며 행복 테마는 한 시간 넘게 사라진다.
+
+대신 낭만 상실 테마가 새뮤얼의 후회 편지와 트리스탄의 통곡 장면을 관통한다. 트리스탄의 복수 장면들은 같은 악상을 공유하고, 복수에도 좌절은 치유되지 않는다. 영화 끝에서 형제가 화해하고 포옹할 때 비로소 행복 악상이 돌아온다.
+
+트리스탄 장면에서만 연주되는 악기가 있다 — 샤쿠하치. 애상과 야성의 음색을 가진 이 일본 대나무 피리는 승려만 사용할 수 있었던 수행 도구였다. 선(禪)을 상징하는 악기와 트리스탄을 연결한 감독의 선택이 말한다. 좌절된 낭만에도 영광이 있다. 트리스탄은 순수했고 그의 낭만은 배타적이지 않았다. 그래서 전설이 되었다. 러드로우 대령의 말이 이를 뒷받침한다. '총으로 아이를 쏘고 마을을 몰살하는 정부는 인류애(humanity)와 지혜(wisdom)를 상실했다.'
+
+전범을 신사에 모시는 일본에서, 일부 군인은 세계대전을 낭만의 시대로 기억한다고 한다. 그들은 조국에 대한 낭만을 품고, 다른 나라를 침략하고 민간인을 죽였다. 낭만은 맹목적이기에 위험하다.
+
+<가을의 전설>에서 잘못된 낭만은 사회악이 되어 무고한 죽음을 부른다. 죽음 테마가 흐르는 인디언, 새뮤얼, 이자벨의 죽음은 모두 잘못된 낭만의 결과다. 금에 대한 광부들의 낭만이 인디언을 학살했고, 지도자들의 권력욕이 새뮤얼을, 금주법을 피해 밀거래를 하던 상인의 물욕이 이자벨을 죽였다. 이런 낭만들이 프런티어 정신, 제국주의, 물질주의라는 이데올로기로 굳어져 사회악이 되었다. 감독은 세 죽음을 통해 신화화된 낭만을 비판하고, 트리스탄을 모든 이념에 맞서는 인물로 세운다.
+
+단일 영웅의 낭만만 있는 세계와 다수 인물의 낭만이 공존하는 세계는 근본적으로 다르다. 공동체 질서 없이 윤리적 영웅 한 명만 조명하던 전통 서부극은 현대의 복잡성을 담지 못한다. 다양한 낭만이 공존하는 현대에는 고전 서부극의 독선적 영웅상을 재해석해야 한다.
+
+감독은 건국신화적 서부극을 넘어 이데올로기 자체를 성찰하며 공동체 가치를 제시한다. <가을의 전설>은 개인의 고귀한 추구가 공동체적 선으로 승화되는 과정을 그린다. 영웅 몰락을 냉소하는 심리적·전문가 서부극과 달리, 올바른 낭만과 영광을 위해 저항을 택한 개인은 역설적으로 자신이 도전한 공동체의 새 이상이 되어 현대적 영웅으로 재탄생한다.
+
+가을의 전설은 낭만을 가졌던 인물들의 몰락을 담은 영화다. 모든 주인공이 죽고 이야기가 마무리된다. 그러나 감독은 영광으로 몰락을 극복해본다. 이는 낭만만이 가득찬 모순을 극복하지 못해 매번 '황혼 속으로' 영웅을 보냈던 서부극 전통이 가장 크게 변주된 부분이다.
+
+사실, 몰락함에도 전설이 될 수 있다는 이 낙관은, 그 자체로 하나의 낭만이다. 이 뜨겁고 위험한 낭만을 나는 믿는다. 우리의 모든 발걸음은 필연적으로 몰락으로의 한 걸음이다. 다만 몰락으로만 끝나지 않길 바랄 뿐이다. 이어지는 걸음이 전설과 영광으로도 끝나길 희망하며 정(正)한 발걸음을 가을에 내딛는다.
+
+> 배 없는 문명이란 자녀들이 뛰놀 만한 커다란 침대를 갖고 있지 않은 부모를 둔 아이들과 같다. 그리하여 그들의 꿈은 고갈되고, 정탐질이 모험을 대신하며, 경찰의 추악함이 해적의 눈부시게 빛나는 아름다움을 대체하고 마는 것이다.
+> — 미셸 푸코, 「다른 공간들」(1967년 강연)
+
+
+
+#### 의심 — 꿈꾸던 자유가, 굴레였다
+
+> **자유 = 예속**
+
+오웰은 "자유는 예속"이라 썼고, 곧 뒤집었다. "예속은 자유다." 그런데 뒤집으면 거짓이 된다 — 노예제는 자유가 아니니까. *인간이 인간으로 격하될 때에야* 예속은 자유의 얼굴을 한다. 서머싯 몸은 그 격하를 한 단어로 불렀다. **굴레.** 나는 자유를 꿈꾸며 달렸는데, 어느 날 내가 *사랑하고 있던 것이 굴레*임을 알았다.
+
+그 굴레는 어디서 왔나. 거꾸로 걸으면 부모가 나온다. 어머니는 2005년 가을 일기에 최명길의 시를 옮겨 적었다. *"내 마음은 둥근 고리같아."* 갈대처럼 휘되 끊기지 않는 고리. 아버지는 더 짧게 말했다. *"나의 늙은 이는 옵션이 없다 한다."* 옵션 없음 — 그것이 한 세대가 사랑한 방식이었다. 끊을 수 없어서 둥근 고리였고, 둥글어서 굴레였다.
+
+여기서 멈춰야 한다. 옵션 없는 사랑은 위험하다. 그것이 어디까지 갈 수 있는지, 한 사람이 끝까지 보여줬다.
+
+윈스턴은 끝내 빅브라더를 사랑했다. 101호가 그의 *사랑하는 능력*을 거세한 게 아니다 — 사랑은 살아 있었다. 다만 *방향*이 한 점에 봉박혔다. 배신할 수 있어야 사랑인데, 배신의 사전확률이 0이 되자 사랑밖에 남지 않았다. 크롬웰의 규칙은 이렇다. 어떤 일에도 확률을 0이나 1로 두지 말라. **옵션 없는 헌신은 감금이다.** 부모의 둥근 고리가, 윈스턴의 한 점이 될 수도 있었다.
+
+그러면 굴레를 벗으면 되는가. 못 벗는다. 거북이는 등껍질이 무거운 줄 *알면서* 진다 — 버리면 죽으니까. 나는 등껍질 없는 거북이를 상상하다 그만뒀다. 굴레는 *벗는 것*이 아니라, *알면서 어떻게 질 것인가*의 문제였다.
+
+알면서 진다 — 그 말의 끝을 미스터 션샤인의 한 장면이 보여줬다. *"날 쏘려던 자의 손을 잡으란 말이오?"* — *"그걸 알면서도, 내 총구 속으로 들어온 이의 손을 잡는 거요."* 알면서. 그게 핵심이었다. 모르고 끌려가면 예속이고, *알면서 손을 내밀면* 그게 사랑이다. 그래서 사랑을 다시 정의한다 — **사랑은 꿈꾸고자 이해를 시도하는 일이다.** 같은 굴레를 사랑하되, 옵션을 쥔 채 사랑하는 것.
+
+그 봄, 나는 부모를 설득했다. *2027년 여름까지 작가에 도전하겠다고.* 옵션 없던 두 사람에게 옵션을 내미는 일 — 그것이 내가 굴레를 진 방식이었다. 비로소 묻는다. *"제 하늘을, 보이는 대로 말해도 될까요?"* 꾸민 뜻 없이, 보이는 그대로. 달게甘 기다린다, 어떤 답이든.
+
+꿈꾸던 자유는 굴레였다. 그러나 굴레를 *알면서 사랑하면*, 그 자리가 자유다.
+
+---
+
+### 2018년 겨울
+
+#### 낭만 — 낭만을 전파한 책임
+
+낭만은 낙관하는 개인의 마음이며 이는 활력이자 독이다. 그러나 가을엔 몰랐던 낭만의 성질을 달리는 중 하나 더 알게 되었다. 나 혼자 낭만을 가지는 건 자유지만 타인이 내 낭만에 동참하면 그들을 독으로부터 보호하는 책임은 나의 몫이 된다. 그들에게 독을 주느냐 혹은 실제를 개선해 낙관을 객관으로 바꾸느냐의 갈림길에 서 있다. 두 번째 길로 갈 수 있기를, 낭만을 전파한 책임은 질 수 있기를 간절히 바란다.
+
+
+#### 의심 — 가작의 작가는 왜 쓰는가
+
+> **무지 = 힘**
+
+여덟 해 뒤에 같은 자리를 이렇게 적었다 — *모든 것을 증명할 수 없으므로, 믿어버려야 하는 영역, 관심 가질 영역, 무관심할 영역을 철저히 정하고, 믿어버려야 했던 영역을 옳게 만들려는 목적으로 관심 가질 영역의 해상도를 높여간다.*
+
+*가작*에는 두 한자가 함께 산다. **假作** — 가능한 작품, 아직 가설인 것. **佳作** — 주작 옆 차점. **가작의 작가는 한 결말로 빨려들지 않는 자다.**
+
+해상도에는 눈금이 있다. 머스크가 인수가를 \$135로 부르던 날, 나는 100·200으로 부르는 사람과 130·140으로 부르는 사람 사이의 거리를 봤다. 앞사람의 눈금은 100이고 뒷사람의 눈금은 10이다. 높은 확률로 \$135라는 숫자가 나온 이유를 아는 쪽은 머스크 측뿐이다. 부지런히 계산해 만든 새 게임판은, 주도적으로 각 이해관계자를 초대하고 설득함으로써 가능하다.
+
+왜 쓰는가? 내게 정치적 욕망을 영업한 오웰이 괘씸하기 때문이다. 그의 하이퍼리얼리즘 초상화를 째려보며 저 이의 귀는 저렇게 생겼던가 묻는다.
+
+---
+
+### 2026 봄
+
+#### 낭만 — 낭만 보균자
+
+"작금을 낭만의 시대라 하더이다... 단지 나의 낭만은 독일제 총구 안에 있을 뿐이오. 혹시 아오? 내가 그날 밤 귀하에게 들킨 게. 내 낭만이었을지."
+
+2018년 가을, 드라마 <미스터 션샤인> 의병 고애신은 낭만이란 불꽃의 언어로 나를 저격한다. 친일한 것도 아닌데, 애꿎은 나를 왜...
+
+그해 겨울, 낭만에 취한 나는, AI기술로 심화될 빈부 격차를 막아야 한다고 애꿎은 친구들을 설득한다. 우리는 낭만의 활력에 취해 달린다. 돈이 들어오자 방향이 갈린다. 벗을 잃는다. 타인이 내 낭만에 전염되면, 낭만의 독으로부터 그들을 보호하는 건 나의 몫인데, 책임을 다하지 못했다.
+
+8년 뒤 봄, 책 267 페스트 보건대 타루는 감염이란 불결한 단어로 아물어가던 상처를 들쑤신다. "자연스러운 것, 그것은 병균입니다... 병독을 감염시키지 않는 사람이란 될 수 있는 대로 마음이 해이해지지 않는 사람을 말하는 것입니다." 그 겨울, 나는 해이했다.
+
+책 456 표범은 "세상은 언제나 그렇듯이 망설임이 없고 도덕심이 결여된 사람들의 것이 될 것" 이라는데, 전운이 짙어가는 이 봄의 끝에 *영리함의 끝은 선함*이라는 내 신념은 어떻게 변해있을까?
+
+
+#### 의심 — 맞불
+
+> **전쟁 = 평화**
+
+개인의 야수성을 상수로 두자. 줄일 수 있다고 가정하지 말고, 고정된 양으로 두고 어디서 태울지만 정하자는 말이다. 도요토미 히데요시는 내란을 막고자 국가 밖에 적을 세워 임진왜란을 일으켰다. 이를 역이용한다 — 개인 안의 전쟁을 먼저 일으켜 국가 차원의 외란을 막는다. 큰 불을 막기 위해 작은 불을 미리 놓아 연료를 태워 두는 맞불. *"전쟁=평화"는 Newspeak가 아니라 맞불의 다른 이름이다.*
+
+왜 개인 쪽에서 태워야 하는가. 폭력성을 *개인이 느끼는 고통의 크기*로 정의하면 내란이 외란보다 덜 폭력적이지 않다. 그러나 *과거의 고통을 미래의 연료로 전환하는 법*이 있다면, 그 전환에서의 에너지 손실은 개인 차원이 더 적다. 전체 차원의 기록은 맥락이 손실되기 때문이다. 고통·상처·컴플렉스의 복원은 바로 그 맥락에 의존한다. 자가발전의 가능성을 품은 개인과 달리, 저차원 맥락 속 전체는 저효율 개체다.
+
+그래서 이 책의 목적은 하나다. 개인이 과거의 고통을 구조적으로 분석하는 전쟁을 통해 미래 연료를 찾도록 설득하는 것. 다음 1년, 내 반쪽은 *5년 후 한국에서 전쟁이 일어날 것*이라 믿고, 나머지 반쪽은 *5년 후 한국이 도덕적 리더십으로 세계를 매혹해 G3가 될 것*이라 믿는다. 전쟁 상상은 두렵고, 한국의 세계적 리더십 상상은 벅차다. 내가 쓸 글들은 앞의 것을 막고 뒤의 것을 미는 목적에 집중한다.
+
+2026년 6월, 민음사에 보낼 메일 초안에 이 문단을 처음 남에게 썼다. 끝에 추신을 붙였다 — *"동아시아·한국에 전쟁 발발을 상수로 두고 대비책 세우자는 상상의 고통을 옮기기 무섭습니다. 그러나 양심상 더는 주저할 수 없습니다."*
+
+그런데 맞불에는 혼자 못 하는 절반이 있다. 내가 지른 불이 연료를 태웠는지, 그냥 집을 태웠는지는 내가 못 잰다. 8장이 그 자리를 가장 짧게 적는다 — ***되물음이 0인 날은 아무도 나를 안 보고 있는 날이다.*** 봄에 나는 이 글을 「의심 혈청」이라 불렀다. 혈청은 내가 나에게 놓는다. 틀린 이름이었다. 혼자 하는 의심은 내 기록으로 내 기록을 채점하는 일이고, 그 점수는 언제나 잘 나온다.
+
+疑心의 *의(疑)*는 *질문하는 마음*이다. 그러나 같은 발음의 義(옳을 의)가 옆에 있다 — ***의심(疑心)이 곧 의심(義心)이다***. 의심하는 것이 옳은 마음이다.
+
+---
+
+### 跋文 — 2026년 가을, 正에서 遺로
+
+이 부록의 첫 글은 *「정(正)한 발걸음을 가을에 내딛는다」*로 끝났다. 여덟 해 지나 같은 계절에 적는 글자는 *正*이 아니라 *遺*다. 선함은 내가 나에게 매기는 점수고, 남긴 것은 남이 주워 가는지로만 확인된다. 2018년 겨울에 못 썼던 그 영수증이, 이 책이다.
+
+---
+
+<!-- 한벌:끝 -->
 
 ## 5. 이 글의 받침은 0이다
 
