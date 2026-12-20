@@ -361,10 +361,15 @@ def build():
               f"서로 **다른 장**을 가리키는 것 **{len(clash)}편**({' · '.join(clash)}). "
               f"받침 수는 **원고 쪽만** 센다 — 글의 선언은 받침이 아니라 **빚**이다.\n")
 
+    def _seat_one(n, c):
+        return _one(n, c, {c2: (q, ln) for c2, q, ln in RD.get(n, ())})
+
     def seat_html(n):
-        where = sorted(L.get(n, ()), key=ORDER.index)
         frag = {c: (q, ln) for c, q, ln in RD.get(n, ())}
-        def one(c):
+        return " ".join(_one(n, c, frag) for c in sorted(L.get(n, ()), key=ORDER.index))
+
+    def _one(n, c, frag):
+        if True:
             dot = (f'<span style="white-space:nowrap"><i style="display:inline-block;width:7px;'
                    f'height:7px;border-radius:2px;margin-right:5px;vertical-align:1px;'
                    f'background:{DOT[c]}"></i>{CH[c]}</span>')
@@ -378,7 +383,6 @@ def build():
             #   못 찾으면 장 맨 위에 선다 — 깨지지 않는다. 해설 마커가 쓰는 길과 같다.
             return (f'{dot} <a href="{BASE}{c}&q={urllib.parse.quote(q)}#L{ln}">'
                     f'<code>{q}</code> <sub>L{ln}</sub></a>')
-        return " ".join(one(c) for c in where)
 
     def decl_html(n):
         """선언은 **빈 점**으로 그린다 — 찬 점(깔림)과 눈으로 갈려야 한 표에 같이 설 수 있다."""
@@ -389,43 +393,84 @@ def build():
             f'border:1.5px solid {DOT[c]};background:transparent"></i>{CH[c]}</span>'
             for c in where)
 
-    def table(items, cols, empty, cell):
+    def pair_no(n):
+        """이 글이 **완성한** 거울짝들. 자리가 셋 넘으면 둘 이상을 완성할 수 있다."""
+        ns = _chap_ns(L.get(n, ()))
+        return [q for q in range(1, 6) if q in ns and q + 5 in ns]
+
+    def table_done(items):
+        """🧵 2026-12-20 — **짝으로 묶어 다시 짰다.** 전에는 글 번호순 26행 평면이었다.
+
+        고친 까닭 넷(쪽을 눈으로 재고 수로 확인했다) —
+          ⑴ **죽은 칸 둘.** 「천」 칸은 글 번호를 담고 머리글만 「천」이었고, 「층」 칸은
+             26행이 전부 `천` 이었다(실측). 한 비트도 안 나르는 칸 둘이 표를 넓혔다.
+          ⑵ **비틂이 26편 중 20편에서 64자에 잘렸다.** 잘린 문장은 안 읽힌다 — 안 자른다.
+          ⑶ **짝이 흩어졌다.** 1↔6 이 31·37·38·48… 로 떨어져 다섯 짝이 안 보였다.
+             짝을 **소제목으로 올리면** 그 칸이 통째로 사라지고 묶음이 동시에 선다.
+          ⑷ **자리가 한 칸에 뭉쳐** 어느 쪽이 빚 쓴 자리고 어느 쪽이 갚는 자리인지 안 보였다.
+             1부·2부 두 칸으로 가른다 — 책이 세는 방향이 그것이다.
+        """
+        by = {q: [] for q in range(1, 6)}
+        rest = []
+        for it in items:
+            ps = pair_no(it[0])
+            (by[ps[0]] if ps else rest).append(it)
+        out = []
+        for q in range(1, 6):
+            if not by[q]:
+                continue
+            lo, hi = CHAP[q - 1], CHAP[q + 4]
+            chip = ('<i style="display:inline-block;width:11px;height:11px;border-radius:3px;'
+                    f'margin-right:7px;vertical-align:0;background:{DOT[lo]}"></i>')
+            out.append(f"#### {chip} {q}↔{q+5} · {CH[lo]} ↔ {CH[hi]} — {len(by[q])}편\n")
+            out.append(f"| 글 | 갚는 꼴 — 짝이 어떻게 뒤집히나 | 빚 쓴 자리 · {CH[lo]} | 갚으러 간 자리 · {CH[hi]} |")
+            out.append("|:--|:--|:--|:--|")
+            for n, slug, title, emo in by[q]:
+                extra = [c for c in sorted(L.get(n, ()), key=ORDER.index) if c not in (lo, hi)]
+                head = f"**{n}** [{title}]({BASE}docs/essays/{slug})"
+                tail = []
+                if emo:
+                    tail.append(emo)
+                for q2 in pair_no(n)[1:]:
+                    tail.append(f"{q2}↔{q2+5} 도 꿴다")
+                if extra:
+                    tail.append("덤 " + " ".join(CH[c] for c in extra))
+                if n in clash:
+                    tail.append(f"⚠ 글은 {decl_html(n)} 라 적었다")
+                elif n in mute:
+                    tail.append("⚠ 글이 제 자리를 안 적었다")
+                if tail:
+                    head += '<br><span style="opacity:.6">' + " · ".join(tail) + "</span>"
+                out.append(f"| {head} | {TW.get(n) or '—'} | {_seat_one(n, lo)} | {_seat_one(n, hi)} |")
+            out.append("")
+        if rest:
+            out.append(f"#### 짝을 아직 못 이룬다 — {len(rest)}편\n")
+            out.append("| 글 | 깔린 자리 |")
+            out.append("|:--|:--|")
+            for n, slug, title, _ in rest:
+                out.append(f"| **{n}** [{title}]({BASE}docs/essays/{slug}) | {seat_html(n)} |")
+            out.append("")
+        return "\n".join(out)
+
+    def table_todo(items):
         if not items:
-            return f"_{empty}_\n"
-        out = [f"| 천 | 글 | 감정 | 층 | 짝 · 비틂 | {cols} |", "|:--:|:--|:--|:--:|:--|:--|"]
-        for n, slug, title, emo in items:
-            seats = L.get(n, ())
-            lay = layer_of(seats) if seats else "—"
-            par = pair_of(seats) if seats else "—"
-            # 짝과 비틂을 **한 칸**에 둔다 — 짝은 어느 둘이고 비틂은 그 둘이 어떻게 뒤집히나다.
-            #   둘을 갈라 두면 표가 넓어지기만 하고, 읽는 눈은 늘 둘을 같이 본다.
-            tw = TW.get(n)
-            if tw:
-                par += f"<br><i>{tw if len(tw) <= 64 else tw[:64].rstrip() + '…'}</i>"
-            out.append(f"| **{n}** | [{title}]({BASE}docs/essays/{slug}) | "
-                       f"{emo or '—'} | {lay} | {par} | {cell(n)} |")
+            return "_전부 받쳤다._\n"
+        out = ["| 글 | 글이 가리키는 자리 |", "|:--|:--|"]
+        for n, slug, title, _ in items:
+            out.append(f"| **{n}** [{title}]({BASE}docs/essays/{slug}) | "
+                       f"{decl_html(n) if n in D else '—'} |")
         return "\n".join(out) + "\n"
-
-    def done_cell(n):
-        s = seat_html(n)
-        if n in clash:
-            s += f' <b>⚠ 글은 {decl_html(n)} 라 적었다</b>'
-        elif n in mute:
-            s += ' <b>⚠ 글이 제 자리를 안 적었다</b>'
-        return s
-
-    def todo_cell(n):
-        return decl_html(n) + " <i>— 글만 가리킨다</i>" if n in D else "—"
 
     DONE = [r for r in rows if r[0] in L]
     TODO = [r for r in rows if r[0] not in L]
     # ⚠️ 수를 한글로 박지 마라 — 조각이 늘면 「열셋」이 거짓이 된다(2026-12-04 고침).
-    body = (f"#### 받쳤다 — {len(DONE)}편\n\n"
+    body = (f"### 받쳤다 — {len(DONE)}편\n\n"
+            "거울짝 다섯으로 묶었다. 구절을 누르면 그 대사로 간다 — "
             "<b>찬 점</b>은 원고가 가리키는 자리, <b>빈 점</b>은 글이 제 머리에 적은 자리다.\n\n"
-            f"{table(DONE, '깔린 자리', '아직 없다', done_cell)}\n"
-            f"#### 아직 못 받쳤다 — {len(TODO)}편\n\n"
+            f"{table_done(DONE)}\n"
+            f"### 아직 못 받쳤다 — {len(TODO)}편\n\n"
             "받칠 대사를 아직 못 찾은 것이다. 품질로 떨어진 글이 하나도 없다.\n\n"
-            f"{table(TODO, '찾는 중', '전부 받쳤다', todo_cell)}")
+            f"{table_todo(TODO)}")
     return OPEN + "\n\n" + figure(L, D, rows) + "\n" + head + "\n" + body + "\n" + CLOSE
 
 
