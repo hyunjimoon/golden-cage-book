@@ -12,6 +12,14 @@
 """
 import glob, os, re, sys, io, urllib.parse
 
+# 🔂 **낱말 울타리 — 두 말이 다른 것을 가리킨다(2026-12-20 자장 룰링).**
+#   **천** = 이 글이 **무엇이냐.** 고치 ➔ 실 ➔ 천, 세 걸음은 다 수로 잰다(990 ➔ 2074 ➔ 26).
+#            부록 이름·첫 그림·`patchwork_spine` 이 이 말을 쥔다. 규칙은 안 준다.
+#   **살** = 이 글이 **어떻게 붙느냐.** 허브 구멍 하나에 살 하나 · 양쪽에 걸려야 당겨진다 ·
+#            느슨한 살 하나가 진원을 깬다. 규칙은 전부 이쪽이다.
+#   🚫 서로의 자리를 넘지 마라 — 넘으면 한 글이 두 이름으로 세어지고, 그때부터 수가 갈린다.
+#      (12-20 에 비유 셋을 재어 바퀴를 골랐다. 고른 자취는 pair_of 머리에 있다.)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGET = os.path.join(ROOT, "appendices", "app3_craft_of_startup_novel.md")
 BASE = "https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file="
