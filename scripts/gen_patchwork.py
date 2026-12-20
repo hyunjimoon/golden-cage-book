@@ -90,13 +90,25 @@ def layer_of(seats):
 
 
 def pair_of(seats):
-    """거울짝 p↔p+5 에 떨어지나. 장 둘일 때만 묻는다 — 셋 이상이면 가로지르는 것이다."""
+    """걸이가 어느 날실에 박혔나. 베틀로 적는다(2026-12-20 자장 룰링).
+
+    날실은 열 장이고 **1부(1\u223c5)와 2부(6\u223c10)로 마주 선다.** 씨실(글 한 편)이
+    양쪽에 다 걸려야 천이 된다. 거울짝 p↔p+5 는 그중 **가장 짧게 왕복한 꼴**이지
+    천의 정의가 아니다 — 그걸 정의로 쓰던 것이 12-20 까지의 자였고, 그래서
+    3·5·7 에 걸려 이미 왕복한 글(65)이 「한쪽만 걸린 글」로 섰다.
+    """
     ns = _chap_ns(seats)
     if is_pair(seats):
         return "**%d↔%d**" % tuple(ns)
+    if is_cloth(seats):
+        a = " · ".join(str(n) for n in ns if n <= 5)
+        b = " · ".join(str(n) for n in ns if n > 5)
+        return "**1부 %s ↔ 2부 %s**" % (a, b)
     if len(seats) > len(ns):            # 에필로그가 섞였다 — 장이 아니라 자리다
         return "에필로그에 걸린다"
-    return "가로지른다" if len(ns) > 1 else "—"
+    if not ns:
+        return "—"
+    return ("1부에만" if ns[-1] <= 5 else "2부에만") + (" 여럿" if len(ns) > 1 else "")
 
 
 def _chap_ns(seats):
@@ -111,6 +123,15 @@ def is_pair(seats):
     return len(ns) == 2 and ns[1] - ns[0] == 5 and len(seats) == 2
 
 
+def is_cloth(seats):
+    """천인가 — **양쪽 날실에 다 걸렸나.** 1부(1\u223c5)에 하나, 2부(6\u223c10)에 하나.
+
+    is_pair 는 이 중 가장 짧은 왕복(p↔p+5)이고, 천의 **정의가 아니라 한 꼴**이다.
+    """
+    ns = _chap_ns(seats)
+    return any(n <= 5 for n in ns) and any(n > 5 for n in ns)
+
+
 def declared():
     """선언한 자리 = 천이 **제 머리에** 적은 장. 원고가 가리키는 곳과 다를 수 있고,
     그 어긋남이 곧 작업지시다 — laid() 와 짝이지 대체가 아니다.
@@ -122,7 +143,10 @@ def declared():
     for p in glob.glob(os.path.join(ROOT, "docs", "essays", "*.md")):
         nm = os.path.basename(p).split("_")[0]
         s = io.open(p, encoding="utf-8").read()
-        for m in re.finditer(r"\*\*(?:빚 쓴 자리|빚 갚으러 가는 자리)\s*→\s*(\d{1,2})장\*\*", s):
+        # 베틀 꼴(2026-12-20) — `**1부 걸이 → 1장**` · `**2부 걸이 → 6장**`.
+        #   빚 꼴과 **같은 뜻이라 같은 자리에서 읽는다.** 자를 꼴마다 하나씩 늘리면
+        #   글 머리를 고칠 때마다 선언이 조용히 0 이 된다(12-20 에 그 일을 두 번 겪었다).
+        for m in re.finditer(r"\*\*(?:빚 쓴 자리|빚 갚으러 가는 자리|[12]부 걸이)\s*→\s*(\d{1,2})장\*\*", s):
             c = CHAP[int(m.group(1)) - 1]
             out.setdefault(nm, set()).add(c)
         # 2026-12-20 — **옛 꼴도 읽는다.** 위 한 꼴만 읽던 자가 「선언 0」을 내서, 제 자리를
@@ -130,6 +154,13 @@ def declared():
         #   「아직 못 찾았다」로 보인 것이라, 거짓 0 이 아니라 **거짓 빈칸**이었다.
         #   꼴: `만나는 자리 — **1 거울 · 6 나비**` — 번호만 집는다(상징 이름은 은퇴한 것이 섞인다:
         #   「3 스테인굴레스」는 지금 「3 색유리」다. 이름으로 맞추면 그 줄이 조용히 떨어진다).
+        # `걸린 자리 — **3 · 5 · 7 · 10장**` — 여럿을 한 줄로 적은 꼴(가로지르는 글).
+        for ln in re.findall(r"걸린 자리 — \*\*(.+?)\*\*", s):
+            for d in re.findall(r"\d{1,2}", ln):
+                if 1 <= int(d) <= 10:
+                    out.setdefault(nm, set()).add(CHAP[int(d) - 1])
+            if "에필로그" in ln:      # 자리지 장이 아니다 — 짝 셈에선 빠지고 선언에는 선다
+                out.setdefault(nm, set()).add("ch10_epilogue")
         for ln in re.findall(r"만나는 자리 —(.+)", s):
             for d in re.findall(r"\*\*\s*(\d{1,2})\s", ln):
                 if 1 <= int(d) <= 10:
@@ -168,7 +199,10 @@ def twist():
     out = {}
     for p in glob.glob(os.path.join(ROOT, "docs", "essays", "*.md")):
         nm = os.path.basename(p).split("_")[0]
-        m = re.search(r"\*\*갚는 꼴\*\*\s*—\s*(.+)", io.open(p, encoding="utf-8").read())
+        # 🔂 두 꼴을 다 읽는다 — 12-20 까지 「갚는 꼴」만 읽어서 「비틂 한 글자」로 적은
+        #    글(65)의 비틂이 **빈칸으로 보였다**. 안 적은 것이 아니라 못 읽은 것이다.
+        m = re.search(r"\*\*(?:갚는 꼴|비틂 한 글자)\*\*\s*—\s*(.+)",
+                      io.open(p, encoding="utf-8").read())
         if m:
             out[nm] = re.sub(r"[*`]", "", m.group(1)).strip()
     return out
@@ -307,7 +341,7 @@ def build():
     pct = round(full / max(len(rows), 1) * 100)
     # 천(짝을 꿰는 글) = 짝에 떨어지고 비틂을 적은 글. 부록4 가 「천」이라 부르던 수다.
     woven = sum(1 for n, _, _, _ in rows
-                if n in L and is_pair(L[n]) and TW.get(n))
+                if n in L and is_cloth(L[n]) and TW.get(n))
     # 어긋남 셋 — 깔렸는데 글이 모름 · 글만 가리킴 · 서로 다른 장
     mute = sorted((k for k in L if k not in D), key=int)          # 돌아오는 길이 없다
     claim = sorted((k for k in D if k not in L), key=int)          # 아직 빈 주장이다
@@ -409,7 +443,7 @@ def sidebar():
     """
     (L, _), TW = laid(), twist()
     rows = [(n, slug, title) for n, slug, title, _ in patches() if n in L]
-    cheon = [r for r in rows if is_pair(L[r[0]]) and TW.get(r[0])]
+    cheon = [r for r in rows if is_cloth(L[r[0]]) and TW.get(r[0])]
     sil = [r for r in rows if r not in cheon]
 
     def block(rs):
