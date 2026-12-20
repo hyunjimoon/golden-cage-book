@@ -980,9 +980,10 @@
     const APPENDICES = [
       { group: '부록', items: [
         { href: 'glossary.html',           label: '이 책의 말 (용어)' },
-        { id: 'app3_craft_of_startup_novel', label: '한글같은 삶소설' },
-        { id: 'app1_romantic_trilogy',     label: '낭만의심장' },
-        { id: 'app4_cheon',               label: '천 — 짝을 꿰맨 글' }
+        { id: 'app3_craft_of_startup_novel', label: '한글같은 삶소설' }
+        // 2026-12-20 — 부록1(낭만의심장)·부록4(천)를 부록3 한 쪽으로 접었다(#99 합침).
+        //   법(부록3) 옆에 본(한 벌)과 장부(고치실천 모음)가 같이 서야 「어디를 봐야 하나」가 하나다.
+        //   옛 주소 `?file=app1_romantic_trilogy`·`?file=app4_cheon` 는 **안내 쪽이 받는다** — 안 지웠다.
       ] }
     ];
     APPENDICES.forEach(g => {
@@ -1031,7 +1032,7 @@
       { group: '한쪽만 걸린 글', items: [
         { id: 'docs/essays/65_wanting_rounds_down', label: '65 원함은 끝자리를 깎는다', pair: 'ch3_glass_cage' },
         { id: 'docs/essays/63_returning_hand', label: '63 돌아오는 손', pair: 'ch6_butterfly_nest' },
-        { id: 'docs/essays/56_loving_makes_flexible', label: '56 사랑해야 유연해진다', pair: 'ch9_raven_nest' }
+        { id: 'docs/essays/56_loving_makes_flexible', label: '56 사랑해야 유연해진다', pair: 'ch10_epilogue' }
       ] }
     ];
     /* ⟦천:끝⟧ */

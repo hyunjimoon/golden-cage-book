@@ -29,15 +29,21 @@ CH = {"ch1_mirror_cage": "1 거울", "ch2_telescope_cage": "2 망원경",
       "ch3_glass_cage": "3 색유리", "ch4_clock_cage": "4 시계",
       "ch5_mirror_nest": "5 101₂호", "ch6_butterfly_nest": "6 나비",
       "ch7_tulip_nest": "7 튤립구근", "ch8_mist_nest": "8 안개",
-      "ch9_raven_nest": "9 까마귀", "ch10_mirror_close": "10 101₃호"}
-ORDER = list(CH)
+      "ch9_raven_nest": "9 까마귀", "ch10_mirror_close": "10 101₃호",
+      # 2026-12-20 — 에필로그를 **자리**로 들인다. 부록4 는 세고 여기는 안 세어, 같은 것을
+      #   경계만 달리 센 두 자가 됐다(차이가 꼭 하나였다 — 글 56). 넓은 쪽으로 맞춘다.
+      #   ⚠️ 자리이지 **장이 아니다** — 아래 CHAP 과 pair_of 가 그 선을 지킨다.
+      "ch10_epilogue": "에필로그"}
+ORDER = list(CH)                 # 자리 열하나 (그리는 차례)
+CHAP = ORDER[:10]                # 장 열 (「n/10 장」을 세는 자리 · declared() 의 색인)
 # 사이드바 점과 **같은 색**이어야 한 색이 한 장을 가리킨다. reader.html 의 CH_COLORS 를 베낀다.
 #   ⚠️ 베낀 값이라 저쪽이 바뀌면 여기가 갈린다 — 색을 고칠 일이 생기면 두 곳을 같이 본다.
 DOT = {"ch1_mirror_cage": "#6A86FF", "ch6_butterfly_nest": "#6A86FF",
        "ch2_telescope_cage": "#A882E8", "ch7_tulip_nest": "#A882E8",
        "ch3_glass_cage": "#FF6F63", "ch8_mist_nest": "#FF6F63",
        "ch4_clock_cage": "#3FB45C", "ch9_raven_nest": "#3FB45C",
-       "ch5_mirror_nest": "#B9C2CE", "ch10_mirror_close": "#B9C2CE"}
+       "ch5_mirror_nest": "#B9C2CE", "ch10_mirror_close": "#B9C2CE",
+       "ch10_epilogue": "#B9C2CE"}   # 에필로그는 10장 색을 물려받는다 — 그 방의 꼬리다
 
 
 def _frag(txt, i):
@@ -76,9 +82,11 @@ def layer_of(seats):
 
 def pair_of(seats):
     """거울짝 p↔p+5 에 떨어지나. 장 둘일 때만 묻는다 — 셋 이상이면 가로지르는 것이다."""
-    ns = sorted(int(c[2:].split("_")[0]) for c in seats)
+    ns = sorted(int(c[2:].split("_")[0]) for c in seats if c in CHAP)
     if len(ns) == 2 and ns[1] - ns[0] == 5:
         return "✅ %d↔%d" % tuple(ns)
+    if len(seats) > len(ns):            # 에필로그가 섞였다 — 장이 아니라 자리다
+        return "✗ 에필로그에 걸린다"
     return "✗ 가로지른다" if len(ns) > 1 else "—"
 
 
@@ -94,7 +102,7 @@ def declared():
         nm = os.path.basename(p).split("_")[0]
         s = io.open(p, encoding="utf-8").read()
         for m in re.finditer(r"\*\*(?:빚 쓴 자리|빚 갚으러 가는 자리)\s*→\s*(\d{1,2})장\*\*", s):
-            c = ORDER[int(m.group(1)) - 1]
+            c = CHAP[int(m.group(1)) - 1]
             out.setdefault(nm, set()).add(c)
     return out
 
@@ -118,6 +126,22 @@ def _emo(path, k=2):
         return ""
     top = sorted(got.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
     return " · ".join(f"{n} {c}" for n, c in top)
+
+
+def twist():
+    """비틂 = 글이 제 머리에 적은 **「갚는 꼴」** 한 줄. 짝이 어떻게 뒤집히는지를 그 글이 진다.
+
+    2026-12-20 — 부록4 「천」이 쥐던 **단 하나의 고유 칸**이다. 나머지 칸은 이 표와 겹쳤다.
+      그래서 부록4 를 지우지 않고 이 칸만 들려 보냈다(🗂️ 합칠 땐 접는다).
+      🚫 이 칸으로 받침을 세지 마라 — 받침은 laid() 하나만 센다. 이건 **글의 선언**이다.
+    """
+    out = {}
+    for p in glob.glob(os.path.join(ROOT, "docs", "essays", "*.md")):
+        nm = os.path.basename(p).split("_")[0]
+        m = re.search(r"\*\*갚는 꼴\*\*\s*—\s*(.+)", io.open(p, encoding="utf-8").read())
+        if m:
+            out[nm] = re.sub(r"[*`]", "", m.group(1)).strip()
+    return out
 
 
 def patches():
@@ -183,8 +207,12 @@ def figure(L, D, rows):
     # ══ 척추 — 장마다 몇 조각이 닿았나, 어느 조각인가
     BY = AY + 36 + 4 * 52 + 52
     o.append(tx(LX, BY, "② 척추 열 장 — 어느 천이 어디를 받치나", 19, INK, bold=True))
-    thin = [c for c in ORDER if sum(1 for v in L.values() if c in v) <= 1]
-    o.append(tx(LX, BY + 23, f"열 장 전부 하나씩은 닿았고, {len(thin)}장이 아직 하나뿐이다.", 13.5, INK, op=.55))
+    # 2026-12-20 — CHAP(장 열)으로 센다. ORDER 가 열하나가 된 뒤로 여기서 세면 에필로그까지 먹는다.
+    thin = [c for c in CHAP if sum(1 for v in L.values() if c in v) <= 1]
+    # 2026-12-15 — 색과 수가 무엇인지 그림이 어디에도 안 적어 「숫자가 점수냐」는 물음이 왔다.
+    #   점 옆 수 = **글 번호**(docs/essays/NN_) · 점 색 = **거울짝**(1·6 · 2·7 · 3·8 · 4·9 · 5·10).
+    o.append(tx(LX, BY + 23, "점 옆 수 = 글 번호 · 점 색 = 거울짝(1·6 · 2·7 · 3·8 · 4·9 · 5·10). "
+                f"열 장 전부 하나씩은 닿았고, {len(thin)}장이 아직 하나뿐이다.", 13.5, INK, op=.55))
     for i, c in enumerate(ORDER):
         y = BY + 54 + i * 34
         got = sorted((n for n, v in L.items() if c in v), key=int)
@@ -242,11 +270,14 @@ def build():
        안 뒤집었다. 뒤집으면 「열셋 실패」로 읽히고, 그건 docs/README 가 버린 읽기다.
        순서는 한 줄이면 바뀐다 — `for seg in (DONE, TODO)` 를 뒤집으면 된다.
     """
-    (L, RD), D, rows = laid(), declared(), patches()
+    (L, RD), D, rows, TW = laid(), declared(), patches(), twist()
     full = sum(1 for n, _, _, _ in rows if n in L)
     seats = sum(len(v) for v in L.values())
-    thin = sum(1 for c in ORDER if sum(1 for v in L.values() if c in v) <= 1)
+    thin = sum(1 for c in CHAP if sum(1 for v in L.values() if c in v) <= 1)
     pct = round(full / max(len(rows), 1) * 100)
+    # 천(짝을 꿰는 글) = 짝이 ✅ 이고 비틂을 적은 글. 부록4 가 「천」이라 부르던 수다.
+    woven = sum(1 for n, _, _, _ in rows
+                if n in L and pair_of(L[n]).startswith("✅") and TW.get(n))
     # 어긋남 셋 — 깔렸는데 글이 모름 · 글만 가리킴 · 서로 다른 장
     mute = sorted((k for k in L if k not in D), key=int)          # 돌아오는 길이 없다
     claim = sorted((k for k in D if k not in L), key=int)          # 아직 빈 주장이다
@@ -257,7 +288,8 @@ def build():
            f'<div style="width:{100-pct}%;background:transparent"></div></div>')
     head = (f"**받친 것 {full} / {len(rows)} · 닿은 자리 {seats}.** "
             "이 표는 「좋은 글인가」를 안 묻는다 — **「이 책을 받치는가」만 묻는다.** "
-            f"열 장 전부에 하나씩은 닿았으나 **{thin}/10 장이 아직 한 편뿐이다.**\n"
+            f"열 장 전부에 하나씩은 닿았으나 **{thin}/10 장이 아직 한 편뿐이다.** "
+            f"그중 **{woven}편이 거울짝 양쪽에 걸려 그 짝의 비틂을 진다**(짝 칸의 ✅ 와 그 아래 줄).\n"
             + bar
             + f"\n⚠️ **원고가 가리키는 자리와 글이 선언한 자리가 어긋난다** — "
               f"깔렸는데 글이 제 자리를 모르는 것 **{len(mute)}편**({' · '.join(mute)}) · "
@@ -286,11 +318,16 @@ def build():
     def table(items, cols, empty, cell):
         if not items:
             return f"_{empty}_\n"
-        out = [f"| 천 | 글 | 감정 | 층 | 짝 | {cols} |", "|:--:|:--|:--|:--:|:--|:--|"]
+        out = [f"| 천 | 글 | 감정 | 층 | 짝 · 비틂 | {cols} |", "|:--:|:--|:--|:--:|:--|:--|"]
         for n, slug, title, emo in items:
             seats = L.get(n, ())
             lay = layer_of(seats) if seats else "—"
             par = pair_of(seats) if seats else "—"
+            # 짝과 비틂을 **한 칸**에 둔다 — 짝은 어느 둘이고 비틂은 그 둘이 어떻게 뒤집히나다.
+            #   둘을 갈라 두면 표가 넓어지기만 하고, 읽는 눈은 늘 둘을 같이 본다.
+            tw = TW.get(n)
+            if tw:
+                par += f"<br><i>{tw if len(tw) <= 64 else tw[:64].rstrip() + '…'}</i>"
             out.append(f"| **{n}** | [{title}]({BASE}docs/essays/{slug}) | "
                        f"{emo or '—'} | {lay} | {par} | {cell(n)} |")
         return "\n".join(out) + "\n"
@@ -318,6 +355,46 @@ def build():
     return OPEN + "\n\n" + figure(L, D, rows) + "\n" + head + "\n" + body + "\n" + CLOSE
 
 
+READER = os.path.join(ROOT, "interactive", "reader.html")
+S_OPEN, S_CLOSE = "/* ⟦천:시작⟧", "    /* ⟦천:끝⟧ */"
+
+
+def sidebar():
+    """읽는 면 옆기둥의 글 목록. 2026-12-20 에 `gen_cheon_appendix.py`(vault)에서 넘겨받았다.
+
+    왜 넘겨받나 — 그 자와 이 자가 **같은 것을 경계만 달리 세고 있었다**(#99 합침 걸음 4).
+      이제 받침을 세는 자는 하나다. 묶음 둘은 이 표의 **짝 칸**이 그대로 가른다 —
+      짝이 ✅ 이고 비틂을 적었으면 천, 아니면 한쪽. 수를 따로 세지 않는다.
+    🔒 울타리 안만 쓴다. 울타리가 없으면 안 쓰고 울기만 한다 — 되돌림이 공짜인 쪽이 기본값이다.
+    """
+    (L, _), TW = laid(), twist()
+    rows = [(n, slug, title) for n, slug, title, _ in patches() if n in L]
+    cheon = [r for r in rows if pair_of(L[r[0]]).startswith("✅") and TW.get(r[0])]
+    sil = [r for r in rows if r not in cheon]
+
+    def block(rs):
+        out = []
+        for n, slug, title in sorted(rs, key=lambda r: (ORDER.index(sorted(L[r[0]], key=ORDER.index)[0]), int(r[0]))):
+            c0 = sorted(L[n], key=ORDER.index)[0]
+            out.append(f"        {{ id: 'docs/essays/{slug}', label: '{n} {title}', pair: '{c0}' }}")
+        return ",\n".join(out)
+
+    blk = "\n".join(["    const ESSAYS = [",
+                     "      { group: '천 — 짝을 꿰는 글', items: [", block(cheon), "      ] },",
+                     "      { group: '한쪽만 걸린 글', items: [", block(sil), "      ] }",
+                     "    ];"])
+    h = io.open(READER, encoding="utf-8").read()
+    m = re.search(re.escape(S_OPEN) + r".*?\*/\n(.*?)\n" + re.escape(S_CLOSE), h, re.S)
+    if not m:
+        print("⚠️ 읽는 면에 ⟦천⟧ 울타리가 없다 — 옆기둥은 손 글이다. 안 쓴다")
+        return
+    if m.group(1) == blk:
+        print(f"✔️ 옆기둥 그대로 — 천 {len(cheon)} · 한쪽 {len(sil)}")
+        return
+    io.open(READER, "w", encoding="utf-8").write(h[:m.start(1)] + blk + h[m.end(1):])
+    print(f"🧵 옆기둥을 다시 적었다 — 천 {len(cheon)} · 한쪽 {len(sil)}")
+
+
 def main():
     s = io.open(TARGET, encoding="utf-8").read()
     # 울타리는 **글자 그대로** 찾는다(re.escape) — 표의 꼴(정규식)로 찾으면 안내문에 적은
@@ -332,6 +409,7 @@ def main():
         print("🧵 고치실천 모음을 다시 폈다")
     else:
         print("🧵 바뀐 것 없음")
+    sidebar()        # 울타리 둘을 한 손이 쓴다 — 한쪽만 늙는 일이 없게
 
 
 if __name__ == "__main__":
