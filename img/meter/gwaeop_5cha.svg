@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 600" width="1180" height="600" font-family="-apple-system,&quot;Apple SD Gothic Neo&quot;,&quot;Noto Sans KR&quot;,sans-serif">
+<rect width="1180" height="600" fill="#ffffff"/>
+<text x="44" y="54" font-size="23" font-weight="700" fill="#0a0a0a" text-anchor="start">5차 파랑 — 종이가 적어 준 칸을 지면에 박은 몫</text>
+<text x="44" y="80" font-size="12.5" font-weight="400" fill="#848484" text-anchor="start">잰 날 2026-12-20 · 자 = gen_gwaeop_rate.py --5차 (행마다 맨 끝 칸 하나만 읽는다)</text>
+<rect x="44" y="118" width="500" height="112" fill="#f9f9f9" stroke="#dddddd"/>
+<text x="64" y="146" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="start">보류를 분모 밖에 두면</text>
+<text x="64" y="196" font-size="36" font-weight="700" fill="#F82218" text-anchor="start">50 / 60</text>
+<text x="214" y="196" font-size="30" font-weight="700" fill="#F82218" text-anchor="start">83%</text>
+<text x="64" y="218" font-size="11.5" font-weight="400" fill="#848484" text-anchor="start">일부러 비운 자리를 뺀 수</text>
+<rect x="224" y="150" width="300" height="14" fill="#e6e6e6"/>
+<rect x="224" y="150" width="250" height="14" fill="#fa5952"/>
+<rect x="604" y="118" width="500" height="112" fill="#f9f9f9" stroke="#dddddd"/>
+<text x="624" y="146" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="start">보류를 분모에 도로 넣으면</text>
+<text x="624" y="196" font-size="36" font-weight="700" fill="#F82218" text-anchor="start">50 / 83</text>
+<text x="774" y="196" font-size="30" font-weight="700" fill="#F82218" text-anchor="start">60%</text>
+<text x="624" y="218" font-size="11.5" font-weight="400" fill="#848484" text-anchor="start">종이가 적어 준 칸 전부</text>
+<rect x="784" y="150" width="300" height="14" fill="#e6e6e6"/>
+<rect x="784" y="150" width="181" height="14" fill="#fa5952"/>
+<text x="590" y="266" font-size="12.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">⚠️ 두 수의 차 23점은 일이 아니라 분모를 내려 얻은 몫이다 — 둘 다 참이라 같이 적는다</text>
+<text x="44" y="316" font-size="14" font-weight="700" fill="#0a0a0a" text-anchor="start">손마다</text>
+<text x="44" y="352" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="start">🟢배경</text>
+<rect x="140" y="338" width="320" height="18" fill="#eeeeee"/>
+<rect x="140" y="338" width="234" height="18" fill="#479153"/>
+<text x="472" y="352" font-size="12.5" font-weight="700" fill="#0a0a0a" text-anchor="start">27/37  · 보류 7</text>
+<text x="44" y="380" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="start">🔴사건</text>
+<rect x="140" y="366" width="320" height="18" fill="#eeeeee"/>
+<rect x="140" y="366" width="320" height="18" fill="#fa6059"/>
+<text x="472" y="380" font-size="12.5" font-weight="700" fill="#0a0a0a" text-anchor="start">15/15  · 보류 14</text>
+<text x="44" y="408" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="start">🔵인물</text>
+<rect x="140" y="394" width="320" height="18" fill="#eeeeee"/>
+<rect x="140" y="394" width="320" height="18" fill="#4763fc"/>
+<text x="472" y="408" font-size="12.5" font-weight="700" fill="#0a0a0a" text-anchor="start">8/8  · 보류 1</text>
+<text x="44" y="436" font-size="13" font-weight="700" fill="#0a0a0a" text-anchor="start">🟡자장</text>
+<rect x="140" y="422" width="320" height="18" fill="#eeeeee"/>
+<text x="472" y="436" font-size="12.5" font-weight="700" fill="#848484" text-anchor="start">0/0  · 보류 1</text>
+<text x="620" y="316" font-size="14" font-weight="700" fill="#0a0a0a" text-anchor="start">어디에 몰렸나 — 칸 수(진한 칸이 닫힘)</text>
+<rect x="620" y="338" width="44" height="86" fill="#f0f0f0"/>
+<rect x="620" y="338" width="44" height="86" fill="#d8d8d8"/>
+<rect x="620" y="344" width="44" height="80" fill="#fa645d"/>
+<text x="642" y="442" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">6장</text>
+<text x="642" y="458" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">14/15</text>
+<rect x="672" y="338" width="44" height="86" fill="#f0f0f0"/>
+<rect x="672" y="349" width="44" height="75" fill="#d8d8d8"/>
+<rect x="672" y="372" width="44" height="52" fill="#fa645d"/>
+<text x="694" y="442" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">닻없음</text>
+<text x="694" y="458" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">9/13</text>
+<rect x="724" y="338" width="44" height="86" fill="#f0f0f0"/>
+<rect x="724" y="355" width="44" height="69" fill="#d8d8d8"/>
+<rect x="724" y="384" width="44" height="40" fill="#fa645d"/>
+<text x="746" y="442" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">9장</text>
+<text x="746" y="458" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">7/12</text>
+<rect x="776" y="338" width="44" height="86" fill="#f0f0f0"/>
+<rect x="776" y="384" width="44" height="40" fill="#d8d8d8"/>
+<rect x="776" y="384" width="44" height="40" fill="#fa645d"/>
+<text x="798" y="442" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">10장</text>
+<text x="798" y="458" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">7/7</text>
+<rect x="828" y="338" width="44" height="86" fill="#f0f0f0"/>
+<rect x="828" y="401" width="44" height="23" fill="#d8d8d8"/>
+<rect x="828" y="401" width="44" height="23" fill="#fa645d"/>
+<text x="850" y="442" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">2장</text>
+<text x="850" y="458" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">4/4</text>
+<rect x="880" y="338" width="44" height="86" fill="#f0f0f0"/>
+<rect x="880" y="401" width="44" height="23" fill="#d8d8d8"/>
+<rect x="880" y="401" width="44" height="23" fill="#fa645d"/>
+<text x="902" y="442" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">7장</text>
+<text x="902" y="458" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">4/4</text>
+<rect x="932" y="338" width="44" height="86" fill="#f0f0f0"/>
+<rect x="932" y="407" width="44" height="17" fill="#d8d8d8"/>
+<rect x="932" y="407" width="44" height="17" fill="#fa645d"/>
+<text x="954" y="442" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">3장</text>
+<text x="954" y="458" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">3/3</text>
+<rect x="984" y="338" width="44" height="86" fill="#f0f0f0"/>
+<rect x="984" y="413" width="44" height="11" fill="#d8d8d8"/>
+<rect x="984" y="413" width="44" height="11" fill="#fa645d"/>
+<text x="1006" y="442" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">8장</text>
+<text x="1006" y="458" font-size="11" font-weight="400" fill="#848484" text-anchor="middle">2/2</text>
+<line x1="44" y1="508" x2="1136" y2="508" stroke="#dddddd"/>
+<text x="44" y="534" font-size="12.5" font-weight="700" fill="#0a0a0a" text-anchor="start">수는 손으로 올리지 않는다 — 자를 돌려 센다. 보류는 분모 밖이라, 분모가 내려가면 일하지 않아도 %가 오른다.</text>
+<text x="44" y="556" font-size="12" font-weight="400" fill="#848484" text-anchor="start">그래서 두 수를 같이 적는다. 칸마다 증거(지면 주소·커밋)는 #198 정본 표에 있다.</text>
+</svg>
