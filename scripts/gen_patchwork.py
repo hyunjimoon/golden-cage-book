@@ -282,24 +282,47 @@ def figure(L, D, rows):
 
     # ══ 척추 — 장마다 몇 조각이 닿았나, 어느 조각인가
     BY = AY + 36 + 4 * 52 + 52
-    o.append(tx(LX, BY, "② 척추 열 장 — 어느 천이 어디를 받치나", 19, INK, bold=True))
-    # 2026-12-20 — CHAP(장 열)으로 센다. ORDER 가 열하나가 된 뒤로 여기서 세면 에필로그까지 먹는다.
-    thin = [c for c in CHAP if sum(1 for v in L.values() if c in v) <= 1]
-    # 2026-12-15 — 색과 수가 무엇인지 그림이 어디에도 안 적어 「숫자가 점수냐」는 물음이 왔다.
-    #   점 옆 수 = **글 번호**(docs/essays/NN_) · 점 색 = **거울짝**(1·6 · 2·7 · 3·8 · 4·9 · 5·10).
-    o.append(tx(LX, BY + 23, "점 옆 수 = 글 번호 · 점 색 = 거울짝(1·6 · 2·7 · 3·8 · 4·9 · 5·10). "
-                f"열 장 전부 하나씩은 닿았고, {len(thin)}장이 아직 하나뿐이다.", 13.5, INK, op=.55))
-    for i, c in enumerate(ORDER):
-        y = BY + 54 + i * 34
-        got = sorted((n for n, v in L.items() if c in v), key=int)
-        o.append(tx(LX, y + 5, CH[c], 16.5, DOT[c], bold=True))
-        for k, n in enumerate(got):
-            cx = 230 + k * 74
-            o.append(f'<circle cx="{cx}" cy="{y}" r="7" fill="{DOT[c]}"/>')
+    # 2026-12-20 — 옛 꼴은 **장마다 한 줄**이라 글 한 편이 제 짝의 두 줄에 **두 번** 찍혔다.
+    #   점 55 개 중 26 개가 같은 수의 복사였다(47%). 바퀴로 보면 까닭이 분명하다 —
+    #   글 한 편은 **살 하나**이고 허브를 지나 양끝에 닿는데, 장별로 세면 그 살이 **반으로 잘린다**.
+    #   그래서 짝마다 한 줄로 세고 글은 **한 번만** 찍는다. 줄은 같은 x 에서 시작해
+    #   길이가 곧 편수다(⚠️ 굵기로 값을 적지 않는다 — 공통 눈금 위 길이로만).
+    o.append(tx(LX, BY, "② 살 스물여섯 — 어느 글이 어느 짝을 잇나", 19, INK, bold=True))
+    counts = {c: sum(1 for v in L.values() if c in v) for c in ORDER}
+    o.append(tx(LX, BY + 23, "살 하나 = 글 한 편. 왼끝은 1부(갇힌 자리), 오른끝은 2부(마주 앉는 자리)이고 "
+                "가운데 허브 101 을 지난다. 점 옆 수 = 글 번호 · 줄 길이 = 그 짝을 받친 편수.",
+                13.5, INK, op=.55))
+    SX = 430
+    bands = []
+    for q in range(5):
+        lo, hi = ORDER[q], ORDER[q + 5]
+        bands.append((lo, hi, sorted((n for n, v in L.items() if lo in v and hi in v), key=int)))
+    bands.append((ORDER[10], None, sorted((n for n, v in L.items() if ORDER[10] in v), key=int)))
+    least = min(len(g) for _l, _h, g in bands[:5])
+    for q, (lo, hi, got) in enumerate(bands):
+        y = BY + 58 + q * 36
+        name = CH[lo] if hi is None else f"{CH[lo]} ↔ {CH[hi]}"
+        o.append(tx(LX, y + 5, name, 16.5, DOT[lo], bold=True))
+        for kk, n in enumerate(got):
+            cx = SX + kk * 74
+            o.append(f'<circle cx="{cx}" cy="{y}" r="7" fill="{DOT[lo]}"/>')
             o.append(tx(cx + 13, y + 5, n, 14.5, INK, op=.8))
-        if len(got) <= 1:
-            o.append(tx(316, y + 5, "한 편뿐", 13.5, HI, op=.75))
-    LY = BY + 54 + 10 * 34 + 24
+        o.append(tx(SX + 7 * 74 + 56, y + 5, f"{len(got)}편", 14, DOT[lo], op=.9))
+        if hi is not None and len(got) == least:
+            o.append(tx(SX + 7 * 74 + 122, y + 5, "가장 얇다", 13.5, HI, op=.8))
+    extra = []
+    for n in sorted(L, key=int):
+        ns = _chap_ns(L[n])
+        base = next((q for q in range(1, 6) if q in ns and q + 5 in ns), None)
+        if base is None:
+            continue
+        ext = [c for c in ORDER if c in L[n] and c not in (ORDER[base - 1], ORDER[base + 4])]
+        if ext:
+            extra.append(f"{n}→" + "·".join(CH[c] for c in ext))
+    LY = BY + 58 + 6 * 36 + 18
+    if extra:
+        o.append(tx(LX, LY, "짝 밖으로 더 닿은 자리 — " + " · ".join(extra), 13.5, DIM))
+        LY += 30
     todo = sorted((n for n, _s, _t, _e in rows if n not in L), key=int)
     o.append(tx(LX, LY, f"아직 자리를 못 찾은 {len(todo)}편 — 품질로 떨어진 것은 하나도 없다",
                 14.5, DIM))
@@ -362,10 +385,14 @@ def build():
            'margin:.5rem 0 1rem;border:1px solid currentColor">'
            f'<div style="width:{pct}%;background:currentColor;opacity:.75"></div>'
            f'<div style="width:{100-pct}%;background:transparent"></div></div>')
+    # 🐀 수가 0 일 때 문장이 뜻을 뒤집는다 — 「0/10 장이 아직 한 편뿐이다」는 없다는
+    #   말인데 「0번 장이 그렇다」로 읽힌다. 0 은 딴 문장으로 적는다.
+    thin_s = ("열 장 전부에 하나씩은 닿았고 **한 편뿐인 장은 없다.** " if thin == 0
+              else f"열 장 전부에 하나씩은 닿았으나 **{thin}/10 장이 아직 한 편뿐이다.** ")
     head = (f"**받친 것 {full} / {len(rows)} · 닿은 자리 {seats}.** "
             "이 표는 「좋은 글인가」를 안 묻는다 — **「이 책을 받치는가」만 묻는다.** "
-            f"열 장 전부에 하나씩은 닿았으나 **{thin}/10 장이 아직 한 편뿐이다.** "
-            f"그중 **{woven}편이 거울짝 양쪽에 걸려 그 짝의 비틂을 진다**(짝 칸이 굵은 줄과 그 아래 한 줄).\n"
+            + thin_s
+            + f"그중 **{woven}편이 거울짝 양쪽에 걸려 그 짝의 비틂을 진다**(짝 칸이 굵은 줄과 그 아래 한 줄).\n"
             + bar
             + f"\n⚠️ **원고가 가리키는 자리와 글이 선언한 자리가 어긋난다** — "
               f"깔렸는데 글이 제 자리를 모르는 것 **{len(mute)}편**({' · '.join(mute)}) · "
