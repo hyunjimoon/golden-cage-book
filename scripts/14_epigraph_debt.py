@@ -127,6 +127,16 @@ def split(path):
     return "\n".join(x for x in best if x), "\n".join(L[bi:])
 
 
+# 🚨 2026-12-22 — **강조 표식이 거짓 0 을 짓고 있었다.** 9장 249줄
+#    *「뒤집고 나니 입이 **써요.**」* 는 미각을 분명히 갚는데, 원문이
+#    `입이 **써요.**` 라 「입이 」와 「써」 사이에 별 둘이 끼어 패턴
+#    `입이\s?(?:쓰|써)` 가 안 물었다. 9장 미각이 **빚으로 떴다** — 원고는
+#    멀쩡한데 자가 못 본 것이다. 세는 면에서 `*`·`_`·`` ` `` 를 걷는다.
+#    🚫 글자수(밀도 분모)에는 안 쓴다 — 거기선 원문 길이가 맞다.
+def plain(s):
+    return re.sub(r"[*_`]", "", s)
+
+
 def pick(d, ch):
     c = sorted(glob.glob(os.path.join(d, f"ch{ch}_*.md")))
     if ch == "10":
@@ -143,10 +153,11 @@ def measure(srcdir=None):
         if not p:
             continue
         epi, body = split(p)
+        pe, pb = plain(epi), plain(body)
         cells = {}
         for name, seeds in SENSE:
-            e = sum(epi.count(s) for s in seeds)
-            b = len(re.findall(BODY_PAT[name], body))
+            e = sum(pe.count(s) for s in seeds)
+            b = len(re.findall(BODY_PAT[name], pb))
             cells[name] = (e, b)
         # 빚 = 제사가 열었는데(e>0) 본문이 한 번도 안 쓴(b==0) 칸
         out[ch] = {"cells": cells, "epi": len(epi), "body": len(body),
