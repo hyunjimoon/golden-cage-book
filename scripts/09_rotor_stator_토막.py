@@ -29,10 +29,10 @@ for ch, nm in R.CHS:
         if hit: rows.append((cur, "·".join(hit), i, ln))
     print(f"\n### {nm}  — 자가 집은 대사 {len(rows)} 줄")
     for who, k, i, ln in rows:
-        body = re.sub(r"^\*\*[^*]{1,14}:\*\*\s*", "", ln).strip()
+        body = re.sub(r"^\*{0,2}[^*:]{1,14}:\*{0,2}\s*", "", ln).strip()   # 별표가 있든 없든 — 2026-12-22
         print(f"  [{k}] {who} (:{i})  {body[:110]}")
 
 # 🚨 2026-12-05 실측 — 5장·10장이 **0 줄**이다. 씨앗 탓이 아니다:
 #    그 두 장에는 `**이름:**` 꼴 대사가 **한 줄도 없다**(서술과 표제로만 쓰인 장).
 #    0 을 보면 씨앗을 고치기 전에 **입이 있는지** 먼저 본다 — 아래 한 줄이 그 검문이다.
-#      grep -cE '^\*\*[^*:]{1,14}:\*\*' chapters/ch5_mirror_nest.md
+#      grep -cE '^\*{0,2}[^*:]{1,14}:\*{0,2} ' chapters/ch5_mirror_nest.md
