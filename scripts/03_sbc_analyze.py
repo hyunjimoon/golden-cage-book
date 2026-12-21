@@ -234,7 +234,7 @@ def analyze_retro(client, target: int, chapter_name: str) -> dict:
 
 
 # ── 대사 추출 ─────────────────────────────────────────────────────────────
-SPEAKER_MARK = re.compile(r"^\*\*(다|세|세다|사용자|황|뒤마|일연|우나무노):\*\*")
+SPEAKER_MARK = re.compile(r"^\*{0,2}(다|세|세다|사용자|황|뒤마|일연|우나무노):\*{0,2}\s")
 
 
 def extract_dialogue(text: str) -> str:
