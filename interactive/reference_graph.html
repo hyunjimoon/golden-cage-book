@@ -347,11 +347,21 @@ const LOUD=c=>c.replace(/,\s*(\.[0-9]+)\)/,(m,a)=>","+Math.min(.95,parseFloat(a)
 const TOP=16;
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1, view={x:0,y:0,k:1}, N=[], E=[], byId={}, EDGEOF={}, hot=null, hotE=null, sel=null, on={}, q="";
+/* 접힌 📜 를 **그 장에서만** 들춘다 — 가리킨 점이나 고른 점이 같은 장일 때.
+   손가락이 장 줄 위에 있을 때 그 장이 읽은 책이 뜨고, 떼면 다시 접힌다. */
+const peek=n=>{const t=sel||hot; return !!(t&&t.chap&&n.chap===t.chap);};
 let COLX={}, CW=40, LINK={};
 // 👥 인물 띠 — 그린 자리를 적어 두고 짚는다. 띠는 점이 아니라 **구간**이라 N 에 안 산다.
 let BANDBOX=[], hotB=null, selB=null;
 const bandY=b=>TOP+(H-TOP-20)*b.y;
 BAND.forEach(b=>on[b.k]=true); on.root=true;
+/* 📜 간접경험 스물한 점은 **기본에서 접는다**(2026-12-22 자장 룰링).
+   왜 — 이 층은 서로 안 엮인다. 스물한 점이 전부 「그 장이 부르는 책」이라 장 옆에
+   매달린 잎이고, 선이 하나 이하인 점 스물여섯 중 대부분이 여기 있다. 펴 두면
+   뼈대(장 열 ↔ 사례·일화·지식)가 잎에 묻힌다.
+   ⚠️ 지우는 것이 아니다 — 범례 단추로 펴지고, 장을 가리키면 **그 장 것만** 펴진다.
+      아래 vis 의 둘째 줄이 그 문이다. */
+on.second_hand=false;
 
 /* 무게 — 생각원소 하나가 겪은 일 몇 편을 무나. 반지름 = 4·√n 이라 **넓이가 곧 편수**다.
    전에는 전부 3.4px 였다. 8편과 1편이 같은 크기면 그림이 답을 숨긴다. */
@@ -391,7 +401,8 @@ function layout(){
   document.getElementById('stat').textContent=`${N.length} 점 · ${E.length} 선`;
 }
 /* moltOK 는 두 번째 <script> 블록에 산다 — 이 블록이 먼저 그릴 때는 아직 없다. */
-const vis=n=>on[n.layer]&&(typeof moltOK!=="function"||moltOK(n))
+const vis=n=>(on[n.layer]||(n.layer==="second_hand"&&peek(n)))
+             &&(typeof moltOK!=="function"||moltOK(n))
             &&(!q||n.label.toLowerCase().includes(q)||n.id.toLowerCase().includes(q));
 const T=n=>({x:(n.x+view.x)*view.k, y:(n.y+view.y)*view.k});
 /* 글자 배율 — 자리와 같은 비로 줄고 커진다. 1.7 에서 멈춰 크게 당겨도 안 터지게 한다. */
@@ -906,7 +917,9 @@ addEventListener('keydown',e=>{ if(e.key==="Escape") closeCard(); });
 
 // ── 조종대 한 줄 ──────────────────────────────────────────────────────────
 document.getElementById('chips').innerHTML=BAND.filter(b=>b.k!=="chapter").map(b=>
- `<button class="chip" data-k="${b.k}" aria-pressed="true" title="${b.sub}"
+ /* ⚠️ 눌림 상태를 박아 두면 안 된다 — 📜 를 기본에서 접은 뒤에도 단추만 켜진 척했다.
+      `on` 에서 읽는다. 단추가 판과 어긋나면 읽는 이가 안 보이는 층을 보인다고 믿는다. */
+ `<button class="chip" data-k="${b.k}" aria-pressed="${!!on[b.k]}" title="${b.sub}"
    ><i style="background:var(${b.c})"></i>${b.nm}<b>${DATA.nodes.filter(n=>n.layer===b.k).length}</b></button>`).join('');
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
   on[b.dataset.k]=!on[b.dataset.k];b.setAttribute('aria-pressed',on[b.dataset.k]);draw();});
