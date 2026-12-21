@@ -547,7 +547,11 @@ def _name_probes(fm, nid):
        ⑶ 원제 ⑷ 번역 제목 을 다 넣는다. 두 글자 이하는 버린다 — 아무 데나 걸린다."""
     out = []
     out += [t for t in re.split(r"\s+", fm.get("author_ko", "")) if t]
-    out += [t for t in re.split(r"[_\s]+", nid.replace("📜", "")) if re.search(r"[가-힣]", t)]
+    # ⚠️ 2026-12-22 — 여기가 **한글 토막만** 줍고 있었다. 노드 이름이 전부 라틴인
+    #   📜repenning_sterman_… 은 찾아볼 이름이 0개가 되어 「안 부른다」로 섰는데,
+    #   9장이 `Repenning`·`Sterman` 을 제 이름으로 부르고 있었다. **원고가 아니라
+    #   씨앗이 틀린 0** 이다. 라틴 토막도 줍는다 — 네 글자 아래는 아래 문턱이 거른다.
+    out += [t for t in re.split(r"[_\s]+", nid.replace("📜", "")) if t]
     for k in ("work", "work_ko", "title_ko"):
         v = fm.get(k, "")
         if v: out.append(re.sub(r"^\d{3}\s*", "", v).strip())
@@ -567,7 +571,8 @@ for _n in nodes:
     try: _fm = parse_fm(os.path.join(GODS_DIR, _n["id"] + ".md")) or {}
     except Exception: _fm = {}
     _ps = _name_probes(_fm, _n["id"])
-    _hit = [p for p in _ps if p in _page]
+    # 원고는 성을 대문자로 적고 노드 이름은 소문자라 **둘 다 내려서** 견준다.
+    _hit = [p for p in _ps if p.lower() in _page.lower()]
     _n["named"] = bool(_hit)
     if not _hit: _mute.append((_n["id"], _ps))
 print("   📏 원고가 이름을 부르나 — 📜 %d 중 **안 부르는 것 %d**"
@@ -1017,6 +1022,101 @@ print("   ⛺️ 가차없이 깎았다 — 점 %d → %d · 선 %d → %d"
       % (_n0, len(nodes), _e0, len(edges)))
 print("      🎞️ 일화 %d(자리) · 🍇 생각원소 %d(덮개) · 📜 신의전언 %d(장 덮개) · 🪞 상징 %d(장 덮개)"
       % (len(_keep_ep), len(_keep_el), len(_keep_god), len(_keep_sym)))
+
+# ── 🎞️ 일화 자리는 **지면이 단 꼬리표**가 정한다 (2026-12-22) ───────────────
+#   지금까지 자리는 일화 파일의 `투향장` 신고에서 왔다. 그건 **말뭉치의 주장**이고,
+#   지면이 그 장면을 실제로 싣는지와 별개다. 그래서 9장에서 「곁— 청하지 않은 손」을
+#   걷어냈는데 그것이 지던 ep27 이 **9장 점으로 그대로 서 있었다.** 지운 것이 그래프에
+#   반영 안 되는 길이 바로 이것이다.
+#   ⚠️ 「파일에 있다」 ≠ 「독자가 본다」. 본체는 지면이고 `투향장` 은 프록시다.
+#   ⚠️ 제목·글귀로는 못 잰다 — 일화는 이름으로 안 불리고 장면으로 풀린다. 믿을 것은
+#      저자가 제 손으로 단 `<!--일화:NN-->` 뿐이다.
+_pagetag = {}
+for _fn, _tx in _pages.items():
+    _m = re.match(r"(\d+)\D", _fn)
+    if not _m: continue
+    _pagetag[int(_m.group(1))] = {t.lstrip("0") for t in re.findall(r"<!--일화:([0-9a-z_]+)-->", _tx)}
+_drop = set()
+for _x in nodes:
+    if _x["layer"] != "first_hand": continue
+    _e = re.sub(r"^ep", "", _x.get("ep", "")).split("_")[0].lstrip("0")
+    if _e and _e not in _pagetag.get(_x.get("chap"), set()):
+        _drop.add(_x["id"])
+        print("      ✂️ ep%s — 그래프는 %s장이라는데 그 장 지면에 꼬리표가 없다" % (_e, _x.get("chap")))
+if _drop:
+    nodes = [n for n in nodes if n["id"] not in _drop]
+    edges = [e for e in edges if e["s"] not in _drop and e["t"] not in _drop]
+    print("      🎞️ 지면이 안 단 일화 %d개를 내렸다 — 점 %d · 선 %d" % (len(_drop), len(nodes), len(edges)))
+
+# ── 🧬 동형 검문 — 세 층을 **제 장**에 맞댄다 (2026-12-22) — 깎은 뒤에 센다 ──────────────────
+#   「원고와 그래프가 동형이어야 한다」는 자장의 제약을 수로 건다. 지금까지 📜 한 층만,
+#   그것도 **책 전체**를 모집단으로 셌다. 사례·지식 쉰네 점은 아무도 안 셌다.
+#   여기서는 더 센 자를 쓴다 — 점이 든 `chap` **그 장 한 파일**이 그 이름을 부르나.
+#   ⚠️ 🎞️ 일화 층은 **이 자로 못 잰다.** 일화는 제목으로 불리지 않고 장면으로 풀어 쓰인다
+#      (「네 싸움을 골라라」는 원고에 안 나오고 그 장면이 나온다). 자리 맞음은 다른 자가
+#      이미 센다 — 「🪑 일화 자리 — 제 입으로 신고 · 이웃 투표」. 여기서 0 을 보고
+#      일화를 지우면 **자가 틀려서 원고를 깎는** 꼴이 된다.
+_ISO = {}
+for _L in ("example", "knowledge"):
+    _bad = []
+    _ns  = [x for x in nodes if x["layer"] == _L]
+    for _x in _ns:
+        _lab = re.sub(r"^[^\w가-힣]+", "", _x.get("label", "")).strip()
+        _pr  = [_lab] + [t for t in re.split(r"[\s·]+", _lab) if len(t) >= 2]
+        if _x.get("co"): _pr.append(_x["co"])
+        # ⚠️ `_pages` 열쇠는 장 번호가 아니라 **파일 이름**이다. 번호로 물으면 늘 빈
+        #   글이 와서 **전부 「안 부른다」**가 된다 — 거짓 0 이 스물이 나온다.
+        _tgt = next((v for k, v in _pages.items()
+                     if re.match(r"%d\D" % _x.get("chap", 0), k)), "") if _x.get("chap") else ""
+        if not any(q and q.lower() in _tgt.lower() for q in _pr):
+            _bad.append((_x.get("chap"), _lab, _pr))
+    _ISO[_L] = (len(_ns) - len(_bad), len(_ns))
+    for _c, _lab, _pr in _bad:
+        print("      🚨 %s장이 안 부르는 %s 점 — %s  찾아본 이름 %s" % (_c, _L, _lab, _pr))
+_ISO["second_hand"] = (sum(1 for n in nodes if n["layer"] == "second_hand" and n.get("named")),
+                       sum(1 for n in nodes if n["layer"] == "second_hand"))
+print("   🧬 동형 — " + " · ".join("%s %d/%d" % (k, v[0], v[1]) for k, v in _ISO.items())
+      + "   (🎞️ 일화는 제목으로 안 불린다 — 자리 자가 따로 센다)")
+# 🔒 **강한 제약**(자장 2026-12-22) — 셋 중 하나라도 제 장에서 안 불리면 그래프를 안 쓴다.
+#   그래프는 원고의 그림자여야 한다. 원고에 없는 점이 서면 읽는 이가 **책에 있는 줄 안다.**
+#   막히면 할 일은 둘 중 하나다 — 그 장이 그 이름을 부르게 쓰거나, 점을 내리거나.
+#   ⚠️ 0 을 보면 **씨앗부터 읽어라.** 오늘 스물 중 넷이 자가 라틴 성을 안 주워 생긴
+#      거짓 0 이었고, 스물 전부가 열쇠를 번호로 물어 생긴 거짓 0 이었다.
+if any(h < t for h, t in _ISO.values()):
+    raise SystemExit("🚨 동형 불통과 — 원고가 안 부르는 점이 그래프에 섰다. 위 🚨 줄을 보라")
+
+# ── 🧬 되돌아보는 자 — 지면 ➔ 그래프 (2026-12-22) ──────────────────────────
+#   위 검문은 **한 방향**만 본다. 점이 원고에 불리나. 그래서 **지면이 새로 진 것이
+#   점으로 안 섰을 때** 아무도 안 운다. 실제로 그랬다 — 10장 §3-A 에 날짜 붙은 경험
+#   여덟이 들어왔는데 그래프는 그중 둘만 글로 쥐고 있었고(ep72·ep15, 둘 다 `투향장` 이
+#   비어 그래프에서 떨어진다), 나머지 다섯은 말뭉치에 **글 자체가 없다**.
+#   ⚠️ **막지 않고 센다.** 지면이 앞서 나가는 것은 결함이 아니라 순서다 — 말뭉치가
+#      따라오면 된다. 막으면 원고가 못 나간다. 자는 「조용히 지나가지 않게」가 전부다.
+#   ⚠️ 마디(2025-12-13)까지만 센다. 2026 년 날짜는 **겪은 일이 아니라 고친 날**이라
+#      넣으면 스물셋이 울고, 그 소리에 묻혀 진짜 다섯이 안 보인다(실측).
+_DATE = re.compile(r"20[0-9]{2}[.\-][01][0-9](?:[.\-][0-3][0-9])?")
+try:
+    _epc = "".join(open(os.path.join(EPISODES_DIR, _f), encoding="utf-8").read()
+                   for _f in os.listdir(EPISODES_DIR) if _f.endswith(".md"))
+except Exception:
+    _epc = ""
+_known = {_d.replace(".", "-") for _d in _DATE.findall(_epc)}
+_onpage = {}
+for _fn, _tx in _pages.items():
+    _m = re.match(r"(\d+)\D", _fn)
+    if not _m: continue
+    for _l in _tx.split("\n"):
+        if _l.lstrip().startswith(">") or "🙋‍♀️" in _l or "<!--" in _l: continue
+        for _d in _DATE.findall(_l):
+            _c = _d.replace(".", "-")
+            if _c <= "2025-12-31": _onpage.setdefault(_c, set()).add(int(_m.group(1)))
+_gap = sorted(_d for _d in _onpage if _d not in _known)
+print("   🧬 되돌아보는 자 — 지면이 진 경험 날짜 %d · 말뭉치가 아는 것 %d · **모르는 것 %d**"
+      % (len(_onpage), len(_onpage) - len(_gap), len(_gap)))
+for _d in _gap:
+    print("      🚨 %s  %s장 — 지면엔 있고 기억 말뭉치엔 글이 없다" % (_d, sorted(_onpage[_d])))
+
+
 # ── 🪞 상징 층을 장 줄로 접는다 (2026-12-07) ────────────────────────────────
 #  왜 — 아홉 중 **일곱이 제 장 라벨을 한 번 더 말했다**(🪞거울↔「1 거울」·🌫️안개↔「8 안개」).
 #  겹말인 줄 이미 알고 렌더러가 11-27 에 이름만 숨기는 예외를 달아 뒀다 — 예외로 가리는
