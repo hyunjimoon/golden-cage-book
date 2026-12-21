@@ -46,7 +46,7 @@ COIL_NOTE = {
 
 POLES = [  # 그리는 순서 = 위에서 아래
     ("🦋", "사용자",  "desirability",  "#0026FB"),
-    ("🧅", "기술자",  "feasibility",   "#491786"),
+    ("🧅", "기술자",  "feasibility",   "#6D23C7"),
     ("🌫️", "투자자",  "viability",     "#C8102E"),
     ("🐦‍⬛", "협력자", "metric",        "#006610"),
 ]
