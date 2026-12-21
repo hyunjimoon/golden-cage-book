@@ -12,6 +12,7 @@
   </defs>
   <rect x="0" y="0" width="7" height="440" fill="#491786"/>
   <rect x="0" y="0" width="7" height="440" fill="#491786"/>
+  <rect x="0" y="0" width="7" height="440" fill="#491786"/>
   <path d="M 108 148 L 186 106 L 198 126 L 120 168 Z" stroke-width="1.8" stroke="#491786" fill="none"/>
   <line x1="105" y1="142" x2="117" y2="163" stroke-width="3" stroke="#491786" fill="none"/>
   <line x1="190" y1="112" x2="202" y2="132" stroke-width="1.4" stroke="#491786" fill="none"/>
@@ -29,6 +30,7 @@
   <line x1="544" y1="149" x2="524" y2="167" stroke="#6a6355" stroke-width="1.4"/>
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <g transform="translate(-2,14)">
     <circle cx="520" cy="286" r="13" fill="none" stroke="#491786" stroke-width="1.2" transform="translate(-2,14)"/>
     <path d="M 506 291 C 468 300, 444 306, 434 314" fill="none" stroke="#6a6355" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#agy)" transform="translate(-2,14)"/>
@@ -38,7 +40,7 @@
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <!-- 글자층 — gen_panel_text.py 가 짓는다. 손으로 고치지 마라 -->
   <text x="480" y="40" font-size="20" fill="#491786" text-anchor="middle" font-weight="700">2 망원경새장— 상상해</text>
-  <text x="480" y="62" font-size="14" fill="#6a6355" text-anchor="middle">믿음 · 표범 × 필름·소재 산업</text>
+  <text x="480" y="62" font-size="14" fill="#6a6355" text-anchor="middle">믿음 · 표범 × 코닥</text>
   <text x="480" y="84" font-size="14" fill="#6a6355" text-anchor="middle">← 1장 · "잘 보는 눈은, 움직이지 않을 이유도 잘 본다"</text>
   <text x="155" y="252" font-size="17" fill="#491786" text-anchor="middle" font-weight="700">망원경</text>
   <text x="155" y="282" font-size="14" fill="#2b2620" text-anchor="middle">당겨 보여주되,</text>
