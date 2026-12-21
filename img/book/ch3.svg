@@ -12,6 +12,8 @@
   </defs>
   <rect x="0" y="0" width="7" height="440" fill="#DF1F16"/>
   <rect x="0" y="0" width="7" height="440" fill="#DF1F16"/>
+  <rect x="0" y="0" width="7" height="440" fill="#DF1F16"/>
+  <rect x="0" y="0" width="7" height="440" fill="#DF1F16"/>
   <path d="M 112 200 L 112 128 Q 155 92 198 128 L 198 200 Z" fill="#DF1F16" fill-opacity="0.06" stroke="#DF1F16" stroke-width="1.4"/>
   <line x1="155" y1="96" x2="155" y2="200" stroke="#DF1F16" stroke-width="1.4"/>
   <line x1="112" y1="140" x2="198" y2="140" stroke="#DF1F16" stroke-width="1.4"/>
@@ -22,6 +24,8 @@
   <circle cx="520" cy="100" r="4" fill="none" stroke="#6a6355" stroke-width="1.4"/>
   <circle cx="520" cy="156" r="4" fill="#DF1F16"/>
   <line x1="612" y1="205" x2="612" y2="196" stroke="#DF1F16" stroke-width="1" marker-start="url(#ag)"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <g transform="translate(-2,-2)">

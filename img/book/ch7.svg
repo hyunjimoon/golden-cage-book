@@ -13,6 +13,10 @@
   <rect x="953" y="0" width="7" height="440" fill="#491786"/>
   <rect x="953" y="0" width="7" height="440" fill="#491786"/>
   <rect x="953" y="0" width="7" height="440" fill="#491786"/>
+  <rect x="953" y="0" width="7" height="440" fill="#491786"/>
+  <rect x="953" y="0" width="7" height="440" fill="#491786"/>
+  <rect x="953" y="0" width="7" height="440" fill="#491786"/>
+  <rect x="953" y="0" width="7" height="440" fill="#491786"/>
   <path d="M 108 176 C 118 196, 192 196, 202 176" stroke="#491786" fill="none" stroke-width="1.6"/>
   <path d="M 108 176 C 104 168, 108 162, 114 164" stroke-width="1.2" stroke="#491786" fill="none"/>
   <path d="M 202 176 C 206 168, 202 162, 196 164" stroke-width="1.2" stroke="#491786" fill="none"/>
@@ -32,6 +36,10 @@
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
+  <rect x="40" y="226" width="230" height="162" fill="#FBF8F0"/>
   <g transform="translate(2,-2)">
     <circle cx="516" cy="302" r="12" fill="none" stroke="#491786" stroke-width="1.2" transform="translate(2,-2)"/>
     <path d="M 503 306 C 466 312, 442 316, 432 322" fill="none" stroke="#6a6355" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#agy)" transform="translate(2,-2)"/>
@@ -48,7 +56,7 @@
   <text x="155" y="304" font-size="14" fill="#2b2620" text-anchor="middle">Rosa의 손바닥으로</text>
   <text x="155" y="346" font-size="15" fill="#491786" text-anchor="middle" font-style="italic">"확신은 흙에</text>
   <text x="155" y="368" font-size="15" fill="#491786" text-anchor="middle" font-style="italic">닿아 있는가?"</text>
-  <text x="516" y="280" font-size="14" fill="#2b2620" text-anchor="middle">분간할 수 있는 것보다 잘게 새기면, 눈금은 있는데 그 아래가 비어 있다</text>
+  <text x="516" y="280" font-size="14" fill="#2b2620" text-anchor="middle">눈금은 있는데 그 아래가 비어 있다</text>
   <text x="424" y="352" font-size="14" fill="#6a6355" text-anchor="middle" font-weight="700">한 점에 건다</text>
   <text x="616" y="352" font-size="14" fill="#491786" text-anchor="middle" font-weight="700">세 자리에 나눠 건다</text>
   <text x="800" y="182" font-size="15" fill="#491786" text-anchor="middle" font-weight="700">같은 렌즈, 세 손</text>
