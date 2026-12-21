@@ -420,8 +420,12 @@ def build():
             #   🚫 줄번호로 걸지 않는다 — 원고가 한 줄만 움직여도 썩는다(이 파일 _frag 의 규율).
             #   `?q=구절` 은 reader 의 jumpToQuery 가 받아 **구절을 찾아 뛰고** 해시를 그 줄로 다시 쓴다.
             #   못 찾으면 장 맨 위에 선다 — 깨지지 않는다. 해설 마커가 쓰는 길과 같다.
-            return (f'{dot} <a href="{BASE}{c}&q={urllib.parse.quote(q)}#L{ln}">'
-                    f'<code>{q}</code> <sub>L{ln}</sub></a>')
+            # 🎨 2026-12-21 — 링크도 **짝 색**을 입는다. 점만 색이고 글자는 전부 한 색이라,
+            #   한 줄에 선 두 자리가 어느 짝인지 **점을 다시 봐야** 알았다. DOT 가 정본이고
+            #   거울짝 둘이 같은 값을 쓴다(DOT[1장] == DOT[6장]) — 그래서 짝 색이 곧 장 색이다.
+            #   🚫 본문 산문 링크는 그대로 `--link` teal — 「누를 수 있다」만 말하는 자리다.
+            return (f'{dot} <a href="{BASE}{c}&q={urllib.parse.quote(q)}#L{ln}" '
+                    f'style="color:{DOT[c]}"><code>{q}</code> <sub>L{ln}</sub></a>')
 
     def decl_html(n):
         """선언은 **빈 점**으로 그린다 — 찬 점(깔림)과 눈으로 갈려야 한 표에 같이 설 수 있다."""
@@ -466,7 +470,8 @@ def build():
             out.append("|:--|:--|:--|:--|")
             for n, slug, title, emo in by[q]:
                 extra = [c for c in sorted(L.get(n, ()), key=ORDER.index) if c not in (lo, hi)]
-                head = f"**{n}** [{title}]({BASE}docs/essays/{slug})"
+                head = (f'**{n}** <a href="{BASE}docs/essays/{slug}" '
+                        f'style="color:{DOT[lo]}">{title}</a>')
                 tail = []
                 if emo:
                     tail.append(emo)
