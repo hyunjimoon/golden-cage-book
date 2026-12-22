@@ -1446,7 +1446,10 @@
         //   그림이 1~4장만 있어서 배너가 메웠는데, 이제는 메울 구멍이 없다.
         //   그래서 **원고가 제 판을 들고 있으면 배너를 안 깐다** — 지우지 않고 조건을 단 것은,
         //   원고에서 판을 뺀 장이 생기면 배너가 다시 그 자리를 메워야 하기 때문이다.
-        const hasOwnPanel = /!\[[^\]]*\]\([^)]*_원판\//.test(md);
+        //   ⚠️ 2026-12-22 — 이 자가 늙어 두 겹이 돌아왔다. 열 장이 `_원판/` 대신 **`_합본/`**
+        //   (판화 + 도해를 한 장으로 묶은 것)을 들게 됐는데 고르개가 `_원판/` 만 보고 있었다.
+        //   **그림 이름이 바뀌면 그림을 세던 자가 거짓 0 을 낸다** — 폴더 둘을 다 본다.
+        const hasOwnPanel = /!\[[^\]]*\]\([^)]*_(원판|합본)\//.test(md);
         const banner = (banners[file] && !hasOwnPanel) ? `<img class="ch-banner${banners[file].endsWith('.svg') ? ' panel' : ''}" src="${banners[file]}" alt="">` : '';
         document.getElementById('content').innerHTML = banner + md2html(md);
         window.scrollTo(0, 0);
