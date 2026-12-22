@@ -1,4 +1,3 @@
-
 # 4 시계새장— 폭파해
 
 ![](../interactive/diagrams/_합본/04_sheet.png){width=14cm}

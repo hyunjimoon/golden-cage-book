@@ -170,7 +170,7 @@
 
 문 밖에서 발소리가 난다. 익숙한 보폭이다. 나를 늘 보던 사람의 보폭.
 
-손을 든다. 왼손이다. <sup>[인용](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=app8_citations&q=%EC%9D%B8%EC%9A%A9%205-1)</sup>
+손을 든다. 왼손이다. <sup>[해설](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=app3_craft_of_startup_novel&q=4%EC%B0%A8%20101)</sup> <sup>[인용](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=app8_citations&q=%EC%9D%B8%EC%9A%A9%205-1)</sup>
 
 
 ### 세
@@ -182,7 +182,7 @@
 마지막 질문처럼 방아쇠를 당긴다.
 폭발.
 순간 변한 자기.
-반환 탄피에 한 눈을 잃는 다.
+반환 탄피에 한 눈을 잃는 다. <sup>[해설](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=app3_craft_of_startup_novel&q=4%EC%B0%A8%20103)</sup>
 
 ### 다
 
@@ -197,7 +197,7 @@
 왼손을 든다. 떨린다. 떨려도 길은 벗어나지 않는다.
 당긴다.
 
-탄피가 되돌아와 오른 눈을 가른다.
+탄피가 되돌아와 오른 눈을 가른다. <sup>[해설](https://hyunjimoon.github.io/golden-cage-book/interactive/reader.html?file=app3_craft_of_startup_novel&q=4%EC%B0%A8%20102)</sup>
 남은 눈으로는 거리가 재지지 않는다. 나는 그것을 더 또렷해졌다고 부른다.
 두 갈래를 향해 쏘았지만 결국 하나만 남게 됐다.
 
