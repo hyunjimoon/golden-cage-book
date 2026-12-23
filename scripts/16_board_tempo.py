@@ -54,11 +54,24 @@ def board():
     return rows
 
 
+BOT = re.compile(r"\[bot\]$")
+
+
 def commits(since, until):
+    """사람이 민 커밋만 날짜별로 센다. 봇은 손이 아니다."""
     out = subprocess.run(
         ["git", "-C", ROOT, "log", f"--since={since}", f"--until={until}",
-         "--date=short", "--format=%ad"], capture_output=True, text=True, check=True).stdout
-    return collections.Counter(out.split())
+         "--date=short", "--format=%ad\t%an"], capture_output=True, text=True, check=True).stdout
+    cnt, dropped = collections.Counter(), collections.Counter()
+    for line in out.strip().split("\n"):
+        if not line:
+            continue
+        ds, an = line.split("\t", 1)
+        if BOT.search(an):
+            dropped[an] += 1
+            continue
+        cnt[ds] += 1
+    return cnt, dropped
 
 
 def esc(s):
@@ -71,14 +84,14 @@ def main():
     d0 = datetime.date.fromisoformat(days[0])
     d1 = datetime.date.today()
     span = (d1 - d0).days + 1
-    cm = commits(days[0], (d1 + datetime.timedelta(days=1)).isoformat())
+    cm, bots = commits(days[0], (d1 + datetime.timedelta(days=1)).isoformat())
 
     # ── 자리 ──────────────────────────────────────────────
     L, R, T = 92, 38, 112
     CW = 17                      # 하루 너비
     W = L + CW * span + R
     THINK_H, WORK_H, GAP = 190, 150, 78
-    H = T + THINK_H + GAP + WORK_H + 92
+    H = T + THINK_H + GAP + WORK_H + 110     # 꼬리 세 줄
 
     def x(ds):
         return L + CW * (datetime.date.fromisoformat(ds) - d0).days
@@ -176,13 +189,18 @@ def main():
     tot = sum(r["n"] for r in rows)
     outer = [r for r in rows if r["top"] == "밖"]
     wdays = len([d for d in cm if cm[d]])
-    s.append(f'<text x="{L}" y="{H-30}" font-size="12.5" fill="#241F1A">'
+    s.append(f'<text x="{L}" y="{H-50}" font-size="12.5" fill="#241F1A">'
              f'생각 {len(rows)}건 · {tot:,}자 · 쓴 날 {len(days)}/{span}일  │  '
-             f'일 {sum(cm.values())}커밋 · 민 날 {wdays}/{span}일  │  '
+             f'일 {sum(cm.values())}커밋(사람) · 민 날 {wdays}/{span}일  │  '
              f'<tspan font-weight="700">「밖」이 머리에 선 글 {len(outer)}건</tspan>'
              f'{" (" + outer[0]["d"] + " 부터)" if outer else ""}</text>')
+    s.append(f'<text x="{L}" y="{H-30}" font-size="11" fill="#8A8077">'
+             f'돌린 날 {d1.isoformat()} · python3 scripts/16_board_tempo.py · '
+             f'주제는 낱말을 센 것이지 뜻을 읽은 것이 아니다</text>')
     s.append(f'<text x="{L}" y="{H-12}" font-size="11" fill="#8A8077">'
-             f'돌린 날 {d1.isoformat()} · python3 scripts/16_board_tempo.py · 주제는 낱말을 센 것이지 뜻을 읽은 것이 아니다</text>')
+             f'봇 {sum(bots.values())}건 뺐다{"(" + " · ".join(f"{k} {v}" for k, v in bots.most_common()) + ")" if bots else ""} · '
+             f'아래 띠는 이 저장소가 받은 커밋이라 sync 로 옮긴 글이 두 번 선다 · '
+             f'못 박은 날 셋은 잰 것이 아니라 손으로 적은 것이다</text>')
     s.append('</svg>')
 
     os.makedirs(os.path.dirname(OUT_SVG), exist_ok=True)
@@ -192,7 +210,7 @@ def main():
     print(f"PNG {OUT_PNG} ({os.path.getsize(OUT_PNG)/1024:.0f} kB)")
 
     print(f"\n생각 {len(rows)}건 · {tot:,}자 · 쓴 날 {len(days)}/{span}")
-    print(f"일   {sum(cm.values())}커밋 · 민 날 {wdays}/{span} · 최대 {cmax}")
+    print(f"일   {sum(cm.values())}커밋(사람) · 민 날 {wdays}/{span} · 최대 {cmax} · 봇 {sum(bots.values())}건 뺐다")
     for k in COLOR:
         print(f"  {k:<6} 머리에 선 글 {len([r for r in rows if r['top']==k and not r['flat']])}건")
 
