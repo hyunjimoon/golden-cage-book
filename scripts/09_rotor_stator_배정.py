@@ -15,7 +15,7 @@ r"""배정과 실측 — 「이 장에서 이 감정이 난다」는 주장이 �
 
 쓰기: python3 scripts/09_rotor_stator_배정.py
 """
-import os, re, glob, importlib.util, subprocess, datetime
+import io, os, re, glob, importlib.util, subprocess, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -103,8 +103,65 @@ def cells():
     return out
 
 
+PAIRS = [("1", "6"), ("2", "7"), ("3", "8"), ("4", "9"), ("5", "10")]
+HTML = os.path.join(ROOT, "interactive", "emotion.html")
+
+
+def 부호(C):
+    """짝 양끝의 부호를 세어 `emotion.html` 의 울타리 안을 다시 쓴다.
+
+    왜 여기서 쓰나 — 2026-12-22 룰링으로 감정 자가 **부호**를 센다. 그 수를 내는 자가
+    여기뿐인데 면은 다른 자(`03_sbc_analyze.py`, 모델이 열두 축에 점수를 매기는 자)가
+    짓고 있어서, 면이 현행 결론을 안 지고 있었다.
+    🚫 같은 파일을 둘이 쓰지만 **구역이 안 겹친다** — 저쪽은 `const DATA` 무리,
+       여기는 `<!-- 부호:시작/끝 -->` 울타리 안뿐이다.
+    """
+    rows, 뒤 = [], {"뒤집힘": 0, "안 뒤집힘": 0, "거꾸로": 0, "못 잼": 0}
+    for a, b in PAIRS:
+        for i in (0, 1):
+            말 = ASSIGN[a][i]
+            역a = "다" if i == 0 else ASSIGN[a][2]
+            역b = "다" if i == 0 else ASSIGN[b][2]
+            la, lb = C[(a, 역a)][0], C[(b, 역b)][0]
+            if la == 0 and lb == 0:   판, cls = "못 잼", "dim"
+            elif lb > la:             판, cls = "뒤집힘", "ok"
+            elif lb == la:            판, cls = "안 뒤집힘", "no"
+            else:                     판, cls = "거꾸로", "no"
+            뒤[판] += 1
+            rows.append(f'<tr><td>{a}↔{b}</td><td class="{cls}">{말}</td>'
+                        f'<td class="num">{la}</td><td class="num">{lb}</td>'
+                        f'<td class="{cls}">{판}</td></tr>')
+    셈 = " · ".join(f"{k} {v}" for k, v in 뒤.items())
+    out = (
+        '<!-- 부호:시작 -->\n'
+        '  <section id="s-sign">\n'
+        '    <h2><span class="n">00</span> 부호 — 짝의 양끝에서 낱말이 뒤집히나</h2>\n'
+        '    <div class="ask">세는 것은 빈칸이 아니라 부호다. '
+        '꺼진 극(왼쪽 새장)에서 안 서던 낱말이 켜진 극(오른쪽 둥지)에서 서는가.</div>\n'
+        '    <style>#s-sign td{padding:3px 10px}#s-sign .num{text-align:right;opacity:.6}'
+        '#s-sign .ok{color:var(--se)}#s-sign .no{color:var(--alert)}'
+        '#s-sign .dim{color:var(--mute)}</style>\n'
+        '    <table><tr><th>짝</th><th>낱말</th><th>꺼짐</th><th>켜짐</th><th>판정</th></tr>\n'
+        + "\n".join("    " + r for r in rows) + '\n    </table>\n'
+        f'    <div class="ask"><b>{셈}</b> — 낱말 열 가운데.</div>\n'
+        '    <div class="ask">5장의 0 은 빚이 아니다 — 5장이 꺼진 극이라 거기 0 은 제자리다. '
+        '흠은 <b>켜진 극의 0</b> 과 <b>안 움직인 수</b> 다.</div>\n'
+        f'    <div class="ask" style="opacity:.55">실측 {DREW} · 자 09_rotor_stator_배정.py · '
+        '배정 = 이슈 9 의 2026-12-17 룰링</div>\n'
+        '  </section>\n'
+        '<!-- 부호:끝 -->')
+    h = io.open(HTML, encoding="utf-8").read()
+    i, j = h.find("<!-- 부호:시작 -->"), h.find("<!-- 부호:끝 -->")
+    if i < 0 or j < 0:
+        print("🚨 emotion.html 에 `<!-- 부호:시작/끝 -->` 울타리가 없다 — 안 썼다")
+        return
+    io.open(HTML, "w", encoding="utf-8").write(h[:i] + out + h[j + len("<!-- 부호:끝 -->"):])
+    print(f"면 emotion.html 부호 칸 {len(rows)} — {셈}")
+
+
 def main():
     C = cells()
+    부호(C)
     o = []
     X0, Y0, RH = 64, 150, 50
     CW = 360                                   # 두 사람 칸 너비
