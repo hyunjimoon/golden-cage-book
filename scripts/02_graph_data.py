@@ -1048,6 +1048,32 @@ if _drop:
     edges = [e for e in edges if e["s"] not in _drop and e["t"] not in _drop]
     print("      🎞️ 지면이 안 단 일화 %d개를 내렸다 — 점 %d · 선 %d" % (len(_drop), len(nodes), len(edges)))
 
+# ── 🍇 지식도 같은 자로 — 지면이 안 단 것은 내린다 (2026-12-24 자장 룰링) ──────────
+#   이름 대조는 샌다. 12-23 실측 — 9장은 「검사(檢査)의 역설」이라 漢字를 끼워 적고
+#   8장은 「세 개의 S」라 풀어 쓴다. 이름으로 grep 하면 둘 다 0 으로 서고, 그 0 을
+#   믿으면 멀쩡한 원고를 깎는다. 그래서 저자가 제 손으로 단 `<!--지식:이름-->` 만 믿는다.
+#   🎞️ 일화의 ✂️ 검문과 같은 꼴이고, 까닭도 같다 — 표는 「쓰려던 것」을 쥘 수 있고
+#   지면은 「든 것」만 쥔다. 이 지도가 묻는 것은 뒤쪽이다.
+_ktag = {}
+for _fn, _tx in _pages.items():
+    _m = re.match(r"(\d+)\D", _fn)
+    if not _m: continue
+    _ktag[int(_m.group(1))] = {unicodedata.normalize("NFC", t)
+                               for t in re.findall(r"<!--지식:([^>]+)-->", _tx)}
+_kdrop = set()
+for _x in nodes:
+    if _x["layer"] != "knowledge": continue
+    _nm = unicodedata.normalize("NFC", _x.get("label", "")).strip()
+    if _nm and _nm not in _ktag.get(_x.get("chap"), set()):
+        _kdrop.add(_x["id"])
+        print("      ✂️ 지식 %s — 그래프는 %s장이라는데 그 장 지면에 꼬리표가 없다"
+              % (_nm, _x.get("chap")))
+if _kdrop:
+    nodes = [n for n in nodes if n["id"] not in _kdrop]
+    edges = [e for e in edges if e["s"] not in _kdrop and e["t"] not in _kdrop]
+    print("      🍇 지면이 안 단 지식 %d개를 내렸다 — 점 %d · 선 %d"
+          % (len(_kdrop), len(nodes), len(edges)))
+
 # ── 🧬 동형 검문 — 세 층을 **제 장**에 맞댄다 (2026-12-22) — 깎은 뒤에 센다 ──────────────────
 #   「원고와 그래프가 동형이어야 한다」는 자장의 제약을 수로 건다. 지금까지 📜 한 층만,
 #   그것도 **책 전체**를 모집단으로 셌다. 사례·지식 쉰네 점은 아무도 안 셌다.
