@@ -67,12 +67,6 @@ header .stat{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var
 .chip i{width:9px;height:9px;border-radius:50%;flex:none;font-style:normal}
 .chip b{font-family:var(--mono);font-weight:500;font-size:11px;color:var(--ink3)}
 .chip.sq i{border-radius:2px}
-/* 🏷️ 자 칩 — 머리글의 「무슨 자로 그었나」 일곱을 **범례이자 손잡이**로 쓴다.
-   새 줄을 만들지 않는다. 색은 이미 그 자리에 있었고 누를 수가 없었을 뿐이다. */
-.kchip{background:none;border:0;padding:0 2px;font:inherit;color:inherit;cursor:pointer;
- border-bottom:1px solid transparent;border-radius:3px}
-.kchip:hover{border-bottom-color:var(--ink3)}
-.kchip[aria-pressed="false"]{opacity:.28}
 #bar .gap{flex:1}
 #bar .plain{background:none;border:1px solid var(--line);border-radius:7px;color:var(--ink2);
  padding:5px 11px;font:400 11.5px var(--sans);cursor:pointer;white-space:nowrap}
@@ -200,7 +194,7 @@ font-family:var(--emoji);margin-top:2px}
       **자의 수**다 — 생성기가 돌 때마다 찍는다) · 「갈 곳은 선이 쥔다」(까닭은 쓰는 데 필요 없다)
       · 「자 이름을 누르면…」(칩이 손잡이로 보이면 설명이 필요 없다) · 「원고가 모든 이름을
       부른다」(자랑이라 지워도 잃는 사실이 0). 🚫 숫자를 손으로 적지 마라 — JS 가 DATA 에서 센다. -->
- <div class="sub"><b>가로 = 장 1~10 · 세로 = 층 다섯</b> — 장 · 지식 · 읽은 책 · 겪은 일 · 사례. <b>번호 차 5 인 장끼리의 선이 거울짝</b>. 장 줄 위 띠 넷은 인물 — 다 · 세 · 세다, 그리고 셋을 꿰는 붉은 일기장. <b>점은 눌러 카드, 선은 두 번 눌러 원고로.</b></div>
+ <div class="sub"><b>가로 = 장 1~10 · 세로 = 층 다섯</b>(왼쪽 축이 이름을 단다). <b>번호 차 5 인 장끼리의 선이 거울짝</b>. 장 줄 위 띠 넷은 인물, 그중 붉은 선이 셋을 꿰는 일기장. <b>점은 눌러 카드, 선은 두 번 눌러 원고로.</b></div>
  <div class="sub" id="kinds" style="margin-top:4px"></div>
  <div class="sub" id="muted" style="margin-top:4px"></div>
  <div class="stat" id="stat"></div>
@@ -344,9 +338,6 @@ const KIND={
    .13~.45 라 눈에는 `ink`(43) 하나만 보였다 — 범례는 일곱, 그림은 하나였다.
    고른 자만 남기면 알파를 끌어올려 그제야 그 자가 읽힌다. 자를 하나 더 만든 게
    아니라, 있던 자를 **볼 수 있게** 한 것이다. */
-const onK={}; Object.keys(KIND).forEach(k=>onK[k]=true);
-const kAll=()=>Object.keys(KIND).every(k=>onK[k]);
-const LOUD=c=>c.replace(/,\s*(\.[0-9]+)\)/,(m,a)=>","+Math.min(.95,parseFloat(a)*2.6)+")");
 
 const TOP=16;
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
@@ -543,20 +534,16 @@ function draw(){
       ctx.textBaseline='alphabetic';
     }
 
-    // 대사가 없는 장 — 빈칸을 「안 쟀다」로 읽지 않게 글자를 박는다.
-    // ⚠️ 장 번호를 손으로 적지 마라. [5,10] 으로 박혀 있었더니 10 장에 대사가 생긴
-    //    뒤에도 그림이 「대사 없음」을 계속 말했다(실측 2026-12-09). 자는 생성기가 진다.
-    ctx.font='400 8.5px '+CSS('--sans'); ctx.fillStyle="rgba(237,231,218,.40)";
-    ctx.textAlign='center';
-    Object.keys(DATA.silent||{}).forEach(c=>{ if(COLX[c]===undefined) return;
-      ctx.fillText("대사 없음", (COLX[c]+view.x)*view.k, laneY(-2.8)); });
+    /* 🧹 2026-12-24 — 「대사 없음」 여섯 자리를 내렸다. 같은 부재를 여섯 번 적는 글자였고,
+       띠를 누르면 인물 카드가 장마다 대사를 말한다(`DATA.silent` 는 거기 그대로 쓰인다).
+       ⚠️ 되살릴 일이 생겨도 장 번호를 손으로 적지 마라 — [5,10] 으로 박혀 있었더니 10 장에
+       대사가 생긴 뒤에도 그림이 「대사 없음」을 계속 말했다(실측 2026-12-09). */
   }
 
   // 선 — 기본은 아주 조용하게. 고른 점에 닿는 선만 밝힌다.
   // 111 개를 전부 같은 세기로 그리면 털뭉치가 되고, 털뭉치는 답을 안 준다.
   E.forEach(e=>{
     if(!vis(e.a)&&!vis(e.b)) return;
-    if(e.k&&!onK[e.k]) return;
     const lit=(f&&(e.a.id===f.id||e.b.id===f.id))||(hotE&&hotE.a.id===e.a.id&&hotE.b.id===e.b.id);
     const p=T(e.a),r=T(e.b);
     const cover=(e.a.layer==="first_hand"&&e.b.layer==="knowledge")||(e.b.layer==="first_hand"&&e.a.layer==="knowledge");
@@ -571,9 +558,9 @@ function draw(){
                    : f  ? "rgba(150,160,190,.05)"
                    : pair ? (e.a.pc||"rgba(150,160,190,.5)")
                    : sym  ? "rgba(150,160,190,.05)"
-                   : kd   ? (kAll()?kd.c:LOUD(kd.c))
+                   : kd   ? kd.c
                    : cover? "rgba(255,178,89,.20)" : "rgba(150,160,190,.07)";
-    ctx.lineWidth= lit?1.9: pair?1.5 : kd?(kAll()?kd.w:kd.w*1.7) : .9;
+    ctx.lineWidth= lit?1.9: pair?1.5 : kd?kd.w : .9;
     ctx.beginPath(); ctx.moveTo(p.x,p.y);
     ctx.bezierCurveTo(p.x,(p.y+r.y)/2, r.x,(p.y+r.y)/2, r.x,r.y); ctx.stroke();
   });
@@ -722,7 +709,6 @@ function bandAt(mx,my){
 // 선 짚기 — 베지에를 열두 점으로 훑는다. 정확할 필요가 없다, 7px 안이면 그 선이다.
 function edgeAt(mx,my){ let best=null,bd=7;
   E.forEach(e=>{ if(!vis(e.a)&&!vis(e.b)) return;
-    if(e.k&&!onK[e.k]) return;
     const p=T(e.a), r=T(e.b), m=(p.y+r.y)/2;
     for(let i=0;i<=12;i++){ const s=i/12, u=1-s;
       const x=u*u*u*p.x+3*u*u*s*p.x+3*u*s*s*r.x+s*s*s*r.x;
@@ -752,8 +738,6 @@ cv.addEventListener('dblclick',e=>{ e.preventDefault();
   //   다섯은 그 하나가 *어디를 보는지*다. 셈을 머리글에 박아 꼴과 수가 안 갈리게 한다.
   const kk=document.getElementById('kinds');
   if(kk){ const c={}; DATA.edges.forEach(e=>{ if(e.kind) c[e.kind]=(c[e.kind]||0)+1; });
-    const row=k=>`<button class="kchip" data-k="${k}" aria-pressed="true" title="이 자만 보기 · 다시 누르면 전부">`
-      +`<b style="color:${KIND[k].c.replace(/,\s*\.[0-9]+\)/,",.95)")}">${KIND[k].nm}</b> ${c[k]||0}</button>`;
     const named=Object.values(c).reduce((a,b)=>a+b,0);
     // 🪞 거울짝 — 번호 차가 5 인 장↔장 선. 끊긴 짝이 생기면 그림이 스스로 말하게 센다.
     //   5↔10 이 넉 줄 원고에 서 있는데 지도엔 없던 적이 있다(2026-12-07). 수가 없으면 안 보인다.
@@ -762,20 +746,15 @@ cv.addEventListener('dblclick',e=>{ e.preventDefault();
         return x&&y&&x.layer==="chapter"&&y.layer==="chapter"&&Math.abs(x.chap-y.chap)===5;})
       .map(e=>Math.min(NB[e.s].chap,NB[e.t].chap)));
     const miss=[1,2,3,4,5].filter(p=>!pr.has(p));
-    kk.innerHTML=`<b>선 ${DATA.edges.length} — 무슨 자로 그었나</b>`
-      +(named===DATA.edges.length?``:` <b style="color:var(--epi)">🚨 이름 없는 선 ${DATA.edges.length-named}</b>`)+` · `
-      +["seat","ink","ref","lean","pass","told","ask"].map(row).join(" · ")
-      +` · <b style="color:${miss.length?"var(--epi)":"var(--l2)"}">거울짝 ${pr.size}/5</b>`
-      +(miss.length?` <span style="color:var(--epi)">끊긴 짝 ${miss.map(p=>p+"↔"+(p+5)).join(" · ")}</span>`:``)
-      +`<br><b>민 선 = 책에 실린 것 · 점선 = 책 밖 메모 · 5·10장 빈칸 = 마디면.</b>`;
-    /* 한 번 누르면 그 자만, 그 자가 이미 혼자면 다시 전부로. 일곱 개 체크박스를
-       새로 깔지 않는다 — 범례가 곧 손잡이라야 범례를 읽은 손이 바로 쓴다. */
-    kk.addEventListener('click',ev=>{ const bt=ev.target.closest('.kchip'); if(!bt) return;
-      const k=bt.dataset.k, solo=onK[k]&&Object.keys(KIND).filter(x=>onK[x]).length===1;
-      Object.keys(KIND).forEach(x=>onK[x]= solo ? true : (x===k));
-      kk.querySelectorAll('.kchip').forEach(el=>
-        el.setAttribute('aria-pressed', onK[el.dataset.k]?'true':'false'));
-      draw(); }); }
+    /* 🧹 2026-12-24 — 자 일곱의 칩과 그 필터를 내렸다. 「이 장에 앉았다 53 · 메모끼리
+       가리킴 22 · 파일이 제 장을 적었다 34」는 **지도를 쓰는 수가 아니라 vault 의 장부**다.
+       지도가 답하는 물음(어느 장이 무엇에 기대나)에 그 갈래는 한 번도 안 쓰였고,
+       민 선/점선이 정작 쓰이는 가름을 이미 그린다. 남긴 둘은 **0 이면 안 보이는 경보**다. */
+    const al=[];
+    if(named!==DATA.edges.length) al.push(`🚨 이름 없는 선 ${DATA.edges.length-named}`);
+    if(miss.length) al.push(`🚨 끊긴 거울짝 ${miss.map(p=>p+"↔"+(p+5)).join(" · ")}`);
+    kk.innerHTML=(al.length?`<b style="color:var(--epi)">${al.join(" · ")}</b> · `:``)
+      +`<b>민 선 = 책에 실린 것 · 점선 = 책 밖 메모 · 5·10장 빈칸 = 마디면.</b>`; }
 })();
 const card=document.getElementById('card');
 function closeCard(){ sel=null; selB=null; card.classList.remove('on'); draw(); }
