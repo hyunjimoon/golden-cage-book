@@ -1214,11 +1214,30 @@ _RD = {1:"ch1_mirror_cage", 2:"ch2_telescope_cage", 3:"ch3_glass_cage",
 # ⚠️ 2026-12-06 — 전에는 `_CHFILE`(주춧돌 블록 안의 사본)을 보고 `in dir()` 로 감싸
 #   있었다. 사본을 지우자 **조용히 빈 사전이 되어 닻 95개가 전부 장 머리까지만** 갔다.
 #   장 파일 이름의 SSOT 는 위쪽 `_CH_FILE` 하나다 — 사본을 두지 않는다.
-# ⚠️ 닻은 **🙋‍♀️ 잔차 줄을 뺀 본문**에서만 고른다 (2026-12-07 실측).
-#   안 빼니 닻 넷 중 둘이 메모 줄을 집었다 — 두 번 눌러 가 보면 저자가 자기한테 쓴
-#   메모가 열린다. 잔차는 원고가 아니다.
-_RDPAGE = {c: "\n".join(l for l in _pages.get(_CH_FILE.get(c, ""), "").splitlines()
-                        if "\U0001f64b" not in l) for c in _RD}
+# ⚠️ 닻은 **링크가 열 바로 그 면**에서 고른다 — `chapters/` 공개판이다 (2026-12-24).
+#   전에는 vault 작업본에서 골랐고 🙋‍♀️ 가 **든 줄만** 뺐다. 그런데 잔차는 블록이라
+#   이어지는 `➔` 줄에는 그 글자가 없다. 9장 ep34 의 닻이 「➔ 매화사 넉 줄은 안
+#   지웠다 — 같은 종이 `바:46` …」 을 집었고, sync 가 그 줄을 걷으니 **공개면에 0건**
+#   이라 링크가 조용히 빗나갔다. 손으로 거르는 자를 고칠 것이 아니라 **잴 면을 바꾼다**:
+#   비계 문지기가 이미 걷어 낸 면을 읽으면 거를 것이 애초에 없다.
+#   ⚠️ 공개면이 vault 보다 늦으면 닻이 빈다 — 그게 맞다. 아직 안 실린 구절로 링크를
+#     걸면 또 빗나간다. 「틀린 닻보다 빈 닻이 낫다」가 여기서도 선다.
+_GCB_CH = "/Users/hyunjimoon/golden-cage-book/chapters"
+_RDPAGE, _rdsrc = {}, {"공개면": 0, "작업본": 0}
+for _c in _RD:
+    _t = ""
+    try:
+        _t = unicodedata.normalize("NFC", open(os.path.join(_GCB_CH, _RD[_c] + ".md"),
+                                               encoding="utf-8").read())
+        _rdsrc["공개면"] += 1
+    except Exception:
+        _t = _pages.get(_CH_FILE.get(_c, ""), ""); _rdsrc["작업본"] += 1
+    # ⚠️ 주석을 여기서 걷지 마라 — `<!--일화:NN-->`·`<!--지식:이름-->` 표식을 보고
+    #    닻을 고르는 가지가 있다. 걷으면 그 가지가 조용히 죽는다(2026-12-24 되돌림).
+    #    글자로 안 세는 일은 `_nodes_of` 와 각 가지의 뒷정리가 한다.
+    _RDPAGE[_c] = "\n".join(l for l in _t.splitlines() if "\U0001f64b" not in l)
+print("   📄 닻을 고른 면 — 공개면 %d장 · 작업본 %d장(공개면에 없어서)"
+      % (_rdsrc["공개면"], _rdsrc["작업본"]))
 
 # ── 🖋️ 원고가 **번호로** 부른 장 (2026-12-07) ───────────────────────────────
 #  왜 — `[[ ]]` 는 vault 관습이라 **독자에게 안 보인다.** 본문의 「5장에서 앉았던
@@ -1230,17 +1249,19 @@ _RDPAGE = {c: "\n".join(l for l in _pages.get(_CH_FILE.get(c, ""), "").splitline
 #  ⚠️ 조사를 걸러 세지 마라 — 처음 `장(?![가-힣])` 로 쟀더니 「5장에서」가 떨어져
 #     5↔10 이 0 으로 보였다. 자가 틀렸는데 원고가 빈 것처럼 읽혔다.
 _CHNUM = re.compile(r"(?<![0-9])(10|[1-9])\s*장(?!면)")
-_num_n = {}
+_num_n, _num_rd = {}, {}
 for _c, _f in sorted(_CH_FILE.items()):
-    for _ln in _pages.get(_f, "").splitlines():
+    # ⚠️ 2026-12-24 — 여기도 **공개면**(_RDPAGE)을 읽는다. 작업본을 읽으니 `rd` 가
+    #   vault 에만 있는 글자를 달았고, 같은 병이 두 자리에서 났다.
+    for _ln in _RDPAGE.get(_c, "").splitlines():
         _s2 = _ln.strip()
         if not _s2 or _s2[0] in ">|#" or "\U0001f64b" in _s2: continue
         for _m in _CHNUM.finditer(_s2):
             _b = int(_m.group(1))
             if _b == _c or _b not in _CH_FILE: continue
             _num_n[(_c, _b)] = _num_n.get((_c, _b), 0) + 1
-            edges.append({"s": "ch%d" % _b, "t": "ch%d" % _c, "kind": "ink",
-                          "rd": _RD[_c] + "|" + _s2[:60]})
+            _num_rd.setdefault((_b, _c), _s2)   # 자르기는 **서식을 걷은 뒤**에 한다
+            edges.append({"s": "ch%d" % _b, "t": "ch%d" % _c, "kind": "ink"})
 _be2 = len(edges); edges = _fold(edges)
 _mp = lambda p: _num_n.get((p, p+5), 0) + _num_n.get((p+5, p), 0)
 print("   🖋️ 원고가 번호로 부른 장 %d쌍 · %d회 · 선 %d → %d — 거울짝 %s"
@@ -1273,11 +1294,72 @@ def _longest_shared(src, page, lo=14, hi=70):
 #    선 하나 = (재료, 장) 한 쌍이고, 그 쌍에는 갈 자리가 **딱 하나**다.
 #    ⇒ 닻을 선마다 그 **선이 가리키는 장**에서 잰다. 같은 책도 장마다 다른 구절에 선다.
 
+def _sec3(pg):
+    """그 장의 §3 토막. 사례는 거기 산다 — 머리글이 §3 이면 다음 `## ` 전까지."""
+    m = re.search(r"^## §3.*?$", pg, re.M)
+    if not m: return ""
+    nx = re.search(r"^## ", pg[m.end():], re.M)
+    return pg[m.end(): m.end() + (nx.start() if nx else len(pg))]
+
+def _frag(text, lo=9):
+    """그 글에서 **브라우저가 한 조각으로 쥐는** 토막 중 가장 긴 것. 짧으면 빈 글자.
+       ⚠️ 줄째 쥐고 뒤에서 줄이지 마라 — 뜻이 있는 쪽이 떨어져 나간다."""
+    c = [t.strip() for t in _nodes_of(text) if len(t.strip()) >= lo]
+    if not c: return ""
+    t = re.sub(r"\s+", " ", max(c, key=len)).strip(" .,\u00b7\"'\u201c\u201d\u300c\u300d-")
+    return t[:60] if len(t) >= lo else ""
+
+def _line_with(pg, needle):
+    """그 글자가 든 **첫 줄**을 닻 꼴로 다듬어 돌려준다. 못 찾으면 빈 글자."""
+    for ln in pg.splitlines():
+        if needle not in ln: continue
+        t = re.sub(r"<!--.*?-->", " ", ln)
+        t = re.sub(r"\[\[[^\]]*\]\]|[*`>#|]", " ", t)
+        t = re.sub(r"\s+", " ", t).strip(" .,\u00b7\"'\u201c\u201d\u300c\u300d-")
+        if len(t) > 8: return t[:60]
+    return ""
+
 def _anchor(node, chap, pg):
     """그 점이 **그 장** 원고에서 서는 자리. 못 찾으면 빈 글자."""
     lay = node["layer"]
     if lay in ("example", "knowledge", "symbol"):
         cand = node.get("label", "")
+        # 🏭 사례는 **§3 에 산다** — 이름만 닻으로 쓰면 첫 언급(§1·§2)으로 떨어진다.
+        #    2026-12-24 실측: 사례 닻 스물둘 중 넷(코닥·세그웨이·후지필름·위워크)이
+        #    §1·§2 로 갔다. 스물둘 **전부** §3 에 적어도 한 번 서니 추측할 자리가 없다.
+        if lay == "example" and cand:
+            _s3 = _sec3(pg)
+            for _nm in [cand] + list(_ALIAS.get(cand, [])):
+                if not _nm or _nm not in _s3: continue
+                # ⚠️ 줄째 쥐고 뒤에서 줄이면 **이름이 떨어져 나간다** — 처음에 그렇게 했더니
+                #   「다: 첫째,」·「다: 셋째,」 같은 토막이 닻으로 섰다. 이름이 **든** 조각
+                #   중에서 고른다. 조각은 브라우저가 쥐는 그대로라 줄일 일도 없다.
+                _fr = [t for t in _nodes_of(_s3) if _nm in t and len(t.strip()) > 8]
+                if not _fr:
+                    # 이름이 통째로 굵게 박혀 조각이 이름 하나뿐일 때가 있다
+                    #   (「**후지필름**은…」). 그때는 **같은 줄의 가장 긴 조각**을 쥔다 —
+                    #   이름 옆에 형광이 서니 §3 으로 가는 일은 그대로 된다.
+                    for _l3 in _s3.splitlines():
+                        if _nm not in _l3: continue
+                        _c3 = [t for t in _nodes_of(_l3) if len(t.strip()) > 8]
+                        if _c3: _fr = [max(_c3, key=len)]; break
+                if not _fr: continue
+                _t3 = re.sub(r"\s+", " ", max(_fr, key=len)).strip(
+                    " .,\u00b7\"'\u201c\u201d\u300c\u300d-")
+                if len(_t3) > 60:                      # 이름 둘레로 창을 낸다
+                    _i3 = _t3.find(_nm)
+                    _t3 = _t3[max(0, _i3 - 16): _i3 + len(_nm) + 44].strip()
+                if len(_t3) > 8: return _t3
+        # 🍇 지식은 **제 꼬리표 줄**을 본다 — 일화가 그러듯이. 이름으로만 재면
+        #    지면 표기가 다르거나(「세 개의 S」·「검사(檢査)의 역설」) 낱말 <span> 이
+        #    쪼개는(「기술」 변곡점 · 폰히펠 「사용자」) 넷이 영영 장 머리까지만 간다.
+        if lay == "knowledge" and cand:
+            _mk = "<!--지식:%s-->" % cand
+            for _lnk in pg.splitlines():
+                if _mk not in _lnk: continue
+                _t = _frag(_lnk)      # 줄째 쥐면 「세다: 제」 로 깎인다 — 조각으로 쥔다
+                if _t: return _t
+                break
         if cand and cand in pg: return cand
         # ⚠️ 2026-12-11 — 원고는 「Quibi」라 쓰는데 점 이름은 「퀴비」다. 딴이름 표는
         #   위에 이미 있었는데(_ALIAS) **닻만 그걸 안 읽어** 사례 다섯이 파일까지만 갔다.
@@ -1329,6 +1411,73 @@ def _anchor(node, chap, pg):
             return "" if ("](" in _res or "http" in _res) else _res
     return ""
 
+
+# 🔗 닻이 **진짜 눌리는가** — reader.html 은 `q` 를 **한 텍스트 노드 안**에서만 찾는다
+#    (`markRange` 가 TreeWalker 로 노드마다 indexOf 한다). 그래서 **굵게**·`코드`·
+#    [링크]·<sup> 경계를 넘는 구절은 날글자에는 있어도 **브라우저에서 못 찾는다.**
+#    2026-12-24 전수검사에서 그렇게 빗나간 닻이 넷이었다 — 셋은 `**` 를 통째로 물고
+#    있었고(장 번호 훑기가 날 줄을 그대로 잘라 썼다) 하나는 `<sup>[글](…)` 을 물었다.
+# ⚠️ `colorizeKeywords` 가 **낱말 스물**을 <span> 으로 감싼다 — 그것도 노드를 쪼갠다.
+#    2026-12-24 브라우저 전수검사에서 이 규칙을 빼고 잰 자가 13건을 멀쩡하다고 말했다
+#    (「기술 변곡점」은 「기술」에서, 장↔장 닻들은 「상상」·「확신」·「질서」에서 끊긴다).
+#    ⚠️ 자를 고칠 때는 **브라우저에서 눌러 보고** 고친다. 흉내만으로는 이 규칙을 못 본다.
+_KEYW = re.compile(r"(사용자|욕망|고통|환상|기술자|기술|상상|품위|작가|투자자|행동|손익"
+                   r"|신념|확신|협력자|평가기준|척도|질서|명명)")
+# `(?<=^|…)` 는 파이썬에서 못 쓴다(가변 길이) — 앞 글자를 같이 물고 돌려준다.
+_KEYW1 = re.compile(r"(^|[\s\(\[\{'\"\u201c])(자|일|빚)(?=$|[\s\)\}\]\.,:;!?'\"\u201d])")
+_INLINE = [(re.compile(r"<!--[^>]*-->"), " "), (re.compile(r"<[^>]+>"), "\u0000"),
+           (re.compile(r"\[([^\]]+)\]\([^)]+\)"), None),
+           (re.compile(r"\*\*([^*]+)\*\*"), None), (re.compile(r"\*([^*]+)\*"), None),
+           (re.compile(r"`([^`]+)`"), None)]
+def _nodes_of(md):
+    """그 장이 브라우저에서 갖는 텍스트 노드들(근사). 쪼개는 것만 맞으면 된다."""
+    out = []
+    for raw in md.split("\n"):
+        t = raw
+        for _re, _rep in _INLINE:
+            t = _re.sub(_rep, t) if _rep else _re.sub(lambda m: "\u0000" + m.group(1) + "\u0000", t)
+        t = re.sub(r"^\s*[>#\-]+\s*", "", t).replace("|", "\u0000")
+        t = _KEYW.sub(lambda m: "\u0000" + m.group(0) + "\u0000", t)   # colorizeKeywords
+        t = _KEYW1.sub(lambda m: m.group(1) + "\u0000" + m.group(2) + "\u0000", t)
+        out += [p for p in t.split("\u0000") if p.strip()]
+    return out
+_NODEPG = {}
+def _in_one_node(c, q):
+    if c not in _NODEPG: _NODEPG[c] = _nodes_of(_RDPAGE.get(c, ""))
+    ql = q.lower()
+    return any(ql in n.lower() for n in _NODEPG[c])
+def _trim_to_node(c, q):
+    """한 노드에 들 때까지 **뒤에서** 줄인다. 어절 경계에서 끊는다. 못 들면 빈 닻.
+       ⚠️ 안 줄이고 드는 닻에는 길이 문턱을 걸지 마라 — 「뒤마」·「페스트」·「1984」 는
+          두세 글자지만 멀쩡한 이름 닻이다(처음 6자로 막았다가 예순 개를 날렸다).
+          문턱은 **줄여서 만든** 토막에만 건다 — 줄이다 만 토막은 뜻이 없다."""
+    q = q.strip()
+    if not q: return ""
+    if _in_one_node(c, q): return q
+    while q:
+        cut = q.rfind(" ")
+        if cut <= 0: return ""
+        q = q[:cut].rstrip()
+        if _in_one_node(c, q): return q if len(q) >= 6 else ""
+    return ""
+def _snap_words(q, c):
+    """**앞**이 어절 중간에서 시작하지 않게 민다 — 「지 않았더니 / 눈 기약」 같은 닻을 막는다.
+       ⚠️ 뒤는 안 민다. 한국어는 조사가 붙어서(「코닥이」·「제록스는」) 이름 닻이 거의 다
+          뒤가 붙는다 — 뒤까지 밀면 멀쩡한 이름 닻 예순 몇 개가 통째로 날아간다(실측).
+       ⚠️ 앞도 **글자**일 때만 민다. 따옴표·마침표·괄호는 멀쩡한 경계다 — 「공백이 아니면」
+          으로 재니 「i don't think…」 가 「don't…」 로, 「M. Butterfly」 가 「Butterfly」 로 깎였다."""
+    if not q: return q
+    for n in _NODEPG.get(c, []):
+        i = n.lower().find(q.lower())
+        if i < 0: continue
+        if i > 0 and (n[i-1].isalnum() or "\uac00" <= n[i-1] <= "\ud7a3"):
+            k = q.find(" ")
+            if k < 0: return q            # 한 어절뿐이면 그대로 둔다(이름 닻)
+            cand = q[k+1:].strip()
+            return cand if len(cand) >= 6 else q
+        return q
+    return q
+
 _byid = {n["id"]: n for n in nodes}
 for _n in nodes:                      # 장의 점만 제 닻을 쥔다 (그 장 머리)
     if _n["layer"] == "chapter" and (_n.get("chap") or 0) in _RD:
@@ -1339,9 +1488,26 @@ for _e in edges:
     for _a, _b in ((_e["s"], _e["t"]), (_e["t"], _e["s"])):
         if isinstance(_b, str) and _b.startswith("ch") and _b[2:].isdigit() and int(_b[2:]) in _RD:
             _c, _mat = int(_b[2:]), _byid.get(_a)
-    if _c is None or _mat is None or _mat["layer"] in ("root", "chapter"):
+    if _c is None or _mat is None or _mat["layer"] == "root":
+        continue
+    if _mat["layer"] == "chapter":
+        # 장↔장 선(거울짝) — 「원고가 저 장을 번호로 부른 줄」이 닻이다.
+        # ⚠️ 날 줄을 그대로 쓰면 `**` 와 `<sup>` 를 통째로 물어 브라우저가 못 찾는다.
+        # ⚠️ 열쇠는 (불린 장, 부른 장)이다. 줄은 **부른 장**에 있으니 그 장으로 보낸다 —
+        #    위 짝풀이에서 `_c` 가 뒤집히므로 여기서 방향을 다시 집는다.
+        _b2 = int(_mat["id"][2:])
+        if (_c, _b2) in _num_rd: _raw, _host = _num_rd[(_c, _b2)], _b2
+        elif (_b2, _c) in _num_rd: _raw, _host = _num_rd[(_b2, _c)], _c
+        else: _raw, _host = "", _c
+        for _re2, _rep2 in _INLINE:
+            _raw = _re2.sub(_rep2, _raw) if _rep2 else _re2.sub(lambda m: m.group(1), _raw)
+        _raw = re.sub(r"^\s*[>#\-]+\s*", "", _raw.replace("\u0000", " ")).strip()[:60]
+        _q2 = _snap_words(_trim_to_node(_host, _raw), _host) if _raw else ""
+        _e["rd"] = _RD[_host] + ("|" + _q2 if _q2 else "")
+        _rd_hit += bool(_q2); _rd_miss += (not _q2)
         continue
     _q = _anchor(_mat, _c, _RDPAGE.get(_c, ""))
+    _q = _snap_words(_trim_to_node(_c, _q), _c) if _q else ""
     _e["rd"] = _RD[_c] + ("|" + _q if _q else "")
     _rd_hit += bool(_q); _rd_miss += (not _q)
 print("   🔗 닻(선마다) — 구절까지 %d · 장 머리까지만 %d / 재료→장 선 %d"
