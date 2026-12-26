@@ -785,7 +785,9 @@
 
   <script>
     const CHAPTERS = [
-      { id: 'ch0_prologue', label: '질문과 답' },
+      // 🚫 2026-12-26 내림 — 「질문과 답」(ch0_prologue)·「답과 질문」(ch10_epilogue) 두 장을
+      //   공개면에서 내렸다. chapters/ 의 .md 와 sync 의 strip_or_warn, 책(10_merge_book ORDER)도
+      //   같이 내렸다 — 셋은 같이 움직인다. 옛 주소는 아래 ALIASES 로 산다.
       { id: 'ch0_characters', label: '인물소개' },
       { id: 'ch1_mirror_cage', label: '1장 거울새장' },
       { id: 'ch2_telescope_cage', label: '2장 망원경새장' },
@@ -796,8 +798,7 @@
       { id: 'ch7_tulip_nest', label: '7장 튤립둥지' },
       { id: 'ch8_mist_nest', label: '8장 안개둥지' },
       { id: 'ch9_raven_nest', label: '9장 까마귀둥지' },
-      { id: 'ch10_mirror_close', label: '10장 101₃호' },
-      { id: 'ch10_epilogue', label: '답과 질문' }
+      { id: 'ch10_mirror_close', label: '10장 101₃호' }
     ];
 
     // 짝색 다섯 — 거울짝은 **같은 색**을 쓴다 (CLAUDE.md §1 · #45 「거울짝 다섯」).
@@ -830,8 +831,10 @@
       'ch5_play_nest': 'ch6_butterfly_nest',  // 놀이→연극→나비 + 6장 (2026-05-17, hub 신설)
       'ch6_play_nest': 'ch6_butterfly_nest',  // 연극→나비 (2026-07-04)
       'app2_doubt_trilogy': 'app1_romantic_trilogy',  // 의심3부작 → 낭만의심3부작 합본 (2026-11-03)
-      'ch0_intro': 'ch0_prologue',           // 2026-12-12: 머릿말을 「질문과 답」에 합쳤다 — 세 절(왜·어디서·무엇)
-      'app8_84_structure': 'ch0_prologue',   // 84구조(8장 설계안) → 질문과 답 (2026-11-11 roadmap 비공개 · 12-12 머릿말 합침)
+      'ch0_prologue': 'ch0_characters',      // 🚫 2026-12-26 내림 — 「질문과 답」. 옛 주소는 인물소개로 받는다
+      'ch10_epilogue': 'ch10_mirror_close',  // 🚫 2026-12-26 내림 — 「답과 질문」. 옛 주소는 10장으로 받는다
+      'ch0_intro': 'ch0_characters',         // 2026-12-12 머릿말 ➔ 질문과 답. 그 글이 12-26 에 내려가 인물소개로 돌린다
+      'app8_84_structure': 'ch0_characters', // 84구조(8장 설계안) → 질문과 답 ➔ 12-26 내림으로 인물소개
       'ch6_mist_nest': 'ch8_mist_nest',      // 6→7 (hub 신설, 2026-05-18)
       'ch7_doubt_nest': 'ch8_mist_nest',     // 의심→안개 (7·8 swap, 2026-05-18)
       'ch8_bird_nest': 'ch9_raven_nest',     // 새→까마귀 + 9장으로 (2026-05-18)
@@ -842,7 +845,7 @@
       'ch3_stained_glass_cage': 'ch3_glass_cage' // 스테인드글라스 → 유리 (2026-05-18)
     };
     const params = new URLSearchParams(window.location.search);
-    const requestedFile = params.get('file') || 'ch0_prologue';
+    const requestedFile = params.get('file') || 'ch0_characters';
     const file = ALIASES[requestedFile] || requestedFile;
     document.body.dataset.file = file;   // 조각천 꼴이 이 한 글에만 걸리게 한다
     const qTerm = (params.get('q') || '').trim();   // element_map 점프: 이 구절을 찾아 하이라이트
@@ -932,11 +935,11 @@
     // sidebar nav — chapters
     const sidebarNav = document.getElementById('sidebarNav');
     const CHAPTER_GROUPS = [
-      { group: '서문', items: ['ch0_prologue', 'ch0_characters'] },
+      { group: '서문', items: ['ch0_characters'] },
       { group: '1부. 새장 (Cages)', items: ['ch1_mirror_cage', 'ch2_telescope_cage', 'ch3_glass_cage', 'ch4_clock_cage'] },
       { group: '거울면 (Mirror Face)', items: ['ch5_mirror_nest'] },
       { group: '2부. 둥지 (Nests)', items: ['ch6_butterfly_nest', 'ch7_tulip_nest', 'ch8_mist_nest', 'ch9_raven_nest'] },
-      { group: '결말 (Close)', items: ['ch10_mirror_close', 'ch10_epilogue'] }
+      { group: '결말 (Close)', items: ['ch10_mirror_close'] }
     ];
 
     CHAPTER_GROUPS.forEach(g => {

@@ -28,14 +28,18 @@ CH   = ROOT / "chapters"
 #   **조각 13/14** 를 다섯 날 동안 찍고 있었다 — 본문 경로는 그때마다 종료 1 로 멈췄으니
 #   **docx 가 덜 구워진 게 아니라 아예 안 구워지고 있었다.** reader.html 의 별칭
 #   ch0_intro ➔ ch0_prologue 는 옛 주소용이라 그대로 둔다.
+# 🚫 2026-12-26 내림 — 「질문과 답」·「답과 질문」 두 장을 공개면에서 내렸고 책에서도 내린다.
+#   chapters/ 의 .md 와 sync 의 strip_or_warn 두 줄, reader.html 의 CHAPTERS/CHAPTER_GROUPS 도
+#   같이 내렸다. 여기 이름만 남으면 본문 경로가 종료 1 로 멈춘다(2026-12-17 ch0_intro 와 같은 꼴).
+#   되올릴 때는 넷을 같이 되올린다.
 ORDER = [
-    "ch0_prologue.md",       # 질문과 답 (2026-12-12 에 머릿말을 합쳤다)
+#   "ch0_prologue.md",       # 질문과 답 — 2026-12-26 내림
     "ch0_characters.md",     # 인물소개
     "ch1_mirror_cage.md", "ch2_telescope_cage.md", "ch3_glass_cage.md",
     "ch4_clock_cage.md",  "ch5_mirror_nest.md",    "ch6_butterfly_nest.md",
     "ch7_tulip_nest.md",  "ch8_mist_nest.md",      "ch9_raven_nest.md",
     "ch10_mirror_close.md",
-    "ch10_epilogue.md",      # 답과 질문
+#   "ch10_epilogue.md",      # 답과 질문 — 2026-12-26 내림
 ]
 
 # 본문이 가리키는 그림이 **책 기준으로** 닿나. 웹 기준으로 닿아도 책에선 안 닿을 수 있다.
