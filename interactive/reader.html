@@ -28,6 +28,14 @@
       box-sizing: border-box;
     }
 
+.next-door{
+      margin:4rem 0 1rem; padding-top:1.4rem;
+      border-top:1px solid var(--border);
+      font-size:.92rem; letter-spacing:.01em;
+    }
+    .next-door a{ color:var(--link); text-decoration:none }
+    .next-door a:hover{ text-decoration:underline }
+
     body {
       font-family: 'Noto Serif KR', serif;
       background: var(--bg);
@@ -1454,7 +1462,15 @@
         //   **그림 이름이 바뀌면 그림을 세던 자가 거짓 0 을 낸다** — 폴더 둘을 다 본다.
         const hasOwnPanel = /!\[[^\]]*\]\([^)]*_(원판|합본)\//.test(md);
         const banner = (banners[file] && !hasOwnPanel) ? `<img class="ch-banner${banners[file].endsWith('.svg') ? ' panel' : ''}" src="${banners[file]}" alt="">` : '';
-        document.getElementById('content').innerHTML = banner + md2html(md);
+        // 🚪 다음 책으로 내보내는 문 — next_door.html 에서 **대조가 끝난 미끼가 있는 장**만 건다.
+        //   여는 조건은 그 쪽의 `verified=true` 고, 여기 목록은 그걸 손으로 받아 적은 것이다.
+        //   ⚠️ 두 곳이 갈리면 독자는 빈 문을 민다 — 미끼를 켤 때 이 줄도 같이 고친다.
+        //   지금 켠 것: 1장뿐. 9장(지바고)은 장면을 책과 대조한 뒤에 켠다.
+        const NEXT_DOOR = { ch1_mirror_cage: 1 };
+        const doorTail = NEXT_DOOR[file]
+          ? `<p class="next-door"><a href="next_door.html?ch=${NEXT_DOOR[file]}">문이 조금 열려 있다 →</a></p>`
+          : '';
+        document.getElementById('content').innerHTML = banner + md2html(md) + doorTail;
         window.scrollTo(0, 0);
         renderKaTeXMath();
         inlineDiagrams();

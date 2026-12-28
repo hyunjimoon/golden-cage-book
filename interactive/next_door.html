@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다음 책 — 문 열 개</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap');
+
+:root{
+  --bg:#090c15; --panel:#0e1220; --card:#1a2234;
+  --border:rgba(255,255,255,.07);
+  --text:#e2e8f0; --dim:#5a6a7a; --link:#5B9A8B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Noto Sans KR',system-ui,sans-serif; font-weight:300;
+  line-height:1.75; padding:2.5rem 1.25rem 5rem;
+}
+.wrap{max-width:1040px;margin:0 auto}
+
+h1{font-family:'Noto Serif KR',serif;font-weight:600;font-size:1.6rem;letter-spacing:-.01em}
+.lede{color:var(--dim);font-size:.92rem;margin-top:.6rem;max-width:46rem}
+.lede b{color:var(--text);font-weight:400}
+
+/* ── 문 열 개 ─────────────────────────────────────────── */
+.doors{
+  display:grid; grid-template-columns:repeat(10,1fr); gap:.5rem;
+  margin:2.5rem 0 1.25rem;
+}
+@media (max-width:860px){ .doors{grid-template-columns:repeat(5,1fr);gap:.55rem} }
+
+.door{
+  position:relative; appearance:none; cursor:pointer;
+  background:var(--panel); color:inherit; font:inherit;
+  border:1px solid var(--border); border-radius:3px;
+  aspect-ratio:1/1.75; max-height:180px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:.35rem; padding:.4rem .2rem;
+  transition:transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.door:hover,.door:focus-visible{ transform:translateY(-3px); outline:none; border-color:var(--ch) }
+.door:focus-visible{ box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ch) }
+.door .sym{font-size:1.3rem;line-height:1}
+.door .no{font-size:.68rem;color:var(--dim);letter-spacing:.04em}
+.door .nm{font-size:.6rem;color:var(--dim);text-align:center;line-height:1.3;
+  word-break:keep-all;padding:0 .15rem}
+.door[aria-pressed="true"] .nm,.door[aria-pressed="true"] .no{color:var(--text)}
+.door[aria-pressed="true"]{ background:var(--card); border-color:var(--ch) }
+
+/* 손잡이 */
+.door::after{
+  content:''; position:absolute; right:.42rem; top:50%;
+  width:4px; height:4px; border-radius:50%;
+  background:var(--dim); opacity:.55;
+}
+/* 미끼가 있는 문만 빛이 샌다 — 왼쪽 문틈 */
+.door.ajar{ border-left:2px solid var(--ch) }
+.door.ajar::before{
+  content:''; position:absolute; left:0; top:0; bottom:0; width:38%;
+  background:linear-gradient(90deg,var(--ch),transparent);
+  opacity:.16; animation:breathe 5.5s ease-in-out infinite;
+}
+.door.ajar.wide::before{ width:100%; opacity:.34 }
+@keyframes breathe{0%,100%{opacity:.11}50%{opacity:.26}}
+.door.shut{ opacity:.52 }
+.door.shut:hover{ transform:none }
+
+.legend{color:var(--dim);font-size:.78rem;display:flex;gap:1.1rem;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:.4rem}
+.swatch{width:14px;height:9px;border-radius:2px;background:var(--panel);border:1px solid var(--border)}
+.swatch.on{border-left:2px solid #B9C2CE;background:#141a2a}
+
+/* ── 틈 ──────────────────────────────────────────────── */
+.slot{
+  margin-top:1.75rem; border:1px solid var(--border); border-radius:4px;
+  background:var(--panel); padding:1.9rem 1.6rem; min-height:11rem;
+  border-left:3px solid var(--ch,transparent);
+}
+/* 눌린 뒤 초점이 이 칸으로 온다 — 틀을 통째로 두르면 글보다 테가 세다.
+   왼쪽 장 색 띠와 aria-live 가 이미 「여기가 바뀌었다」를 말한다. */
+.slot:focus{outline:none}
+.slot .ch-name{font-size:.78rem;color:var(--dim);letter-spacing:.06em;margin-bottom:1rem}
+.hook{font-family:'Noto Serif KR',serif;font-size:1.22rem;font-weight:400;line-height:1.7}
+.ask{margin-top:.9rem;color:var(--ch);font-size:1.02rem}
+.quiet{color:var(--dim)}
+.book{margin-top:1.3rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+.book .t{font-family:'Noto Serif KR',serif;font-size:1.26rem;font-weight:600}
+.book .t .no{color:var(--ch);font-weight:400;font-size:1rem;margin-left:.45rem;letter-spacing:.03em}
+.book .a{color:var(--dim);font-size:.88rem;margin-top:.3rem}
+.book .w{margin-top:.85rem;font-size:.98rem}
+.acts{margin-top:1.5rem;display:flex;gap:.6rem;flex-wrap:wrap}
+button.act{
+  appearance:none;cursor:pointer;font:inherit;font-size:.86rem;
+  background:transparent;color:var(--text);
+  border:1px solid var(--border);border-radius:3px;padding:.5rem .95rem;
+  transition:border-color .15s ease,color .15s ease;
+}
+button.act:hover,button.act:focus-visible{border-color:var(--ch);color:var(--ch);outline:none}
+button.act.primary{border-color:var(--ch);color:var(--ch)}
+button.act.primary:hover{background:rgba(255,255,255,.04)}
+.count{color:var(--dim);font-size:.78rem;align-self:center}
+
+footer{margin-top:3.5rem;color:var(--dim);font-size:.8rem;border-top:1px solid var(--border);padding-top:1.2rem}
+footer a{color:var(--link)}
+.draftbar{
+  margin-top:1.1rem;font-size:.78rem;color:#c5a55a;
+  border:1px dashed rgba(197,165,90,.4);border-radius:3px;padding:.5rem .8rem;display:none;
+}
+body.draft .draftbar{display:block}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .door:hover,.door:focus-visible{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>다음 책 — 문 열 개</h1>
+<p class="lede">
+  이 책을 덮은 독자가 다음 책으로 가는 문이다. 미끼가 있는 장만 문이 조금 열려 빛이 샌다.
+  <b>우연은 문턱까지 온다. 미는 것은 손이다.</b>
+</p>
+
+<div class="doors" id="doors" role="group" aria-label="장별 문 열 개"></div>
+
+<div class="legend">
+  <span><i class="swatch on"></i> 틈이 있다 — 누르면 독자의 말이 나온다</span>
+  <span><i class="swatch"></i> 닫혀 있다</span>
+</div>
+
+<div class="draftbar">초안으로 보는 중이다 — 아직 대조하지 않은 미끼까지 보인다. 공개판에서는 닫힌 문으로 선다.</div>
+
+<section class="slot" id="slot" aria-live="polite" tabindex="-1"></section>
+
+<footer>
+  미끼의 뿌리는 1차원고 부록 「이 책을 덮은 독자를 다음 책으로 꼬시는 법」이다.
+  책 번호는 세계문학전집 번호이고, 여러 권짜리는 첫 권만 적는다.
+</footer>
+
+</div>
+
+<script>
+/* ──────────────────────────────────────────────────────────────
+   미끼 — 여기 한 곳에서만 관리한다. 화면·주소·갯수가 전부 이 배열을 따른다.
+   kind     간접경험 | 지식
+   found_by 1차원고 | ai현지
+   read     책을 읽었나 (null = 아직 안 물었다)
+   verified 장면·번호를 책과 대조했나 — false 면 공개판에서 닫힌 문이다
+   ────────────────────────────────────────────────────────────── */
+const BAITS = [
+  { ch:1, kind:'간접경험',
+    hook:'엠마의 빌린 욕망에 마음이 갔다면',
+    title:'위대한 개츠비', author:'F. 스콧 피츠제럴드', series_no:'075',
+    why:'미국판 엠마. 빌린 꿈의 끝이 같다',
+    found_by:'1차원고', read:null, verified:true },
+
+  { ch:1, kind:'간접경험',
+    hook:'「새장」이라는 낱말이 걸렸다면',
+    title:'인형의 집', author:'헨리크 입센', series_no:'248',
+    why:'새장을 열고 나간 사람',
+    found_by:'1차원고', read:null, verified:true },
+
+  { ch:1, kind:'간접경험',
+    hook:'「새장」이라는 낱말이 걸렸다면',
+    title:'변신', author:'프란츠 카프카', series_no:'004',
+    why:'자연스럽게 상속된, 빌린 가족관계가 새장이었다',
+    found_by:'1차원고', read:null, verified:true },
+
+  { ch:1, kind:'지식',
+    hook:'왜 좋은 것을 모방하는 게 독이 되지',
+    title:'생각에 관한 생각', author:'대니얼 카너먼', series_no:'',
+    why:'직관이 확신으로 굳는 메커니즘',
+    found_by:'1차원고', read:null, verified:true },
+
+  { ch:9, kind:'간접경험',
+    hook:'우연히 마주친 사람을, 찾아갈 것인가',
+    title:'닥터 지바고', author:'보리스 파스테르나크', series_no:'361',
+    why:'우연은 문턱까지, 미는 건 손',
+    found_by:'ai현지', read:false, verified:false }
+];
+
+/* 장 — 이름·짝색은 reader.html 의 CHAPTERS · CH_FACE 를 그대로 쓴다 */
+const CHAPTERS = [
+  { ch:1,  sym:'🪞',  label:'1장 거울새장',   short:'거울새장',   color:'#0026FB' },
+  { ch:2,  sym:'🔭',  label:'2장 망원경새장', short:'망원경새장', color:'#491786' },
+  { ch:3,  sym:'💒',  label:'3장 색유리새장', short:'색유리새장', color:'#F82218' },
+  { ch:4,  sym:'⏱️',  label:'4장 시계새장',   short:'시계새장',   color:'#006610' },
+  { ch:5,  sym:'🐀',  label:'5장 101₂호',     short:'101₂호',     color:'#FFD53A' },
+  { ch:6,  sym:'🦋',  label:'6장 나비둥지',   short:'나비둥지',   color:'#0026FB' },
+  { ch:7,  sym:'🧅',  label:'7장 튤립둥지',   short:'튤립둥지',   color:'#491786' },
+  { ch:8,  sym:'🌫️',  label:'8장 안개둥지',   short:'안개둥지',   color:'#F82218' },
+  { ch:9,  sym:'🐦‍⬛', label:'9장 까마귀둥지', short:'까마귀둥지', color:'#006610' },
+  { ch:10, sym:'🧫',  label:'10장 101₃호',    short:'101₃호',     color:'#FFD53A' }
+];
+
+const ASK = { '간접경험':'저 소설도 이런 이야기였어요?', '지식':'이거 원리가 뭐에요?' };
+
+/* 공개판은 대조된 미끼만 센다. ?draft=1 이면 안 된 것까지 보인다. */
+const params = new URLSearchParams(location.search);
+const DRAFT  = params.get('draft') === '1';
+if (DRAFT) document.body.classList.add('draft');
+const LIVE = BAITS.filter(b => DRAFT || b.verified === true);
+const baitsOf = ch => LIVE.filter(b => b.ch === ch);
+
+const doorsEl = document.getElementById('doors');
+const slotEl  = document.getElementById('slot');
+let state = { ch:null, stage:0, idx:0 };
+
+CHAPTERS.forEach(c => {
+  const open = baitsOf(c.ch).length > 0;
+  const b = document.createElement('button');
+  b.className = 'door ' + (open ? 'ajar' : 'shut');
+  b.style.setProperty('--ch', c.color);
+  b.dataset.ch = c.ch;
+  b.type = 'button';
+  b.setAttribute('aria-pressed','false');
+  b.setAttribute('aria-label', c.label + (open ? ' — 틈이 있다' : ' — 닫혀 있다'));
+  b.innerHTML = '<span class="sym" aria-hidden="true">' + c.sym + '</span>' +
+                '<span class="no">' + c.ch + '</span>' +
+                '<span class="nm">' + c.short + '</span>';
+  b.addEventListener('click', () => select(c.ch));
+  doorsEl.appendChild(b);
+});
+
+/* 좌우 화살표로 문 사이를 옮긴다 */
+doorsEl.addEventListener('keydown', e => {
+  const keys = { ArrowRight:1, ArrowLeft:-1, ArrowDown:1, ArrowUp:-1 };
+  if (!(e.key in keys)) return;
+  const all = [...doorsEl.querySelectorAll('.door')];
+  const i = all.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault();
+  all[(i + keys[e.key] + all.length) % all.length].focus();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && state.ch !== null) { close(); }
+});
+
+function select(ch){
+  const list = baitsOf(ch);
+  state = { ch, stage: list.length ? 1 : 0, idx: 0 };
+  render();
+  slotEl.focus();
+}
+function push(){ if (state.stage === 1) { state.stage = 2; render(); } }
+function next(){
+  const list = baitsOf(state.ch);
+  state.idx = (state.idx + 1) % list.length;
+  state.stage = 1;
+  render();
+}
+function close(){ state = { ch:null, stage:0, idx:0 }; render(); }
+
+function render(){
+  const c = CHAPTERS.find(x => x.ch === state.ch);
+  doorsEl.querySelectorAll('.door').forEach(d => {
+    const on = Number(d.dataset.ch) === state.ch;
+    d.setAttribute('aria-pressed', on ? 'true' : 'false');
+    d.classList.toggle('wide', on && state.stage === 2);
+  });
+
+  if (!c){
+    slotEl.style.removeProperty('--ch');
+    slotEl.innerHTML = '<p class="quiet">문을 하나 눌러 본다.</p>';
+    return;
+  }
+  slotEl.style.setProperty('--ch', c.color);
+
+  const list = baitsOf(c.ch);
+  if (!list.length){
+    slotEl.innerHTML = '<p class="ch-name">' + c.label + '</p>' +
+                       '<p class="hook quiet">아직 닫혀 있습니다.</p>' +
+                       '<div class="acts"><button class="act" type="button" data-do="close">닫는다</button></div>';
+    bind(); return;
+  }
+
+  const b = list[state.idx];
+  let html = '<p class="ch-name">' + c.label + '</p>' +
+             '<p class="hook">' + esc(b.hook) + '</p>' +
+             '<p class="ask">' + ASK[b.kind] + '</p>';
+
+  if (state.stage === 2){
+    html += '<div class="book">' +
+              '<p class="t">' + esc(b.title) +
+                (b.series_no ? '<span class="no">&lt;' + b.series_no + '&gt;</span>' : '') +
+              '</p>' +
+              '<p class="a">' + esc(b.author) + '</p>' +
+              '<p class="w">' + esc(b.why) + '</p>' +
+            '</div>';
+  }
+
+  html += '<div class="acts">';
+  if (state.stage === 1) html += '<button class="act primary" type="button" data-do="push">문을 민다</button>';
+  if (list.length > 1)   html += '<button class="act" type="button" data-do="next">다른 틈 보기</button>';
+  html += '<button class="act" type="button" data-do="close">닫는다</button>';
+  if (list.length > 1)   html += '<span class="count">' + (state.idx + 1) + ' / ' + list.length + '</span>';
+  html += '</div>';
+
+  slotEl.innerHTML = html;
+  bind();
+}
+
+function bind(){
+  slotEl.querySelectorAll('[data-do]').forEach(el => {
+    el.addEventListener('click', () => ({ push, next, close })[el.dataset.do]());
+  });
+}
+function esc(s){
+  return String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+}
+
+/* ?ch=N — 그 장 문을 1단계로 연다. 책 제목까지 미리 열지는 않는다. */
+const asked = Number(params.get('ch'));
+if (Number.isInteger(asked) && CHAPTERS.some(c => c.ch === asked) && baitsOf(asked).length){
+  select(asked);
+} else {
+  render();
+}
+</script>
+</body>
+</html>
