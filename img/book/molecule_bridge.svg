@@ -13,14 +13,14 @@
 <rect x="654.0" y="474" width="172" height="20" rx="4" fill="#fcfbf9"/>
 <text x="740" y="484" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold" opacity="1.0" font-family="Pretendard,AppleSDGothicNeo,sans-serif" dominant-baseline="middle">다섯 짝이 여기서 만난다</text>
 <circle cx="740.0" cy="458" r="11" fill="none" stroke="#e06a3b" stroke-width="1" opacity=".4"/>
+<line x1="300" y1="666" x2="1180" y2="250" stroke="#856F1E" stroke-width="2.8"/>
+<line x1="300" y1="354" x2="1180" y2="562" stroke="#491786" stroke-width="2.8"/>
 <line x1="300" y1="250" x2="1180" y2="666" stroke="#0026FB" stroke-width="2.8"/>
-<line x1="300" y1="354" x2="1180" y2="562" stroke="#491786" stroke-width="2.8"/>
-<line x1="300" y1="354" x2="1180" y2="562" stroke="#491786" stroke-width="2.8"/>
+<line x1="300" y1="562" x2="1180" y2="354" stroke="#006610" stroke-width="2.8"/>
 <line x1="300" y1="458" x2="1180" y2="458" stroke="#DF1F16" stroke-width="2.8"/>
+<line x1="300" y1="354" x2="1180" y2="562" stroke="#491786" stroke-width="2.8"/>
 <line x1="300" y1="562" x2="1180" y2="354" stroke="#006610" stroke-width="2.8"/>
 <line x1="300" y1="666" x2="1180" y2="562" stroke="#856F1E" stroke-width="2.8"/>
-<line x1="300" y1="666" x2="1180" y2="250" stroke="#856F1E" stroke-width="2.8"/>
-<line x1="300" y1="562" x2="1180" y2="354" stroke="#006610" stroke-width="2.8"/>
 <circle cx="300" cy="250" r="16" fill="#0026FB"/>
 <text x="300" y="251" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold" opacity="1.0" font-family="Pretendard,AppleSDGothicNeo,sans-serif" dominant-baseline="middle">1</text>
 <text x="274" y="242" font-size="14" fill="#1a1a1a" text-anchor="end" font-weight="bold" opacity="1.0" font-family="Pretendard,AppleSDGothicNeo,sans-serif" dominant-baseline="middle">거울</text>
@@ -131,7 +131,7 @@
 <circle cx="1302" cy="674.5" r="4" fill="#0026FB"/>
 <text x="1314" y="674" font-size="12.5" fill="#0026FB" text-anchor="start" font-weight="normal" opacity="1.0" font-family="Pretendard,AppleSDGothicNeo,sans-serif" dominant-baseline="middle">꿈꾸는 자</text>
 <line x1="60" y1="752" x2="1420" y2="752" stroke="#ded9d0" stroke-width="1.5"/>
-<text x="100" y="790" font-size="34" fill="#1a1a1a" text-anchor="start" font-weight="bold" opacity="1.0" font-family="Pretendard,AppleSDGothicNeo,sans-serif" dominant-baseline="middle">25</text>
+<text x="100" y="790" font-size="34" fill="#1a1a1a" text-anchor="start" font-weight="bold" opacity="1.0" font-family="Pretendard,AppleSDGothicNeo,sans-serif" dominant-baseline="middle">26</text>
 <text x="158" y="792" font-size="12.5" fill="#555" text-anchor="start" font-weight="normal" opacity="1.0" font-family="Pretendard,AppleSDGothicNeo,sans-serif" dominant-baseline="middle">이렇게 쓴 글</text>
 <text x="332" y="790" font-size="34" fill="#1a1a1a" text-anchor="start" font-weight="bold" opacity="1.0" font-family="Pretendard,AppleSDGothicNeo,sans-serif" dominant-baseline="middle">23</text>
 <text x="390" y="792" font-size="12.5" fill="#555" text-anchor="start" font-weight="normal" opacity="1.0" font-family="Pretendard,AppleSDGothicNeo,sans-serif" dominant-baseline="middle">대사 밑에 깔린 자리</text>
