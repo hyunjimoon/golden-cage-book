@@ -1466,7 +1466,9 @@
         //   여는 조건은 그 쪽의 `verified=true` 고, 여기 목록은 그걸 손으로 받아 적은 것이다.
         //   ⚠️ 두 곳이 갈리면 독자는 빈 문을 민다 — 미끼를 켤 때 이 줄도 같이 고친다.
         //   지금 켠 것: 1장뿐. 9장(지바고)은 장면을 책과 대조한 뒤에 켠다.
-        const NEXT_DOOR = { ch1_mirror_cage: 1 };
+        const NEXT_DOOR = { ch1_mirror_cage: 1, ch2_telescope_cage: 2,
+                            ch4_clock_cage: 4, ch7_tulip_nest: 7 };
+        // next_door.html 의 verified:true 미끼가 선 장과 같아야 한다 — 갈리면 독자가 빈 문을 민다
         const doorTail = NEXT_DOOR[file]
           ? `<p class="next-door"><a href="next_door.html?ch=${NEXT_DOOR[file]}">문이 조금 열려 있다 →</a></p>`
           : '';
