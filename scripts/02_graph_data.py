@@ -541,6 +541,43 @@ for _f in _PAGE_FILES:
     except Exception: pass
 _page = "".join(_pages.values())
 
+# ── 📄 **재는 면은 하나다** — 공개면(`chapters/`)을 여기서 한 번 읽는다 (2026-12-29 위로 옮김)
+#   왜 옮겼나 — 이 블록이 닻 바로 앞에 있어서, 그보다 **앞**에 서는 자들(이름을
+#   부르나 · 선 검문 · 자리)은 어쩔 수 없이 **작업본**을 읽었다. 면이 둘이면
+#   「선은 그었는데 닻은 빈다」가 생기고, 그 빈 닻이 「원고에 없다」인지 「아직
+#   안 실렸다」인지 아무도 모른다. 한 면에서 재면 **선과 닻이 같이 서거나 같이 빈다.**
+_RD = {1:"ch1_mirror_cage", 2:"ch2_telescope_cage", 3:"ch3_glass_cage",
+       4:"ch4_clock_cage", 5:"ch5_mirror_nest", 6:"ch6_butterfly_nest",
+       7:"ch7_tulip_nest", 8:"ch8_mist_nest", 9:"ch9_raven_nest",
+       10:"ch10_mirror_close"}
+# ⚠️ 2026-12-06 — 전에는 `_CHFILE`(주춧돌 블록 안의 사본)을 보고 `in dir()` 로 감싸
+#   있었다. 사본을 지우자 **조용히 빈 사전이 되어 닻 95개가 전부 장 머리까지만** 갔다.
+#   장 파일 이름의 SSOT 는 위쪽 `_CH_FILE` 하나다 — 사본을 두지 않는다.
+# ⚠️ 닻은 **링크가 열 바로 그 면**에서 고른다 — `chapters/` 공개판이다 (2026-12-24).
+#   전에는 vault 작업본에서 골랐고 🙋‍♀️ 가 **든 줄만** 뺐다. 그런데 잔차는 블록이라
+#   이어지는 `➔` 줄에는 그 글자가 없다. 9장 ep34 의 닻이 「➔ 매화사 넉 줄은 안
+#   지웠다 — 같은 종이 `바:46` …」 을 집었고, sync 가 그 줄을 걷으니 **공개면에 0건**
+#   이라 링크가 조용히 빗나갔다. 손으로 거르는 자를 고칠 것이 아니라 **잴 면을 바꾼다**:
+#   비계 문지기가 이미 걷어 낸 면을 읽으면 거를 것이 애초에 없다.
+#   ⚠️ 공개면이 vault 보다 늦으면 닻이 빈다 — 그게 맞다. 아직 안 실린 구절로 링크를
+#     걸면 또 빗나간다. 「틀린 닻보다 빈 닻이 낫다」가 여기서도 선다.
+_GCB_CH = "/Users/hyunjimoon/golden-cage-book/chapters"
+_RDPAGE, _rdsrc = {}, {"공개면": 0, "작업본": 0}
+for _c in _RD:
+    _t = ""
+    try:
+        _t = unicodedata.normalize("NFC", open(os.path.join(_GCB_CH, _RD[_c] + ".md"),
+                                               encoding="utf-8").read())
+        _rdsrc["공개면"] += 1
+    except Exception:
+        _t = _pages.get(_CH_FILE.get(_c, ""), ""); _rdsrc["작업본"] += 1
+    # ⚠️ 주석을 여기서 걷지 마라 — `<!--일화:NN-->`·`<!--지식:이름-->` 표식을 보고
+    #    닻을 고르는 가지가 있다. 걷으면 그 가지가 조용히 죽는다(2026-12-24 되돌림).
+    #    글자로 안 세는 일은 `_nodes_of` 와 각 가지의 뒷정리가 한다.
+    _RDPAGE[_c] = "\n".join(l for l in _t.splitlines() if "\U0001f64b" not in l)
+print("   📄 닻을 고른 면 — 공개면 %d장 · 작업본 %d장(공개면에 없어서)"
+      % (_rdsrc["공개면"], _rdsrc["작업본"]))
+
 def _name_probes(fm, nid):
     """원고가 이 책을 부를 만한 **이름**. 원고의 인용 규약이 「번호 + 한국어 제목」이고
        저자는 성만 적히므로, ⑴ 한국어 이름의 각 토막 ⑵ 파일명의 한국어 토막
@@ -565,20 +602,90 @@ def _name_probes(fm, nid):
             seen.add(t); keep.append(t)
     return keep
 
-_mute = []
-for _n in nodes:
-    if _n["layer"] != "second_hand": continue
+# ⚠️ 2026-12-29 — 이 자가 **책 전체**를 모집단으로 쟀다. 사례·지식은 「그 장 한 파일이
+#   이 이름을 부르나」로 재는데 📜 만 「책 어딘가가 부르나」였다. 그래서 9장이 한 번 부른
+#   『삼국유사』가 4·6·8장으로 가는 선 셋을 같이 통과시켰다 — **점은 검문을 받고 선은
+#   안 받는** 꼴이다. 같은 자를 **장마다** 돌려 `_god_say` 에 적어 둔다. 선 검문(아래
+#   「📜 선도 그 장 원고로」)과 닻(`_anchor`)이 같은 한 번의 측정을 나눠 쓴다 — 자는 안 는다.
+#   ⚠️ **이름 하나가 책 하나를 가리키는 것은 아니다** — 「오웰」은 이 지도의 오웰 책
+#      넷에 다 걸린다. 그래서 자를 두 눈금으로 읽는다. `_god_say`(**아무 이름이나**)는
+#      **끊을 때**만 쓰고 — 0건이어야 끊으니 넉넉한 쪽이 보수적이다 — `_god_firm`
+#      (**이 책만 가진 이름**)은 **그을 때·자리를 옮길 때** 쓴다. 약한 증거로 선을
+#      더하면 지금 고치는 병을 반대쪽에서 또 앓는다. 이것은 `_INK` 가 2026-12-07 에
+#      쓴 규칙(「한 권뿐인 저자만 이름으로 걸고」)을 같은 꼴로 민 것이다.
+_sq = lambda t: re.sub(r"\s+", "", t).lower()   # 띄어쓰기·대소문자를 지운 꼴
+
+def _ev_names(fm, nid):
+    """**증거로 쓸 이름** — `_name_probes` 의 부분집합이고, **통째 이름**만 남긴다.
+       왜 좁히나 — 닻은 토막이 틀려도 구절 하나가 빗나갈 뿐이지만, 증거는 토막 하나에
+       **선이 선다.** 실측 2026-12-29: 파일 이름을 낱말로 쪼갠 탓에 4장의 영어 낱말
+       `makes` 가 『Trickster Makes This World』를 4장에 앉혔고, 3장의 `Zero` 가
+       『Zero to One』을 3장에 앉혔다 — 둘 다 그 책을 한 번도 안 부르는 장이다.
+       ⚠️ 자를 새로 세우는 것이 아니다. 같은 이름표에서 **쓸 수 있는 것만** 고른다."""
+    out, _stem = [], nid.replace("\U0001f4dc", "").replace("📜", "")
+    _ak = (fm.get("author_ko") or "").strip()
+    if _ak:
+        out.append(_ak)
+        if len(_ak.split()) > 1: out.append(_ak.split()[-1])      # 성만 부르는 자리
+    for _k in ("work", "work_ko", "title_ko"):
+        for _v in str(fm.get(_k, "")).split("·"):                 # 한 칸에 두 권 적은 자리
+            _v = re.sub(r"^\d{3}\s*", "", _v).strip(" 『』「」\"'")
+            if _v: out.append(_v)
+    out.append(_stem.split("_")[0])                               # 저자 토막 (flaubert)
+    out.append(_stem.split("_", 1)[-1].replace("_", " "))         # 작품 토막 (마담보바리)
+    seen, keep = set(), []
+    for t in out:                                                 # 문턱은 `_name_probes` 와 같다
+        t = t.strip(" 『』「」\"'")
+        if (len(t) >= 2 if re.search(r"[가-힣]", t) else len(t) > 3) and t not in seen:
+            seen.add(t); keep.append(t)
+    return keep
+_mute, _god_say, _god_firm, _prb, _seed9 = [], {}, {}, {}, []
+_gnodes = [n for n in nodes if n["layer"] == "second_hand"]
+for _n in _gnodes:
     try: _fm = parse_fm(os.path.join(GODS_DIR, _n["id"] + ".md")) or {}
     except Exception: _fm = {}
-    _ps = _name_probes(_fm, _n["id"])
+    _n["_ps"] = _name_probes(_fm, _n["id"])          # 닻이 쓰는 넓은 이름표
+    _n["_ev"] = _ev_names(_fm, _n["id"])             # 증거가 쓰는 좁은 이름표
+    for _p in _n["_ev"]: _prb.setdefault(_sq(_p), set()).add(_n["id"])
+for _n in _gnodes:
+    _ps, _ev = _n.pop("_ps"), _n.pop("_ev")
     # 원고는 성을 대문자로 적고 노드 이름은 소문자라 **둘 다 내려서** 견준다.
     _hit = [p for p in _ps if p.lower() in _page.lower()]
+    _only = [p for p in _ev if len(_prb[_sq(p)]) == 1]
+    # 📄 **공개면**(`_RDPAGE`)에서 잰다 — 닻이 읽는 그 면이다. 작업본으로 재면
+    #    「선은 그었는데 눌러도 구절이 없다」가 생긴다(실측 12-29: 그렇게 선 아홉).
+    # ⚠️ **띄어쓰기를 지우고 견준다** — 이름 하나가 파일 이름에서는 붙어 있고(`마담보바리`)
+    #    지면에서는 떨어져 있다(`036 마담 보바리`). 글자째 견주면 **거짓 0** 이 선다
+    #    (12-29 실측: 플로베르가 그랬다. 6장이 제 손으로 부르는데 자가 못 봤다).
+    #    닻은 이 꼴을 못 쓴다 — 닻은 지면에 **그대로 있는 글자**여야 하므로 원본으로 찾는다.
+    # ⚠️ **끊는 자는 넓은 이름표(`_ps`)로 읽는다** — 닻이 쓰는 바로 그 이름표다. 좁은
+    #    것으로 끊었더니 닻이 **구절까지 집은 선 넷**(모키어→4장 · 1984→6장 …)을 같이
+    #    끊었다(12-29 실측). 「닻이 집는데 선이 없다」는 있을 수 없는 꼴이다.
+    _god_say[_n["id"]] = {_c for _c in _RDPAGE
+                          if any(_sq(p) in _sq(_RDPAGE[_c]) for p in _ps)}
+    _god_firm[_n["id"]] = {_c for _c in _RDPAGE
+                           if any(_sq(p) in _sq(_RDPAGE[_c]) for p in _only)}
+    # 🌱 씨앗 빚 — **붙여야만** 걸리는 자리는 frontmatter 에 `work_ko:` 가 없다는 뜻이다.
+    for _c in _god_say[_n["id"]]:
+        if not any(p.lower() in _RDPAGE[_c].lower() for p in _ps):
+            _seed9.append((_n["id"], _c))
+    # 🌗 **점은 지우지 않고 찍는다**(2026-11-23 규약 그대로). 이름 자는 거짓 0 을 내는
+    #    자다 — 12-29 실측: 씨앗은 `조엘 모키르` 인데 지면은 「조엘 모키어」라 적어, 4장이
+    #    제 손으로 부르는 책이 「어느 장도 안 부른다」로 섰다. 그런 자로 **점을 지우면**
+    #    원고가 멀쩡한데 지도가 깎인다. 지우는 것은 **선**뿐이고, 점은 노란 점선으로 운다.
     _n["named"] = bool(_hit)
     if not _hit: _mute.append((_n["id"], _ps))
-print("   📏 원고가 이름을 부르나 — 📜 %d 중 **안 부르는 것 %d**"
-      % (sum(1 for n in nodes if n["layer"] == "second_hand"), len(_mute)))
+# 🌗 둘을 같이 적는다 — 「책이 부른다」와 「장이 부른다」가 갈리는 수가 곧 빚이다.
+_only0 = [i for i, c in _god_say.items() if not c and i not in {m[0] for m in _mute}]
+print("   📏 원고가 이름을 부르나 — 📜 %d 중 **책이 안 부르는 것 %d · 열 장 밖(머릿말·인물소개)에만 선 것 %d**"
+      % (sum(1 for n in nodes if n["layer"] == "second_hand"), len(_mute), len(_only0)))
 for _i, _p in _mute:
     print("      🚨 %-44s 찾아본 이름 %s" % (_i, _p))
+for _i in _only0:
+    print("      🚨 %-44s 열 장 중 어느 장도 안 부른다 — 0_* 면에만 있다" % _i)
+if _seed9:
+    print("      🌱 띄어쓰기를 지워야만 걸리는 자리 %d — 씨앗에 `work_ko:` 를 적어라: %s"
+          % (len(_seed9), " · ".join("%s→%d장" % (i.replace("📜", ""), c) for i, c in _seed9)))
 
 # ── 🏭 사례 점이 전집 `company/` 를 문다 (2026-12-06) ───────────────────────
 #  왜 — 사례 점 열여덟이 **라벨 한 글자**만 들고 있었다. 전집 137편에 갈등·결말이
@@ -836,6 +943,77 @@ for _n in nodes:
             _pass_n.append("%s→%d장" % (_n["label"], _c))
 print("   👣 스친 자리 %d — %s" % (len(_pass_n), " · ".join(_pass_n) or "없다"))
 
+# ── 📜 선도 **그 장 원고**로 검문한다 (2026-12-29) ─────────────────────────
+#  뿌리 — 이 자리에 선을 놓던 것은 원고가 아니라 frontmatter 두 칸(`chapter` ·
+#  `chapter_label`)이었다. 그 칸은 2026-06-14(`d1075e8b` 「본문 10장 전수 스캔」)에
+#  한 번 적힌 뒤 **아무도 다시 안 쟀다** — 장 번호가 바뀌고 원고가 다시 쓰이는 동안
+#  칸은 늙지 않는 척 서 있었다. 실측: 『삼국유사』의 `"4·6·8·9장"` 중 4·6·8 은
+#  **그날의 원고에도** 「일연」·「삼국유사」가 0건이었다. 신고가 틀린 채로 반 년을 섰다.
+#  ⚠️ 빈 닻으로는 안 막힌다 — 닻이 비면 선은 **장 머리로** 갔고, 독자에게는
+#    「원고에 있다」와 구별되지 않는 **선 하나**로 보였다. 「틀린 닻보다 빈 닻이 낫다」를
+#    선에도 민다: **틀린 선보다 없는 선이 낫다.**
+#  ⚠️ **자는 안 는다** — 위 `_god_say`(닻이 쓰는 `_name_probes` 를 장마다 돌린 것)를
+#    읽기만 한다. 한 번 잰 값을 점·선·닻 셋이 나눠 쓴다.
+#  ⚠️ 재는 면은 **작업본**(`_pages`)이다 — 위 `named` 와 같은 면이라야 둘이 안 갈린다.
+#    공개면으로 재면 sync 가 늦은 날 멀쩡한 선이 사라진다. 빈 닻은 괜찮고 **빈 선은 거짓**이다.
+#  ⚠️ `ink`(원고의 `[[ ]]`)·`ask`(3차 청구 명부)는 **안 건드린다.** 앞엣것은 이미 원고의
+#    손이고, 뒤엣것은 고르는 자가 아니라 명부다(2026-12-06 규약).
+_told9, _cut9, _add9, _keep9 = {}, [], [], []
+for _e in edges:
+    _s9, _t9 = _e.get("s"), _e.get("t")
+    if not (_e.get("kind") == "told" and _s9 in _god_say
+            and isinstance(_t9, str) and _t9.startswith("ch") and _t9[2:].isdigit()
+            and int(_t9[2:])):
+        _keep9.append(_e); continue
+    _c9 = int(_t9[2:])
+    _told9.setdefault(_s9, set()).add(_c9)
+    if _c9 in _god_say[_s9]: _keep9.append(_e)
+    else: _cut9.append((_s9, _c9))
+edges = _keep9
+# 👣 거꾸로도 본다 — 원고가 부르는데 신고에 없는 장. 깎기만 하는 자는 반쪽이다.
+#    **이 책만 가진 이름**(`_god_firm`)으로 부른 자리만 긋는다 — 「오웰」처럼 책 넷이
+#    나눠 쓰는 이름은 어느 책인지 못 가리므로 **세기만 한다**(아래 ⚖️). 꼴은 `pass` 다,
+#    사례·지식이 쓰는 그 꼴 그대로 — 「그 장에 이름이 있다」가 같은 말이기 때문이다.
+_amb9 = []
+for _s9 in sorted(_god_say):
+    for _c9 in sorted(_god_say[_s9] - _told9.get(_s9, set())):
+        if _c9 in _god_firm.get(_s9, set()):
+            edges.append({"s": _s9, "t": "ch%d" % _c9, "kind": "pass"})
+            _add9.append("%s→%d장" % (_s9.replace("📜", ""), _c9))
+        else:
+            _amb9.append("%s→%d장" % (_s9.replace("📜", ""), _c9))
+print("   📜 간접경험 선을 그 장 원고로 검문 — 끊은 신고선 %d · 원고가 쥐었는데 신고에 없던 선 %d · 이름이 겹쳐 못 가린 자리 %d"
+      % (len(_cut9), len(_add9), len(_amb9)))
+for _s9, _c9 in _cut9:
+    print("      ✂️ %-34s frontmatter 는 %d장이라는데 그 장이 그 이름을 0번 부른다"
+          % (_s9.replace("📜", ""), _c9))
+if _add9:
+    print("      👣 " + " · ".join(_add9))
+if _amb9:
+    print("      ⚖️ 못 가린 자리 — " + " · ".join(_amb9) + "  (저자 이름을 책 여럿이 나눠 쓴다)")
+# 🪑 점가 **선 자리**도 같은 자로 고친다 — 선만 고치면 선은 4장으로 가는데 점는 9장
+#   열에 서 있는 꼴이 된다(실측: 📜mokyr 가 그랬다. 원고는 4장에서만 「모키어」를 부르고
+#   주춧돌 표는 📜를 9장에 적어 뒀다). **원고가 무는 것이 신고보다 센 증거다** —
+#   생각원소가 2026-10-29 에 이미 쓴 규약을 📜 에도 그대로 민다(`POS_OBS`).
+for _n in nodes:
+    if _n["layer"] != "second_hand": continue
+    # 옮길까는 **넉넉한 자**로 묻고(지금 자리에 증거가 0인가), 어디로는 **엄한 자**로만
+    # 답한다 — 엄한 자가 비면 **안 옮긴다.** 「오웰」처럼 책 넷이 나눠 쓰는 이름으로
+    # 자리를 정하면, 끊은 거짓 선을 **거짓 자리**로 되살리는 꼴이 된다.
+    _cs9 = _god_firm.get(_n["id"]) or set()
+    if _cs9 and _n.get("chap") not in (_god_say.get(_n["id"]) or set()):
+        print("      🪑 %-34s %s장 ➔ %d장 — 그 이름을 부르는 장으로 민다"
+              % (_n["id"].replace("📜", ""), _n.get("chap"), min(_cs9)))
+        _n["chap"], _n["pos"] = min(_cs9), POS_OBS
+# 🔧 처방 — 고칠 것은 원고가 아니라 **칸**이다. 그대로 베껴 넣을 수 있게 적어 둔다.
+for _s9 in sorted({s for s, _ in _cut9} | {s for s in _god_say
+                                           if _god_say[s] - _told9.get(s, set())}):
+    print("      🔧 %-34s chapter_label: \"%s\"   (신고 \"%s\")"
+          % (_s9.replace("📜", ""),
+             "·".join(str(c) for c in sorted(_god_say[_s9])) + "장" if _god_say[_s9] else "(없다)",
+             "·".join(str(c) for c in sorted(_told9.get(_s9, set()))) + "장"
+             if _told9.get(_s9) else "(없다)"))
+
 # ② 🖋️ 원고가 제 손으로 쓴 선 — 원고의 `[[ ]]` 를 읽는다. 신고도 추론도 아니고 **손**이다.
 #    📜 는 세문전 번호(`series_no`)와 한국어 저자 이름으로 걸린다 — 원고의 인용 규약이
 #    「번호 + 제목」이고 저자는 한글 이름으로 부른다. 날짜·그 밖의 이름은 점이 아니라 통과.
@@ -1003,6 +1181,10 @@ _fires = set(range(1, 11))
 # 📜 도 **같은 자 하나**로 고른다 (2026-11-27) — 덮개를 돌리지 않고 「원고가 그 책
 #   이름을 부르나」만 본다. 종이로도 된다: 책 이름을 원고에서 찾아보면 끝이다.
 _named = {n["id"] for n in nodes if n["layer"] == "second_hand" and n.get("named")}
+# ⚠️ 2026-12-29 — **점을 고르는 자는 안 바꿨다.** 위 선 검문이 선을 끊으면 장으로 가는
+#   선이 하나도 안 남는 📜 가 생기는데, 그래도 점은 제 신고 자리에 **노란 점선**으로 선다
+#   — 「적혀 있으나 원고가 안 부른다」가 그 그림이고, 지우면 그 말이 사라진다.
+#   이름 자는 거짓 0 을 내므로(씨앗 철자 하나로 0 이 된다) **지우는 쪽에 안 쓴다.**
 # 📨 3차가 청한 📜 는 원고가 아직 안 불러도 남긴다 — named=False 그대로라 점선으로 선다.
 _keep_god = sorted(_named | {i for i in _asked
                              if _lay.get(i) == "second_hand"})
@@ -1099,8 +1281,23 @@ for _L in ("example", "knowledge"):
     _ISO[_L] = (len(_ns) - len(_bad), len(_ns))
     for _c, _lab, _pr in _bad:
         print("      🚨 %s장이 안 부르는 %s 점 — %s  찾아본 이름 %s" % (_c, _L, _lab, _pr))
-_ISO["second_hand"] = (sum(1 for n in nodes if n["layer"] == "second_hand" and n.get("named")),
-                       sum(1 for n in nodes if n["layer"] == "second_hand"))
+# ⚠️ 2026-12-29 — 여기가 `named`(=**책 어딘가**가 부르나)를 읽고 있었다. 옆 두 층은
+#   「그 장 한 파일이 부르나」로 재는데 📜 만 모집단이 책이라, 통과하는 자가 **셋이
+#   아니라 둘**이었다. `_god_say` 로 바꿔 셋을 같은 자에 건다 — 점가 **선 자 그 장**이
+#   그 이름을 부르나.
+# 📜 는 **세기만 하고 막지 않는다** (2026-12-29). 두 까닭이다 — ⑴ 선 쪽은 이미 위에서
+#   끊었으므로 거짓 주장은 그림에 안 남는다 ⑵ 이름 자는 씨앗 철자 하나로 거짓 0 을 내는데
+#   (`조엘 모키르` ↔ 지면 「조엘 모키어」) 그 0 으로 생성기를 멈추면 **원고가 멀쩡한 날
+#   지도가 안 나온다.** 막는 자는 꼬리표(`<!--지식:-->`)로 재는 두 층에만 건다.
+# 📨 청구 명부는 아예 뺀다 — 「원고가 아직 안 불러도 남긴다」가 그 명부의 뜻이다(12-06).
+_sh = [n for n in nodes if n["layer"] == "second_hand"]
+_shbad = [n for n in _sh if n["id"] not in _asked
+          and n.get("chap") not in _god_say.get(n["id"], set())]
+for _x in _shbad:
+    print("      🌗 %s장이 안 부르는데 선 📜 — %s (점선으로 세운다 · 선은 0)"
+          % (_x.get("chap"), _x["id"]))
+print("   🧬 📜 자리 동형 — %d/%d (막지 않고 센다 · 씨앗 철자가 0 을 만든다)"
+      % (len(_sh) - len(_shbad), len(_sh)))
 print("   🧬 동형 — " + " · ".join("%s %d/%d" % (k, v[0], v[1]) for k, v in _ISO.items())
       + "   (🎞️ 일화는 제목으로 안 불린다 — 자리 자가 따로 센다)")
 # 🔒 **강한 제약**(자장 2026-12-22) — 셋 중 하나라도 제 장에서 안 불리면 그래프를 안 쓴다.
@@ -1207,37 +1404,6 @@ if _PUBLIC:
 #    인용에선 갚음이다. 📜읽은 것·🧩지식만 이름을 세울 수 있고, 나머지 층은 막는다.
 from silmyeong_gate import NAMES as _FORBIDDEN, scan as _silmyeong, allowed_layer as _cite_ok
 
-_RD = {1:"ch1_mirror_cage", 2:"ch2_telescope_cage", 3:"ch3_glass_cage",
-       4:"ch4_clock_cage", 5:"ch5_mirror_nest", 6:"ch6_butterfly_nest",
-       7:"ch7_tulip_nest", 8:"ch8_mist_nest", 9:"ch9_raven_nest",
-       10:"ch10_mirror_close"}
-# ⚠️ 2026-12-06 — 전에는 `_CHFILE`(주춧돌 블록 안의 사본)을 보고 `in dir()` 로 감싸
-#   있었다. 사본을 지우자 **조용히 빈 사전이 되어 닻 95개가 전부 장 머리까지만** 갔다.
-#   장 파일 이름의 SSOT 는 위쪽 `_CH_FILE` 하나다 — 사본을 두지 않는다.
-# ⚠️ 닻은 **링크가 열 바로 그 면**에서 고른다 — `chapters/` 공개판이다 (2026-12-24).
-#   전에는 vault 작업본에서 골랐고 🙋‍♀️ 가 **든 줄만** 뺐다. 그런데 잔차는 블록이라
-#   이어지는 `➔` 줄에는 그 글자가 없다. 9장 ep34 의 닻이 「➔ 매화사 넉 줄은 안
-#   지웠다 — 같은 종이 `바:46` …」 을 집었고, sync 가 그 줄을 걷으니 **공개면에 0건**
-#   이라 링크가 조용히 빗나갔다. 손으로 거르는 자를 고칠 것이 아니라 **잴 면을 바꾼다**:
-#   비계 문지기가 이미 걷어 낸 면을 읽으면 거를 것이 애초에 없다.
-#   ⚠️ 공개면이 vault 보다 늦으면 닻이 빈다 — 그게 맞다. 아직 안 실린 구절로 링크를
-#     걸면 또 빗나간다. 「틀린 닻보다 빈 닻이 낫다」가 여기서도 선다.
-_GCB_CH = "/Users/hyunjimoon/golden-cage-book/chapters"
-_RDPAGE, _rdsrc = {}, {"공개면": 0, "작업본": 0}
-for _c in _RD:
-    _t = ""
-    try:
-        _t = unicodedata.normalize("NFC", open(os.path.join(_GCB_CH, _RD[_c] + ".md"),
-                                               encoding="utf-8").read())
-        _rdsrc["공개면"] += 1
-    except Exception:
-        _t = _pages.get(_CH_FILE.get(_c, ""), ""); _rdsrc["작업본"] += 1
-    # ⚠️ 주석을 여기서 걷지 마라 — `<!--일화:NN-->`·`<!--지식:이름-->` 표식을 보고
-    #    닻을 고르는 가지가 있다. 걷으면 그 가지가 조용히 죽는다(2026-12-24 되돌림).
-    #    글자로 안 세는 일은 `_nodes_of` 와 각 가지의 뒷정리가 한다.
-    _RDPAGE[_c] = "\n".join(l for l in _t.splitlines() if "\U0001f64b" not in l)
-print("   📄 닻을 고른 면 — 공개면 %d장 · 작업본 %d장(공개면에 없어서)"
-      % (_rdsrc["공개면"], _rdsrc["작업본"]))
 
 # ── 🖋️ 원고가 **번호로** 부른 장 (2026-12-07) ───────────────────────────────
 #  왜 — `[[ ]]` 는 vault 관습이라 **독자에게 안 보인다.** 본문의 「5장에서 앉았던
@@ -1483,6 +1649,7 @@ for _n in nodes:                      # 장의 점만 제 닻을 쥔다 (그 장
     if _n["layer"] == "chapter" and (_n.get("chap") or 0) in _RD:
         _n["rd"] = _RD[_n["chap"]]
 _rd_hit = _rd_miss = 0
+_rd_why = []
 for _e in edges:
     _c = None; _mat = None
     for _a, _b in ((_e["s"], _e["t"]), (_e["t"], _e["s"])):
@@ -1510,8 +1677,30 @@ for _e in edges:
     _q = _snap_words(_trim_to_node(_c, _q), _c) if _q else ""
     _e["rd"] = _RD[_c] + ("|" + _q if _q else "")
     _rd_hit += bool(_q); _rd_miss += (not _q)
+    if not _q: _rd_why.append((_mat["layer"], _e.get("kind", ""), _mat["id"], _c))
 print("   🔗 닻(선마다) — 구절까지 %d · 장 머리까지만 %d / 재료→장 선 %d"
       % (_rd_hit, _rd_miss, _rd_hit + _rd_miss))
+# ── 🌗 빈 닻을 **까닭별로 센다** (2026-12-29) ──────────────────────────────
+#   왜 — 빈 닻 하나는 「원고에 없다」일 수도 「자가 못 찾았다」일 수도 「공개면이 아직
+#   안 실었다」일 수도 있다. 수 하나로 두면 셋이 섞여 아무도 안 운다 — 그 수가 늙는
+#   방식이 바로 그것이다. 📜 는 위 검문이 이미 **작업본** 기준으로 잘랐으므로, 여기
+#   남은 📜 빈 닻은 정의상 **작업본엔 있고 공개면엔 아직 없는** 자리다(sync 대기).
+from collections import Counter as _RC
+_rc = _RC((l, k) for l, k, _i, _c in _rd_why)
+print("      🌗 빈 닻 까닭 — " + " · ".join("%s/%s %d" % (l, k, v) for (l, k), v in _rc.most_common()))
+# 📜 는 선 검문과 **같은 면**에서 재므로 「원고에 없다」로 빈 닻이 설 수 없다. 남는 까닭은 둘뿐:
+#   ⑴ 청구 명부(의도된 빈 닻) ⑵ 글자는 있는데 **굵게·<span> 이 쪼개** 브라우저가 한
+#   노드 안에서 못 찾는다(`_trim_to_node`). 둘을 갈라 적는다 — 섞어 두면 ⑵가 숨는다.
+_split = [(i, c) for l, k, i, c in _rd_why
+          if l == "second_hand" and k != "ask" and c in _god_say.get(i, set())]
+_other = [(i, c, k) for l, k, i, c in _rd_why
+          if l == "second_hand" and k != "ask" and c not in _god_say.get(i, set())]
+if _split:
+    print("      ✂️ 글자는 있는데 **노드가 쪼개져** 못 집는 닻 %d — %s"
+          % (len(_split), " · ".join("%s→%d장" % (i.replace("📜", ""), c) for i, c in _split)))
+if _other:
+    print("      🚨 까닭이 안 적히는 📜 빈 닻 %d — %s  (같은 면에서 쟀는데 비면 자를 의심하라)"
+          % (len(_other), " · ".join("%s→%d장(%s)" % (i.replace("📜", ""), c, k) for i, c, k in _other)))
 
 # 🚫 실명 문지기 — 공개 저장소에 쓰기 전에 **낼 것 전부**를 층으로 가려 훑는다.
 #    인용 층(📜읽은 것·🧩지식)은 이름이 서야 빚이 0이라 통과시키고 적어만 둔다.
