@@ -65,6 +65,11 @@ def gens():
 PRE = collections.defaultdict(set)
 
 SCANLIKE = re.compile(r"^(ar2?_|scan_|p\d|issue9_|howiwrite_)")
+# 이름꼴로 못 가리는 손그림은 여기 **이름으로** 적는다 — 접두사 규칙은 싼 열쇠라
+#   안 맞으면 조용히 🚨(갚을 빚)로 선다. 그리지 않은 것이 아니라 **그릴 수 없는 것**이면 여기 적는다.
+HAND = {
+    "book/twist_hourglass.jpg",  # 2027-01-02 · 모래시계 펜화(tolzul #103) — 세밀화라 생성기가 원리상 없다
+}
 # 용도 넷 — 폴더가 곧 용도다.
 USE = {"book": "독자 면", "meter": "자 산출", "issue": "이슈", "feedback": "원고 손글씨"}
 def main_():
@@ -85,7 +90,7 @@ def main_():
         pre = [k for k in PRE if f.startswith(k)]
         if f in G:            how, mark = "·".join(sorted(G[f])), "✅"
         elif pre:             how, mark = "·".join(sorted(set().union(*(PRE[k] for k in pre)))), "✅"
-        elif SCANLIKE.match(f): how, mark = "손그림 — 원리상 없다", "🖐️"
+        elif SCANLIKE.match(f) or rel in HAND: how, mark = "손그림 — 원리상 없다", "🖐️"
         else:                 how, mark = "**없다**", "🚨"
         n_ok += mark == "✅"
         rows.append((mark, use, rel, kb, used, s, m, how))
